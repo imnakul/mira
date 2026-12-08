@@ -116,6 +116,30 @@ ids.forEach((e, i) => {
   entries[e.id] = { usage: usage.join("\n\n"), files: out, deps: [...deps].sort() };
 });
 
+// The catalogue the server pages read (titles, descriptions, URLs): entries.tsx is a client
+// module, so its words are copied out here.
+const STR = String.raw`"(?:[^"\\]|\\.)*"`;
+const groupAt = [...gallery.matchAll(new RegExp(String.raw`\n\s*id: "([a-z0-9-]+)",\s*\n\s*title: (${STR})`, "g"))].map((m) => ({
+  id: m[1],
+  title: JSON.parse(m[2]),
+  at: m.index,
+}));
+const catalog = {
+  groups: groupAt.map(({ id, title }) => ({ id, title })),
+  entries: ids.map((e, i) => {
+    const end = i + 1 < ids.length ? ids[i + 1].at : gallery.length;
+    const block = gallery.slice(e.at, end);
+    const own = block.split(/\n\s*render:/)[0];
+    const pick = (key) => {
+      const m = own.match(new RegExp(String.raw`\b${key}: (${STR})`));
+      return m ? JSON.parse(m[1]) : "";
+    };
+    const group = groupAt.filter((g) => g.at < e.at).pop();
+    return { id: e.id, group: group?.id ?? "", term: pick("term"), plain: pick("plain"), off: /\n\s*off: true,/.test(own) };
+  }),
+};
+fs.writeFileSync(path.join(src, "library/catalog.generated.json"), JSON.stringify(catalog));
+
 const target = path.join(src, "library/sources.generated.json");
 fs.writeFileSync(target, JSON.stringify({ entries, files }));
 console.log(`sources: ${Object.keys(entries).length} components, ${Object.keys(files).length} files`);

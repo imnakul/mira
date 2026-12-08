@@ -127,7 +127,8 @@ npm run lint
 npm run build         # also regenerates the Code tab sources
 ```
 
-Then open the site (`npm run dev`), find the new component in the sidebar, and check:
+Then open the site (`npm run dev`), find the new component in the sidebar (it opens its own
+page, `/components/<name>`), and check:
 Visual in light and dark, the Code tab lists the right files, the Prompt tab reads
 correctly, and at 375px wide nothing overflows.
 

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Hanken_Grotesk, Instrument_Sans, Inter, Shantell_Sans } from "next/font/google";
 import type { ReactNode } from "react";
+import { Shell } from "@/library/Shell";
+import { REPO_URL, SITE, SITE_URL } from "@/library/site";
 import { SmoothProviders } from "@/ui/SmoothProviders";
 import "./globals.css";
 
@@ -52,12 +54,38 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Murli UI: premium component ideas",
+    default: SITE.title,
     template: "%s | Murli UI",
   },
-  description: "A library of premium interface components: each one live, with its code and a ready prompt for coding agents.",
-  applicationName: "Murli UI",
+  description: SITE.description,
+  applicationName: SITE.name,
+  keywords: [...SITE.keywords],
+  authors: [{ name: SITE.author.name, url: SITE.author.url }],
+  creator: SITE.author.name,
+  publisher: SITE.author.name,
+  category: "Developer Tools",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: SITE.name,
+    title: SITE.title,
+    description: SITE.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  other: { "source-code": REPO_URL },
 };
 
 const THEME_SCRIPT = `if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.page="dark"`;
@@ -76,7 +104,9 @@ export default function RootLayout({
       <body suppressHydrationWarning className="hari-canvas flex min-h-full flex-col">
         {/* Follow the system theme before the first paint on every page, so dark systems never flash the light page. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        <SmoothProviders>{children}</SmoothProviders>
+        <SmoothProviders>
+          <Shell>{children}</Shell>
+        </SmoothProviders>
       </body>
     </html>
   );

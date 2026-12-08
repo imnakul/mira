@@ -23,9 +23,15 @@ variant, a token or a demo. It lists where files go, the fields every component 
 
 ## The library site
 
-- `src/library/` is the site itself (sidebar, sections, Visual | Code | Prompt tabs).
+- `src/library/` is the site itself: `Shell` (sidebar, top bar, shared search), `Index` (the
+  home page cards), `ComponentPage` + `ComponentSection` (one component per page, Visual | Code |
+  Prompt tabs). Each component lives at `/components/<slug>`; the slug comes from its name in
+  `names.ts`, so renaming a component changes its URL.
+- SEO: titles, descriptions, JSON-LD and share images (`opengraph-image.tsx`) are built from
+  `src/library/catalog.ts`; the site address and keywords live in `src/library/site.ts`.
+  Retired components are `noindex` and left out of the sitemap.
   Its own font is Instrument Sans (`--font-murli`, class `murli`); components never use it.
-- `src/library/sources.generated.json` is written by `scripts/collect-sources.mjs` before
+- `src/library/sources.generated.json` and `catalog.generated.json` are written by `scripts/collect-sources.mjs` before
   `dev` and `build`. Never edit it by hand.
 - Checks: `npm run check:names`, `npx tsc --noEmit`, `npm run lint`, `npm run build`.
 

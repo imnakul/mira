@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { memo, type ReactNode, useEffect, useMemo, useState } from "react";
 import { highlight } from "sugar-high";
 import type { HariReleaseInfo } from "@/lib/releases";
 import type { GalleryEntry } from "@/sections/gallery/entries";
@@ -20,33 +20,6 @@ const VIEWS: { id: View; label: string }[] = [
 ];
 
 const VIEW_KEY = "murli-ui:view";
-
-/**
- * Mounts the live component while it is near the screen and unmounts it when it is far away,
- * keeping its last height, so a page of 100+ running components stays light.
- */
-function Near({ children }: { children: ReactNode }): ReactNode {
-  const ref = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<{ near: boolean; height: number | null }>({ near: false, height: null });
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) setState((s) => (s.near ? s : { near: true, height: s.height }));
-        else setState((s) => (s.near ? { near: false, height: node.offsetHeight } : s));
-      },
-      { rootMargin: "1600px 0px" },
-    );
-    io.observe(node);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div ref={ref} style={!state.near && state.height ? { height: state.height } : undefined}>
-      {state.near ? children : state.height ? null : <div className="h-96" />}
-    </div>
-  );
-}
 
 function CopyButton({ text, label = "Copy" }: { text: string; label?: string }): ReactNode {
   const [done, setDone] = useState(false);
@@ -138,8 +111,7 @@ function SourcePanel({ view, entry, group }: { view: "code" | "prompt"; entry: G
 
 function Visual({ entry, release }: { entry: GalleryEntry; release: HariReleaseInfo }): ReactNode {
   return (
-    <Near>
-      <VariantScope value={entry.params ?? {}}>
+    <VariantScope value={entry.params ?? {}}>
         <div
           data-page={entry.dark ? "dark" : undefined}
           data-pcards={entry.params?.pcards ?? DEFAULT_VARIANTS.pcards}
@@ -154,8 +126,7 @@ function Visual({ entry, release }: { entry: GalleryEntry; release: HariReleaseI
         >
           {entry.render(release)}
         </div>
-      </VariantScope>
-    </Near>
+    </VariantScope>
   );
 }
 
@@ -188,7 +159,7 @@ function WhyItWorks({ id }: { id: string }): ReactNode {
   );
 }
 
-/** One component: its names, tags, source, status, and the Visual | Code | Prompt switch. */
+/** One component on its own page: its names, tags, source, status, and the Visual | Code | Prompt switch. */
 export const ComponentSection = memo(function ComponentSection({
   entry,
   group,
@@ -209,7 +180,7 @@ export const ComponentSection = memo(function ComponentSection({
   const names = NAMES[entry.id];
 
   return (
-    <article id={entry.id} data-entry={entry.id} aria-labelledby={`${entry.id}-name`} className="scroll-mt-6 pt-14">
+    <article aria-labelledby={`${entry.id}-name`}>
       <header className="murli flex flex-wrap items-end justify-between gap-x-8 gap-y-4 px-1">
         <div className="min-w-0 max-w-[46rem]">
           <p className="flex items-center gap-2 text-micro text-ink-3">
@@ -240,9 +211,9 @@ export const ComponentSection = memo(function ComponentSection({
               {entry.off ? "Retired" : "In use"}
             </span>
           </p>
-          <h2 id={`${entry.id}-name`} className="mt-2 text-heading font-semibold tracking-tight text-ink">
+          <h1 id={`${entry.id}-name`} className="mt-2 text-title font-semibold tracking-tight text-ink">
             {names.name}
-          </h2>
+          </h1>
           <p className="mt-1 text-body text-ink-2">
             <span className="text-ink-3">Also called </span>“{names.aka}”
           </p>
