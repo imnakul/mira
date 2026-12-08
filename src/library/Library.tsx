@@ -1,12 +1,14 @@
 "use client";
 
-import { type ReactNode, useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useLenis } from "lenis/react";
+import { type ReactNode, type RefObject, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { HariReleaseInfo } from "@/lib/releases";
 import { GALLERY } from "@/sections/gallery/entries";
 import { DEFAULT_VARIANTS, VariantScope } from "@/sections/variants/useVariant";
 import { cn, GlidingTabs } from "@/ui";
 import { ComponentSection, readView, type View } from "./ComponentSection";
-import { NAMES } from "./names";
+import { GKK, NAMES, TAGS } from "./names";
+import { RESEARCH } from "./research";
 import { REPO_URL } from "./site";
 
 type Tone = "light" | "dark";
@@ -14,6 +16,118 @@ type Tone = "light" | "dark";
 const ALL = GALLERY.flatMap((g) => g.entries.map((e) => ({ entry: e, group: g })));
 const RETIRED = ALL.filter((x) => x.entry.off).length;
 const NUMBER = new Map(ALL.map((x, i) => [x.entry.id, i + 1]));
+const RESEARCHED = ALL.filter((x) => RESEARCH[x.entry.id]).length;
+/** "research" first: it's the filter people most want. */
+const FILTERS = ["research", ...TAGS];
+
+/** Everything a search can match for one component: names, description, group, tags, source, status, research. */
+const HAYSTACK = new Map(
+  ALL.map(({ entry: e, group: g }) => {
+    const n = NAMES[e.id];
+    const found = RESEARCH[e.id] ?? [];
+    const text = [
+      n.name,
+      n.aka,
+      e.term,
+      e.plain,
+      g.title,
+      n.tags.join(" "),
+      (n.source ?? GKK).name,
+      e.off ? "retired" : "in use",
+      found.length ? "research backed why it works" : "",
+      ...found.map((f) => `${f.title} ${f.text}`),
+    ];
+    return [e.id, text.join(" ").toLowerCase()];
+  }),
+);
+
+interface Filter {
+  query: string;
+  tag: string | null;
+}
+
+/** Every word of the query must appear somewhere, in any order. */
+function matches(id: string, f: Filter): boolean {
+  if (f.tag === "research" && !RESEARCH[id]) return false;
+  if (f.tag && f.tag !== "research" && !NAMES[id].tags.includes(f.tag)) return false;
+  const hay = HAYSTACK.get(id) ?? "";
+  return f.query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((w) => hay.includes(w));
+}
+
+function useFiltered(f: Filter): typeof GALLERY {
+  return useMemo(
+    () => GALLERY.map((g) => ({ ...g, entries: g.entries.filter((e) => matches(e.id, f)) })).filter((g) => g.entries.length > 0),
+    [f],
+  );
+}
+
+/** "/" focuses the search box, like most docs sites. */
+function useSlashFocus(input: RefObject<HTMLInputElement | null>): void {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || t.closest("input, textarea, [contenteditable]")) return;
+      if (!input.current?.offsetParent) return;
+      e.preventDefault();
+      input.current.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [input]);
+}
+
+function SearchBox({ value, onChange, slash }: { value: string; onChange: (v: string) => void; slash?: boolean }): ReactNode {
+  const ref = useRef<HTMLInputElement>(null);
+  useSlashFocus(ref);
+  return (
+    <div className="relative">
+      <input
+        ref={slash ? ref : undefined}
+        type="search"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="Search names, tags, sources"
+        aria-label="Search components by name, plain words, tag, source or research"
+        className="w-full rounded-inner bg-ink/4 px-3 py-2 pr-8 text-small text-ink ring-1 ring-ink/6 outline-none placeholder:text-ink-3 focus:ring-peacock/40"
+      />
+      {slash ? (
+        <kbd aria-hidden className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded-chip px-1.5 font-code text-micro text-ink-3 ring-1 ring-ink/10">
+          /
+        </kbd>
+      ) : null}
+    </div>
+  );
+}
+
+/** The tag chips: one picked at a time, picking it again clears it. */
+function TagRow({ tag, setTag }: { tag: string | null; setTag: (t: string | null) => void }): ReactNode {
+  return (
+    <ul aria-label="Filter by tag" className="flex flex-wrap gap-1.5">
+      {FILTERS.map((t) => {
+        const on = t === tag;
+        return (
+          <li key={t}>
+            <button
+              type="button"
+              aria-pressed={on}
+              onClick={() => setTag(on ? null : t)}
+              className={cn(
+                "rounded-chip px-2.5 py-1 text-micro transition-[transform,background-color,color] duration-150 active:scale-97",
+                on ? "bg-ink text-pearl" : t === "research" ? "bg-peacock/10 text-peacock hover:bg-peacock/15" : "bg-ink/4 text-ink-2 hover:text-ink",
+              )}
+            >
+              {t === "research" ? `Backed by research · ${RESEARCHED}` : t}
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 /** The section in the reading band (upper middle of the screen) is the active one. */
 function useActive(): string | null {
@@ -52,9 +166,21 @@ function useTone(): [Tone, (t: Tone) => void] {
   return [tone, setPicked];
 }
 
-function Sidebar({ active, tone, setTone }: { active: string | null; tone: Tone; setTone: (t: Tone) => void }): ReactNode {
-  const [query, setQuery] = useState("");
-  const q = useDeferredValue(query.trim().toLowerCase());
+function Sidebar({
+  active,
+  tone,
+  setTone,
+  query,
+  setQuery,
+  groups,
+}: {
+  active: string | null;
+  tone: Tone;
+  setTone: (t: Tone) => void;
+  query: string;
+  setQuery: (q: string) => void;
+  groups: typeof GALLERY;
+}): ReactNode {
   const list = useRef<HTMLDivElement>(null);
 
   // Keep the active row in view inside the sidebar without moving the page.
@@ -68,19 +194,6 @@ function Sidebar({ active, tone, setTone }: { active: string | null; tone: Tone;
     }
   }, [active]);
 
-  const groups = useMemo(
-    () =>
-      GALLERY.map((g) => ({
-        ...g,
-        entries: g.entries.filter((e) => {
-          if (!q) return true;
-          const n = NAMES[e.id];
-          return `${n.name} ${n.aka} ${e.plain} ${e.term}`.toLowerCase().includes(q);
-        }),
-      })).filter((g) => g.entries.length > 0),
-    [q],
-  );
-
   return (
     <aside className="murli hari-glass-blur fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-hairline bg-pearl/70 lg:flex">
       <div className="px-5 pb-4 pt-6">
@@ -90,14 +203,9 @@ function Sidebar({ active, tone, setTone }: { active: string | null; tone: Tone;
         <p className="mt-0.5 text-micro text-ink-3">
           {ALL.length} components · {RETIRED} retired
         </p>
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Find a component"
-          aria-label="Find a component"
-          className="mt-4 w-full rounded-inner bg-ink/4 px-3 py-2 text-small text-ink ring-1 ring-ink/6 outline-none placeholder:text-ink-3 focus:ring-peacock/40"
-        />
+        <div className="mt-4">
+          <SearchBox value={query} onChange={setQuery} slash />
+        </div>
       </div>
       <div ref={list} data-lenis-prevent className="hari-no-scrollbar relative min-h-0 flex-1 overflow-y-auto px-3 pb-6">
         {groups.map((g) => (
@@ -150,7 +258,7 @@ function Sidebar({ active, tone, setTone }: { active: string | null; tone: Tone;
 }
 
 /** Phones and tablets: a sticky bar with the groups, swiped sideways. */
-function TopBar({ tone, setTone }: { tone: Tone; setTone: (t: Tone) => void }): ReactNode {
+function TopBar({ tone, setTone, query, setQuery }: { tone: Tone; setTone: (t: Tone) => void; query: string; setQuery: (q: string) => void }): ReactNode {
   return (
     <div className="murli hari-glass-blur sticky top-0 z-40 border-b border-hairline bg-pearl/80 lg:hidden">
       <div className="flex items-center justify-between gap-3 px-4 pt-3">
@@ -168,6 +276,9 @@ function TopBar({ tone, setTone }: { tone: Tone; setTone: (t: Tone) => void }): 
           ariaLabel="Colour"
           size="sm"
         />
+      </div>
+      <div className="px-4 pt-3">
+        <SearchBox value={query} onChange={setQuery} />
       </div>
       <nav aria-label="Groups" className="hari-no-scrollbar flex gap-4 overflow-x-auto px-4 py-2.5 text-small text-ink-2">
         {GALLERY.map((g) => (
@@ -190,11 +301,33 @@ export function Library({ release }: { release: HariReleaseInfo }): ReactNode {
   const active = useActive();
   const [shownTone, setBoth] = useTone();
   const initialView = useSyncExternalStore<View>(subscribeView, readView, () => "visual");
+  const [query, setQuery] = useState("");
+  const [tag, setTag] = useState<string | null>(null);
+  const deferredQuery = useDeferredValue(query.trim());
+  const filter = useMemo<Filter>(() => ({ query: deferredQuery, tag }), [deferredQuery, tag]);
+  const groups = useFiltered(filter);
+  const shown = groups.reduce((n, g) => n + g.entries.length, 0);
+  const filtering = Boolean(filter.query || filter.tag);
+
+  // A new search starts from the top of the results, not halfway down a shorter page.
+  const lenis = useLenis();
+  const results = useRef<HTMLDivElement>(null);
+  const lastFilter = useRef(filter);
+  useEffect(() => {
+    if (lastFilter.current === filter) return;
+    lastFilter.current = filter;
+    const top = (results.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 24;
+    if (window.scrollY <= top) return;
+    if (lenis) lenis.scrollTo(top, { immediate: true });
+    else window.scrollTo({ top });
+  }, [filter, lenis]);
+
+  const pickTag = useCallback((t: string) => setTag((cur) => (cur === t ? null : t)), []);
 
   return (
     <VariantScope value={{ ...DEFAULT_VARIANTS, page: shownTone === "dark" ? "dark" : "current" }}>
-      <Sidebar active={active} tone={shownTone} setTone={setBoth} />
-      <TopBar tone={shownTone} setTone={setBoth} />
+      <Sidebar active={active} tone={shownTone} setTone={setBoth} query={query} setQuery={setQuery} groups={groups} />
+      <TopBar tone={shownTone} setTone={setBoth} query={query} setQuery={setQuery} />
       <main id="top" className="pb-40 lg:pl-72">
         <div className="mx-auto max-w-[88rem] px-4 sm:px-8">
           <header className="murli pb-6 pt-16 sm:pt-24">
@@ -204,16 +337,50 @@ export function Library({ release }: { release: HariReleaseInfo }): ReactNode {
               coding agent.
             </p>
             <p className="mt-4 text-small text-ink-3">
-              {ALL.length} components in {GALLERY.length} groups. {RETIRED} are marked retired and wait for review.
+              {ALL.length} components in {GALLERY.length} groups. {RETIRED} are marked retired and wait for review. Our own
+              work is marked Source GKK.
             </p>
+            <div className="mt-8">
+              <TagRow tag={tag} setTag={setTag} />
+            </div>
           </header>
-          {GALLERY.map((g) => (
+          <div ref={results} aria-live="polite" className="murli min-h-6 text-small text-ink-3">
+            {filtering ? (
+              <p className="flex flex-wrap items-center gap-x-3">
+                <span>
+                  {shown} of {ALL.length} match
+                  {filter.tag ? <> the tag “{filter.tag === "research" ? "Backed by research" : filter.tag}”</> : null}
+                  {filter.query ? <> “{filter.query}”</> : null}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setTag(null);
+                  }}
+                  className="text-ink-2 underline decoration-ink/20 underline-offset-2 hover:text-ink"
+                >
+                  Clear
+                </button>
+              </p>
+            ) : null}
+            {filtering && shown === 0 ? <p className="mt-6 text-body text-ink-2">Nothing matches. Try a plain word, like “glass” or “tabs”.</p> : null}
+          </div>
+          {groups.map((g) => (
             <section key={g.id} id={g.id} aria-labelledby={`${g.id}-title`} className="scroll-mt-6 pt-20">
               <h2 id={`${g.id}-title`} className="murli border-b border-hairline pb-3 text-small font-medium text-ink-3">
                 {g.title}
               </h2>
               {g.entries.map((e) => (
-                <ComponentSection key={e.id} entry={e} group={g.title} index={NUMBER.get(e.id) ?? 0} release={release} initialView={initialView} />
+                <ComponentSection
+                  key={e.id}
+                  entry={e}
+                  group={g.title}
+                  index={NUMBER.get(e.id) ?? 0}
+                  release={release}
+                  initialView={initialView}
+                  onTag={pickTag}
+                />
               ))}
             </section>
           ))}

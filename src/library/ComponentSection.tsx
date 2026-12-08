@@ -1,12 +1,13 @@
 "use client";
 
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { memo, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { highlight } from "sugar-high";
 import type { HariReleaseInfo } from "@/lib/releases";
 import type { GalleryEntry } from "@/sections/gallery/entries";
 import { DEFAULT_VARIANTS, VariantScope } from "@/sections/variants/useVariant";
 import { cn, GlidingTabs } from "@/ui";
-import { FIRST_IMPORT, NAMES } from "./names";
+import { FIRST_IMPORT, GKK, NAMES } from "./names";
+import { RESEARCH } from "./research";
 import { buildPrompt } from "./prompt";
 import { type Sources, useSources } from "./sources";
 
@@ -166,19 +167,42 @@ export function readView(): View {
   return "visual";
 }
 
-/** One component: its names, status, and the Visual | Code | Prompt switch. */
-export function ComponentSection({
+/** The facts behind a component, each linked to its source. */
+function WhyItWorks({ id }: { id: string }): ReactNode {
+  const found = RESEARCH[id];
+  if (!found?.length) return null;
+  return (
+    <section aria-label="Why it works" className="murli mt-4 rounded-tile bg-peacock/5 px-5 py-4 ring-1 ring-peacock/15">
+      <h3 className="text-small font-semibold text-ink">Why it works</h3>
+      <ul className="mt-2 space-y-3">
+        {found.map((f) => (
+          <li key={f.url} className="text-small text-ink-2">
+            <p>{f.text}</p>
+            <a href={f.url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-micro text-peacock underline decoration-peacock/30 underline-offset-2 hover:decoration-peacock">
+              {f.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** One component: its names, tags, source, status, and the Visual | Code | Prompt switch. */
+export const ComponentSection = memo(function ComponentSection({
   entry,
   group,
   index,
   release,
   initialView,
+  onTag,
 }: {
   entry: GalleryEntry;
   group: string;
   index: number;
   release: HariReleaseInfo;
   initialView: View;
+  onTag: (tag: string) => void;
 }): ReactNode {
   const [picked, setView] = useState<View | null>(null);
   const view = picked ?? initialView;
@@ -194,6 +218,19 @@ export function ComponentSection({
             <span>{group}</span>
             <span aria-hidden>·</span>
             <span title={`Added ${names.added ?? FIRST_IMPORT.added}`}>From {names.from ?? FIRST_IMPORT.from}</span>
+            <span aria-hidden>·</span>
+            <span>
+              Source{" "}
+              <a
+                href={(names.source ?? GKK).url}
+                target="_blank"
+                rel="noreferrer"
+                title={names.source?.picked ? `Picked ${names.source.picked}` : undefined}
+                className="text-ink-2 underline decoration-ink/20 underline-offset-2 hover:text-ink"
+              >
+                {(names.source ?? GKK).name}
+              </a>
+            </span>
             <span
               className={cn(
                 "ml-1 rounded-chip px-2 py-0.5 text-micro",
@@ -210,6 +247,22 @@ export function ComponentSection({
             <span className="text-ink-3">Also called </span>“{names.aka}”
           </p>
           <p className="mt-2 text-small text-ink-3">{entry.plain}</p>
+          <ul aria-label="Tags" className="mt-3 flex flex-wrap gap-1.5">
+            {RESEARCH[entry.id] ? (
+              <li>
+                <button type="button" onClick={() => onTag("research")} className="rounded-chip bg-peacock/10 px-2 py-0.5 text-micro text-peacock transition-transform duration-150 active:scale-97">
+                  Backed by research
+                </button>
+              </li>
+            ) : null}
+            {names.tags.map((t) => (
+              <li key={t}>
+                <button type="button" onClick={() => onTag(t)} className="rounded-chip bg-ink/4 px-2 py-0.5 text-micro text-ink-2 transition-transform duration-150 hover:text-ink active:scale-97">
+                  {t}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
         <GlidingTabs
           options={VIEWS}
@@ -228,6 +281,7 @@ export function ComponentSection({
       <div className="mt-5 overflow-hidden rounded-stage bg-paper/60 shadow-tile ring-1 ring-hairline">
         {view === "visual" ? <Visual entry={entry} release={release} /> : <div className="murli"><SourcePanel view={view} entry={entry} group={group} /></div>}
       </div>
+      <WhyItWorks id={entry.id} />
     </article>
   );
-}
+});

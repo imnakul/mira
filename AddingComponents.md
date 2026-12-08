@@ -25,7 +25,7 @@ it (a new entry that reuses the same file with different settings), not a second
 
 One component per file, named in PascalCase, with a named export (no default exports).
 
-## 3. Register it (all three, in the same change)
+## 3. Register it (all of these, in the same change)
 
 1. **Gallery entry** in `src/sections/gallery/entries.tsx`, inside the right group
    (or a new group if none fits):
@@ -50,13 +50,38 @@ One component per file, named in PascalCase, with a named export (no default exp
      aka: "The see-through label on hover",       // how someone would describe it in plain words
      from: "Hari desktop app (mono-clone)",       // the project it was first built for
      added: "2027-01-15",                         // today, YYYY-MM-DD
+     tags: ["glass", "interactive"],              // 2 to 5, lowercase; reuse tags already in names.ts
+     // source: left out for our own work (shows "GKK", linked to nakulsrivastava.com)
    },
    ```
 
    `name` is the professional term, `aka` is the layman's description, `plain` (in the
    entry) is the one-line explanation. All three show on the site; write each for its reader.
 
-3. **Design notes** in `DESIGN.md` section 7: one row with what it's for, its props, and
+   **Tags** are what people search and filter by. Reuse an existing tag before making a new
+   one (the tag row on the site lists them all). Good tags name what it is (`tabs`,
+   `accordion`, `hero`), how it behaves (`motion`, `scroll`, `auto-play`, `interactive`)
+   or how it looks (`glass`, `dark`, `texture`). The search also matches names, the
+   description, the group, the source and research titles, so tags don't need to repeat them.
+
+   **Source** says who made it. Leave it out for our own work: the site shows `GKK`, linked to
+   nakulsrivastava.com. For anything picked from another site, set it:
+
+   ```ts
+   source: { name: "Linear", url: "https://linear.app/changelog", picked: "2027-01-15" },
+   ```
+
+   Rebuild a picked component in our tokens; don't copy another site's code, images or
+   brand. Name the source even when you change it a lot.
+
+3. **Why it works** (only when you can link a source) in `src/library/research.ts`: a fact
+   from a study, a standard or a respected guideline (Nielsen Norman Group, W3C WCAG,
+   Baymard, Apple or Material guidelines) that explains why this component works, in one or
+   two plain sentences, with the link. The site shows it under the component with a
+   "Backed by research" tag. **No link, no entry**: opinions and "most good sites do this"
+   don't go here. Reuse an existing finding if one fits.
+
+4. **Design notes** in `DESIGN.md` section 7: one row with what it's for, its props, and
    when to use or not use it.
 
 The Code and Prompt tabs fill themselves at build time from the entry
@@ -122,3 +147,9 @@ feat(components): add Glass tooltip (from mono-clone)
 
 Retiring: `chore(components): retire Kicker heading`. Removing after review:
 `chore(components): remove Kicker heading`.
+
+## 8. Picked from other sites (planned)
+
+A browser extension is planned for picking components from any site: it records the look and
+the motion, and an AI writes the names, tags, description and source. Until it exists, add a
+picked component by hand with the same fields as above, `source` filled in.
