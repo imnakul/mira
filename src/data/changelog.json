@@ -1,0 +1,3973 @@
+[
+ {
+  "id": "f479",
+  "title": "Reply footers: time left, Copy within reach",
+  "date": "2026-12-08",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Under a reply and in Share, the time sits left and the buttons right, with Copy in the middle"
+ },
+ {
+  "id": "f478",
+  "title": "Session header pill lines up",
+  "date": "2026-12-08",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "The Changes pill centres on the title, with the changed-file count inside it"
+ },
+ {
+  "id": "f477",
+  "title": "Recent grouped by state",
+  "date": "2026-12-08",
+  "area": "Phone app",
+  "group": "Projects, chats & sidebar",
+  "summary": "Needs attention, Running, Done and Others, each folding from its header"
+ },
+ {
+  "id": "f476",
+  "title": "Working: a Completed column",
+  "date": "2026-12-08",
+  "area": "Tasks & Sessions manager",
+  "group": "Working agents dock",
+  "summary": "Finished runs you have opened move to Completed instead of vanishing"
+ },
+ {
+  "id": "f475",
+  "title": "Continue a chat whose history was deleted",
+  "date": "2026-12-08",
+  "area": "Composer & chat",
+  "group": "Session overview (per-chat panel)",
+  "summary": "When the provider has lost a chat's history, Continue starts a new chat with the context"
+ },
+ {
+  "id": "f474",
+  "title": "Skills: one copy, linked everywhere",
+  "date": "2026-12-08",
+  "area": "MCP & skills",
+  "group": "Skills manager",
+  "summary": "Skills live once in ~/.agents/skills and are linked for Claude, and no longer pasted in full"
+ },
+ {
+  "id": "f473",
+  "title": "Working row and Working panel",
+  "date": "2026-12-08",
+  "area": "Tasks & Sessions manager",
+  "group": "Working agents dock",
+  "summary": "One sidebar row with coloured counts opens a panel of Running, Needs you and Done"
+ },
+ {
+  "id": "f472",
+  "title": "Glass by area or by screen",
+  "date": "2026-12-07",
+  "area": "Appearance & layout",
+  "group": "Glass & blur",
+  "summary": "Sidebar, main area and cards, or six points around the screen, each keep their own glass"
+ },
+ {
+  "id": "f471",
+  "title": "Default account and Sign in again",
+  "date": "2026-12-07",
+  "area": "Providers & accounts",
+  "group": "Multiple accounts per provider",
+  "summary": "Star an account as the Default for new chats; Sign in again re-runs one account's login"
+ },
+ {
+  "id": "f470",
+  "title": "Pair with several computers",
+  "date": "2026-12-07",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": "Hari stays paired with a PC and a laptop and switches between them"
+ },
+ {
+  "id": "f469",
+  "title": "Hide projects from Recent",
+  "date": "2026-12-06",
+  "area": "Phone app",
+  "group": "Projects, chats & sidebar",
+  "summary": ""
+ },
+ {
+  "id": "f468",
+  "title": "Visual answers per chat",
+  "date": "2026-12-06",
+  "area": "Composer & chat",
+  "group": "Visual answers",
+  "summary": ""
+ },
+ {
+  "id": "f467",
+  "title": "Process monitor: labels, steady rows, visible stopping",
+  "date": "2026-12-05",
+  "area": "Performance & processes",
+  "group": "Process manager",
+  "summary": ""
+ },
+ {
+  "id": "f466",
+  "title": "More menu from the bar, one-line Sessions header",
+  "date": "2026-12-05",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f465",
+  "title": "Wake computer tile",
+  "date": "2026-12-05",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": ""
+ },
+ {
+  "id": "f464",
+  "title": "Skills page redesign",
+  "date": "2026-12-05",
+  "area": "MCP & skills",
+  "group": "Skills manager",
+  "summary": "Skills page: cards, steps, off by moving, home sync, Fix duplicates"
+ },
+ {
+  "id": "f463",
+  "title": "MCP page redesign",
+  "date": "2026-12-05",
+  "area": "MCP & skills",
+  "group": "MCP manager",
+  "summary": "MCP page: rows, copy, per-project switch, add, test, presets"
+ },
+ {
+  "id": "f462",
+  "title": "Foldable sidebar sections, and chats stay out of Projects",
+  "date": "2026-12-04",
+  "area": "Composer & chat",
+  "group": "Chats without a project",
+  "summary": ""
+ },
+ {
+  "id": "f461",
+  "title": "Chats in the sidebar",
+  "date": "2026-12-04",
+  "area": "Composer & chat",
+  "group": "Chats without a project",
+  "summary": "Chats section and New chat row in the sidebar"
+ },
+ {
+  "id": "f460",
+  "title": "Sidebar views: list or grid, and fold",
+  "date": "2026-12-04",
+  "area": "Appearance & layout",
+  "group": "Projects, chats & sidebar",
+  "summary": ""
+ },
+ {
+  "id": "f459",
+  "title": "Chats: a chat without a project",
+  "date": "2026-12-04",
+  "area": "Phone app",
+  "group": "Chats without a project",
+  "summary": "Chats: lazy scratch folder, deleted with the chat, file-count confirm, Hari Chats"
+ },
+ {
+  "id": "f458",
+  "title": "Configurable auto-hibernate",
+  "date": "2026-12-04",
+  "area": "Phone app",
+  "group": "Auto-hibernate & idle handling",
+  "summary": "Configurable auto-hibernate, countdown overlay, phone countdown card"
+ },
+ {
+  "id": "f457",
+  "title": "Tasks mode and Operator in Interactive Claude",
+  "date": "2026-12-04",
+  "area": "App CLI",
+  "group": "Tasks mode & Go on",
+  "summary": ""
+ },
+ {
+  "id": "f456",
+  "title": "Tasks in the + menu no longer fails silently",
+  "date": "2026-12-04",
+  "area": "Composer & chat",
+  "group": "Tasks mode & Go on",
+  "summary": "+ menu Tasks row explains a refusal"
+ },
+ {
+  "id": "f455",
+  "title": "Draft modal you can use",
+  "date": "2026-12-04",
+  "area": "Tasks & Sessions manager",
+  "group": "Message queue, steer & drafts",
+  "summary": "Draft modal: effort visible, two-row toolbar"
+ },
+ {
+  "id": "f454",
+  "title": "Live wallpapers",
+  "date": "2026-12-02",
+  "area": "Appearance & layout",
+  "group": "Live wallpapers & wallpaper effects",
+  "summary": ""
+ },
+ {
+  "id": "f453",
+  "title": "Look switches moved to Appearance",
+  "date": "2026-12-02",
+  "area": "Appearance & layout",
+  "group": "Live wallpapers & wallpaper effects",
+  "summary": "Look switches in Appearance; Single or Slideshow wallpaper"
+ },
+ {
+  "id": "f452",
+  "title": "Spotlight starts on click",
+  "date": "2026-12-02",
+  "area": "Composer & chat",
+  "group": "Look experiments (spotlight, cursor light, grain)",
+  "summary": ""
+ },
+ {
+  "id": "f451",
+  "title": "Classic Windows blur removed",
+  "date": "2026-12-02",
+  "area": "Appearance & layout",
+  "group": "Glass & blur",
+  "summary": ""
+ },
+ {
+  "id": "f450",
+  "title": "Pinned strip collapses to one line",
+  "date": "2026-12-02",
+  "area": "Composer & chat",
+  "group": "Session overview (per-chat panel)",
+  "summary": ""
+ },
+ {
+  "id": "f449",
+  "title": "Session overview Tasks: clearer status sections",
+  "date": "2026-12-02",
+  "area": "Tasks & Sessions manager",
+  "group": "Session overview (per-chat panel)",
+  "summary": "Tasks tab status pills and folding"
+ },
+ {
+  "id": "f448",
+  "title": "Accent hover (experiment)",
+  "date": "2026-12-02",
+  "area": "Appearance & layout",
+  "group": "Look experiments (spotlight, cursor light, grain)",
+  "summary": ""
+ },
+ {
+  "id": "f447",
+  "title": "Session overview lists glide",
+  "date": "2026-12-02",
+  "area": "Tasks & Sessions manager",
+  "group": "Session overview (per-chat panel)",
+  "summary": "Gliding hover in Session overview lists"
+ },
+ {
+  "id": "f446",
+  "title": "Session overview Tasks: Status filter and By status",
+  "date": "2026-12-02",
+  "area": "Tasks & Sessions manager",
+  "group": "Session overview (per-chat panel)",
+  "summary": ""
+ },
+ {
+  "id": "f445",
+  "title": "Model picker: switch provider in one click",
+  "date": "2026-12-02",
+  "area": "Providers & accounts",
+  "group": "Multiple accounts per provider",
+  "summary": ""
+ },
+ {
+  "id": "f444",
+  "title": "Working dock shows chat labels",
+  "date": "2026-12-02",
+  "area": "Composer & chat",
+  "group": "Working agents dock",
+  "summary": ""
+ },
+ {
+  "id": "f443",
+  "title": "Pinned strip",
+  "date": "2026-12-02",
+  "area": "Phone app",
+  "group": "Session overview (per-chat panel)",
+  "summary": ""
+ },
+ {
+  "id": "f442",
+  "title": "Read-only Session overview",
+  "date": "2026-12-02",
+  "area": "Phone app",
+  "group": "Session overview (per-chat panel)",
+  "summary": ""
+ },
+ {
+  "id": "f441",
+  "title": "Tasks and Go on in split panes",
+  "date": "2026-12-02",
+  "area": "Composer & chat",
+  "group": "Tasks mode & Go on",
+  "summary": ""
+ },
+ {
+  "id": "f440",
+  "title": "Hari shows chat labels in the accent",
+  "date": "2026-12-02",
+  "area": "Phone app",
+  "group": "Session overview (per-chat panel)",
+  "summary": ""
+ },
+ {
+  "id": "f439",
+  "title": "Aside link: one conversation",
+  "date": "2026-12-02",
+  "area": "Composer & chat",
+  "group": "Aside link",
+  "summary": "Aside link: one conversation, visible steps, lighter prompts"
+ },
+ {
+  "id": "f438",
+  "title": "Look experiments, round two",
+  "date": "2026-12-02",
+  "area": "Other",
+  "group": "Look experiments (spotlight, cursor light, grain)",
+  "summary": ""
+ },
+ {
+  "id": "f437",
+  "title": "Spotlight click",
+  "date": "2026-12-02",
+  "area": "Composer & chat",
+  "group": "Look experiments (spotlight, cursor light, grain)",
+  "summary": ""
+ },
+ {
+  "id": "f436",
+  "title": "Collapse an opened note or task",
+  "date": "2026-12-02",
+  "area": "Notes",
+  "group": "Task manager",
+  "summary": "Collapse bar for opened notes and tasks"
+ },
+ {
+  "id": "f435",
+  "title": "Window blur behind a wallpaper",
+  "date": "2026-12-02",
+  "area": "Appearance & layout",
+  "group": "Live wallpapers & wallpaper effects",
+  "summary": "Window glass through the wallpaper base"
+ },
+ {
+  "id": "f434",
+  "title": "Hari Computer waits behind the feather",
+  "date": "2026-12-02",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Hari Computer loader until the first check"
+ },
+ {
+  "id": "f433",
+  "title": "Look experiments",
+  "date": "2026-12-02",
+  "area": "Other",
+  "group": "Look experiments (spotlight, cursor light, grain)",
+  "summary": ""
+ },
+ {
+  "id": "f432",
+  "title": "Bookmarked blocks and pinned strip",
+  "date": "2026-12-02",
+  "area": "Tasks & Sessions manager",
+  "group": "Session overview (per-chat panel)",
+  "summary": ""
+ },
+ {
+  "id": "f431",
+  "title": "Interactive Claude task list",
+  "date": "2026-12-02",
+  "area": "Providers & accounts",
+  "group": "Tasks mode & Go on",
+  "summary": ""
+ },
+ {
+  "id": "f430",
+  "title": "Go on",
+  "date": "2026-12-02",
+  "area": "Composer & chat",
+  "group": "Tasks mode & Go on",
+  "summary": ""
+ },
+ {
+  "id": "f429",
+  "title": "Send as task",
+  "date": "2026-12-02",
+  "area": "Composer & chat",
+  "group": "Tasks mode & Go on",
+  "summary": ""
+ },
+ {
+  "id": "f428",
+  "title": "Session overview: Tasks and Notes tabs",
+  "date": "2026-12-02",
+  "area": "Tasks & Sessions manager",
+  "group": "Session overview (per-chat panel)",
+  "summary": ""
+ },
+ {
+  "id": "f427",
+  "title": "Tasks mode per chat",
+  "date": "2026-12-02",
+  "area": "Tasks & Sessions manager",
+  "group": "Tasks mode & Go on",
+  "summary": ""
+ },
+ {
+  "id": "f426",
+  "title": "Session overview glides",
+  "date": "2026-12-02",
+  "area": "Tasks & Sessions manager",
+  "group": "Session overview (per-chat panel)",
+  "summary": ""
+ },
+ {
+  "id": "f425",
+  "title": "Attachments after a long idle (Interactive Claude)",
+  "date": "2026-12-02",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": ""
+ },
+ {
+  "id": "f424",
+  "title": "Rounded window corners on Windows 11",
+  "date": "2026-12-02",
+  "area": "Other",
+  "group": "Appearance & theming",
+  "summary": ""
+ },
+ {
+  "id": "f423",
+  "title": "Share text selects",
+  "date": "2026-12-02",
+  "area": "Other",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f422",
+  "title": "Zen: Phone is a tab",
+  "date": "2026-12-02",
+  "area": "Phone app",
+  "group": "Zen mode",
+  "summary": ""
+ },
+ {
+  "id": "f421",
+  "title": "Antigravity runs on agy acp",
+  "date": "2026-12-01",
+  "area": "Providers & accounts",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": ""
+ },
+ {
+  "id": "f420",
+  "title": "Share panel pops in and out instead of folding",
+  "date": "2026-12-01",
+  "area": "Appearance & layout",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Share panel pop motion"
+ },
+ {
+  "id": "f419",
+  "title": "Justfile with every repo command",
+  "date": "2026-12-01",
+  "area": "Editor & files",
+  "group": "Installer, updates & dev tooling",
+  "summary": ""
+ },
+ {
+  "id": "f418",
+  "title": "Project logos found automatically (desktop and Hari)",
+  "date": "2026-11-29",
+  "area": "Phone app",
+  "group": "Projects, chats & sidebar",
+  "summary": "Project logo detection"
+ },
+ {
+  "id": "f417",
+  "title": "Hari Tabs: Recent tab",
+  "date": "2026-11-29",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f416",
+  "title": "Hari Tabs: hidden pages stay hidden",
+  "date": "2026-11-29",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f415",
+  "title": "Hari Tabs: icon colours and every Hugeicon",
+  "date": "2026-11-29",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f414",
+  "title": "Hue rainbow",
+  "date": "2026-11-29",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f413",
+  "title": "Hari Tabs: grouped projects list",
+  "date": "2026-11-29",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f412",
+  "title": "Hari Tabs: More tab, no side menu, swipe tabs",
+  "date": "2026-11-29",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f411",
+  "title": "Hari Tabs: Sakha header",
+  "date": "2026-11-29",
+  "area": "Phone app",
+  "group": "Sakhas (persistent agents)",
+  "summary": ""
+ },
+ {
+  "id": "f410",
+  "title": "Feather loading cover",
+  "date": "2026-11-28",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f409",
+  "title": "Layout switch no longer crashes",
+  "date": "2026-11-28",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f408",
+  "title": "Screenshot goes to Share",
+  "date": "2026-11-28",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f407",
+  "title": "Quicker fold, menu swipe on tabs",
+  "date": "2026-11-28",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f406",
+  "title": "Hari Tabs: round arc, swipe back from a new session",
+  "date": "2026-11-28",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f405",
+  "title": "Hari Tabs: compact top, Delete all in Settings",
+  "date": "2026-11-28",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f404",
+  "title": "Hari Share: lighter list, one-line composer",
+  "date": "2026-11-28",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f403",
+  "title": "Hari Dev build",
+  "date": "2026-11-28",
+  "area": "Phone app",
+  "group": "Installer, updates & dev tooling",
+  "summary": ""
+ },
+ {
+  "id": "f402",
+  "title": "Hari Tabs layout",
+  "date": "2026-11-28",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f401",
+  "title": "Hari Share scrolls back; \"Sent to Hari (desktop)\"",
+  "date": "2026-11-27",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f400",
+  "title": "Browser picks with Interactive Claude, and Copy",
+  "date": "2026-11-27",
+  "area": "Providers & accounts",
+  "group": "Built-in browser",
+  "summary": ""
+ },
+ {
+  "id": "f399",
+  "title": "Share scrolls back freely",
+  "date": "2026-11-27",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f398",
+  "title": "One-tap send; Share bubble removed",
+  "date": "2026-11-27",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f397",
+  "title": "Control Center tile sends anything",
+  "date": "2026-11-27",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f396",
+  "title": "Hari app shortcuts",
+  "date": "2026-11-27",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": ""
+ },
+ {
+  "id": "f395",
+  "title": "Hari is listed under Usage access",
+  "date": "2026-11-26",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": ""
+ },
+ {
+  "id": "f394",
+  "title": "Embedded chats stay open",
+  "date": "2026-11-26",
+  "area": "Composer & chat",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f393",
+  "title": "Whiteboard Agent is a real chat",
+  "date": "2026-11-26",
+  "area": "Composer & chat",
+  "group": "Whiteboard",
+  "summary": ""
+ },
+ {
+  "id": "f392",
+  "title": "Share panel opens without a jump",
+  "date": "2026-11-26",
+  "area": "Appearance & layout",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f391",
+  "title": "Copy a block of a reply",
+  "date": "2026-11-26",
+  "area": "Composer & chat",
+  "group": "Rich chat answers (code, tables, media)",
+  "summary": ""
+ },
+ {
+  "id": "f390",
+  "title": "Selected text uses the accent",
+  "date": "2026-11-26",
+  "area": "Appearance & layout",
+  "group": "Appearance & theming",
+  "summary": ""
+ },
+ {
+  "id": "f389",
+  "title": "Activity fits the window",
+  "date": "2026-11-26",
+  "area": "Other",
+  "group": "Activity panel & automatic AI notes",
+  "summary": ""
+ },
+ {
+  "id": "f388",
+  "title": "Phone screen time and source filters",
+  "date": "2026-11-26",
+  "area": "Phone app",
+  "group": "Activity panel & automatic AI notes",
+  "summary": ""
+ },
+ {
+  "id": "f387",
+  "title": "Hourly AI notes",
+  "date": "2026-11-26",
+  "area": "Notes",
+  "group": "Activity panel & automatic AI notes",
+  "summary": ""
+ },
+ {
+  "id": "f386",
+  "title": "Activity Ask",
+  "date": "2026-11-26",
+  "area": "App CLI",
+  "group": "Activity panel & automatic AI notes",
+  "summary": ""
+ },
+ {
+  "id": "f385",
+  "title": "ClickUp attachments and glass controls",
+  "date": "2026-11-26",
+  "area": "Appearance & layout",
+  "group": "ClickUp integration",
+  "summary": ""
+ },
+ {
+  "id": "f384",
+  "title": "Whiteboard tool for chats",
+  "date": "2026-11-24",
+  "area": "App CLI",
+  "group": "Whiteboard",
+  "summary": ""
+ },
+ {
+  "id": "f383",
+  "title": "Sheet backgrounds",
+  "date": "2026-11-24",
+  "area": "Appearance & layout",
+  "group": "Live wallpapers & wallpaper effects",
+  "summary": ""
+ },
+ {
+  "id": "f382",
+  "title": "Whiteboard drawings land",
+  "date": "2026-11-24",
+  "area": "Other",
+  "group": "Whiteboard",
+  "summary": ""
+ },
+ {
+  "id": "f381",
+  "title": "Whiteboard reply dot",
+  "date": "2026-11-24",
+  "area": "Composer & chat",
+  "group": "Whiteboard",
+  "summary": ""
+ },
+ {
+  "id": "f380",
+  "title": "Copy and hand over only what the work needs",
+  "date": "2026-11-24",
+  "area": "Tasks & Sessions manager",
+  "group": "Multiple agents in one chat",
+  "summary": "Useful-only copy and session text"
+ },
+ {
+  "id": "f379",
+  "title": "ClickUp: continue a task in an existing chat",
+  "date": "2026-11-24",
+  "area": "Composer & chat",
+  "group": "ClickUp integration",
+  "summary": ""
+ },
+ {
+  "id": "f378",
+  "title": "ClickUp panel width handle in the gap",
+  "date": "2026-11-24",
+  "area": "Appearance & layout",
+  "group": "ClickUp integration",
+  "summary": ""
+ },
+ {
+  "id": "f377",
+  "title": "ClickUp: always in the sidebar, pinned List, untick-to-hide Status menu",
+  "date": "2026-11-24",
+  "area": "Appearance & layout",
+  "group": "ClickUp integration",
+  "summary": ""
+ },
+ {
+  "id": "f376",
+  "title": "Sakha chat: Stop, Send now, room between turns",
+  "date": "2026-11-24",
+  "area": "Sakhas",
+  "group": "Sakhas (persistent agents)",
+  "summary": ""
+ },
+ {
+  "id": "f375",
+  "title": "Composer repos chip for a folder holding several repos",
+  "date": "2026-11-22",
+  "area": "Composer & chat",
+  "group": "Composer & Quick composer",
+  "summary": ""
+ },
+ {
+  "id": "f374",
+  "title": "Phone notifications as Hari-Phone banners",
+  "date": "2026-11-22",
+  "area": "Phone app",
+  "group": "Notifications",
+  "summary": ""
+ },
+ {
+  "id": "f373",
+  "title": "Hari-Desktop banners show reply, project, model and account",
+  "date": "2026-11-22",
+  "area": "Phone app",
+  "group": "Notifications",
+  "summary": ""
+ },
+ {
+  "id": "f372",
+  "title": "Interactive Sakha sessions",
+  "date": "2026-11-22",
+  "area": "Sakhas",
+  "group": "Sakhas (persistent agents)",
+  "summary": ""
+ },
+ {
+  "id": "f371",
+  "title": "ClickUp page",
+  "date": "2026-11-22",
+  "area": "Other",
+  "group": "ClickUp integration",
+  "summary": ""
+ },
+ {
+  "id": "f370",
+  "title": "Inbox tab in the project sidebar",
+  "date": "2026-11-22",
+  "area": "Inbox & integrations",
+  "group": "Inbox (GitHub, GitLab, Linear, Jira, Azure DevOps)",
+  "summary": ""
+ },
+ {
+  "id": "f369",
+  "title": "Sakha reply bar always visible",
+  "date": "2026-11-22",
+  "area": "Sakhas",
+  "group": "Sakhas (persistent agents)",
+  "summary": ""
+ },
+ {
+  "id": "f368",
+  "title": "Working panel shows when a run finished",
+  "date": "2026-11-22",
+  "area": "Appearance & layout",
+  "group": "Working agents dock",
+  "summary": ""
+ },
+ {
+  "id": "f367",
+  "title": "Repository dropdown beside Workspace",
+  "date": "2026-11-22",
+  "area": "Other",
+  "group": "Git & worktrees",
+  "summary": ""
+ },
+ {
+  "id": "f366",
+  "title": "Share panel folds down from the top",
+  "date": "2026-11-22",
+  "area": "Appearance & layout",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f365",
+  "title": "Picked files keep their names",
+  "date": "2026-11-20",
+  "area": "Phone app",
+  "group": "Editor & file viewing",
+  "summary": ""
+ },
+ {
+  "id": "f364",
+  "title": "Group colour styles and sliding groups",
+  "date": "2026-11-20",
+  "area": "Editor & files",
+  "group": "Appearance & theming",
+  "summary": ""
+ },
+ {
+  "id": "f363",
+  "title": "Subtasks",
+  "date": "2026-11-20",
+  "area": "Phone app",
+  "group": "Task manager",
+  "summary": ""
+ },
+ {
+  "id": "f362",
+  "title": "Repository colours in a folder holding several repos",
+  "date": "2026-11-20",
+  "area": "Editor & files",
+  "group": "Git & worktrees",
+  "summary": ""
+ },
+ {
+  "id": "f361",
+  "title": "Right-click anywhere on a Share link card to open it in the default…",
+  "date": "2026-11-20",
+  "area": "Other",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Right-click anywhere on a Share link card to open it in the default browser.",
+  "body": "Right-click anywhere on a Share link card to open it in the default browser. Link items on the whole Share link card"
+ },
+ {
+  "id": "f360",
+  "title": "Changes and History work on a folder that holds several git repositories",
+  "date": "2026-11-20",
+  "area": "Git & worktrees",
+  "group": "Git & worktrees",
+  "summary": "Repository switcher for multi-repo folders"
+ },
+ {
+  "id": "f359",
+  "title": "A file a chat names opens even when it lives in another project",
+  "date": "2026-11-20",
+  "area": "Editor & files",
+  "group": "Editor & file viewing",
+  "summary": "Files outside the project open from related projects"
+ },
+ {
+  "id": "f358",
+  "title": "Hari's session list names the account beside the model",
+  "date": "2026-11-20",
+  "area": "Phone app",
+  "group": "Multiple accounts per provider",
+  "summary": ""
+ },
+ {
+  "id": "f357",
+  "title": "Hari's always-on \"Watching your computer\" notification closes when…",
+  "date": "2026-11-20",
+  "area": "Phone app",
+  "group": "Notifications",
+  "summary": "Hari's always-on \"Watching your computer\" notification closes when MonoCode can't be reached.",
+  "body": "Hari's always-on \"Watching your computer\" notification closes when MonoCode can't be reached. Background watching follows the computer"
+ },
+ {
+  "id": "f356",
+  "title": "Select text bar stays; Share tables scroll and long texts fold",
+  "date": "2026-11-19",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f355",
+  "title": "Claude's background tasks show and keep going",
+  "date": "2026-11-19",
+  "area": "Appearance & layout",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Interactive Claude background work"
+ },
+ {
+  "id": "f354",
+  "title": "Hari's side menu closes from the dimmed strip while a chat is still…",
+  "date": "2026-11-19",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Hari's side menu closes from the dimmed strip while a chat is still loading.",
+  "body": "Hari's side menu closes from the dimmed strip while a chat is still loading. Strip tap on the UI thread"
+ },
+ {
+  "id": "f353",
+  "title": "Hari shows what Windows itself holds in memory",
+  "date": "2026-11-19",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": "Windows' own memory on Hari's Computer screen"
+ },
+ {
+  "id": "f352",
+  "title": "Claude Code's own tools stay off until switched on for a project",
+  "date": "2026-11-19",
+  "area": "Providers & accounts",
+  "group": "MCP manager",
+  "summary": ""
+ },
+ {
+  "id": "f351",
+  "title": "Hari's swipe back follows the thumb",
+  "date": "2026-11-19",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f350",
+  "title": "Hari's side menu always closes from the dimmed strip",
+  "date": "2026-11-19",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f349",
+  "title": "Hari's chat composer comes back open with its draft",
+  "date": "2026-11-19",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f348",
+  "title": "Desktop Share shows Copy and the day and time under each message",
+  "date": "2026-11-19",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Desktop Share shows Copy and the day and time under each message, outside the card, as the phone does.",
+  "body": "Desktop Share shows Copy and the day and time under each message, outside the card, as the phone does. Desktop Share message row"
+ },
+ {
+  "id": "f347",
+  "title": "Share has a search on desktop and phone",
+  "date": "2026-11-19",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f346",
+  "title": "Share keeps 100, 250, 500 or 1000 messages, set in Settings on either…",
+  "date": "2026-11-19",
+  "area": "Composer & chat",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Share keeps 100, 250, 500 or 1000 messages, set in Settings on either side.",
+  "body": "Share keeps 100, 250, 500 or 1000 messages, set in Settings on either side. Share history limit"
+ },
+ {
+  "id": "f345",
+  "title": "A link in the desktop's Share panel has open and copy items on…",
+  "date": "2026-11-19",
+  "area": "Appearance & layout",
+  "group": "Share (phone ↔ computer)",
+  "summary": "A link in the desktop's Share panel has open and copy items on right-click.",
+  "body": "A link in the desktop's Share panel has open and copy items on right-click. Share link menu"
+ },
+ {
+  "id": "f344",
+  "title": "Bookmarks from the phone land in the desktop's session Bookmarks list",
+  "date": "2026-11-19",
+  "area": "Phone app",
+  "group": "Session overview (per-chat panel)",
+  "summary": ""
+ },
+ {
+  "id": "f343",
+  "title": "Command Code is asked to keep working until the task is done",
+  "date": "2026-11-19",
+  "area": "Other",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": ""
+ },
+ {
+  "id": "f342",
+  "title": "Phone code blocks wrap, and code, tables and quotes have the desktop's…",
+  "date": "2026-11-19",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Phone code blocks wrap, and code, tables and quotes have the desktop's block actions.",
+  "body": "Phone code blocks wrap, and code, tables and quotes have the desktop's block actions. Phone block actions and wrap"
+ },
+ {
+  "id": "f341",
+  "title": "Select text opens a whole phone reply as one selectable page",
+  "date": "2026-11-19",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f340",
+  "title": "The chat composer settles where the keyboard really is when Hari comes…",
+  "date": "2026-11-18",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "The chat composer settles where the keyboard really is when Hari comes back into view.",
+  "body": "The chat composer settles where the keyboard really is when Hari comes back into view. Composer after minimise"
+ },
+ {
+  "id": "f339",
+  "title": "A file tapped in the computer's files saves straight to Downloads/Hari",
+  "date": "2026-11-18",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Save to phone"
+ },
+ {
+  "id": "f338",
+  "title": "Swipes work the same everywhere in Hari",
+  "date": "2026-11-18",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Global swipes"
+ },
+ {
+  "id": "f337",
+  "title": "Hari reopens each place where you left it",
+  "date": "2026-11-18",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Place memory"
+ },
+ {
+  "id": "f336",
+  "title": "Tasks, Notes, Computer (Share and Control) and Notifications are main…",
+  "date": "2026-11-18",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Tasks, Notes, Computer (Share and Control) and Notifications are main screens in Hari.",
+  "body": "Tasks, Notes, Computer (Share and Control) and Notifications are main screens in Hari. Places, not sheets"
+ },
+ {
+  "id": "f335",
+  "title": "The phone's back goes up a folder in the computer's files",
+  "date": "2026-11-18",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": ""
+ },
+ {
+  "id": "f334",
+  "title": "Hari's side menu shuts when the app is minimised",
+  "date": "2026-11-18",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Menu shut on minimise"
+ },
+ {
+  "id": "f333",
+  "title": "Hari switches without leaving layers behind",
+  "date": "2026-11-18",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f332",
+  "title": "Hari deletes the update file once it is installed",
+  "date": "2026-11-17",
+  "area": "Phone app",
+  "group": "Installer, updates & dev tooling",
+  "summary": ""
+ },
+ {
+  "id": "f331",
+  "title": "Hari chats open at the newest message and stay put while you scroll",
+  "date": "2026-11-17",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Phone chat opening and scroll"
+ },
+ {
+  "id": "f330",
+  "title": "Hari sessions: pin on the phone",
+  "date": "2026-11-17",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Phone session pins"
+ },
+ {
+  "id": "f329",
+  "title": "Tables and code scroll sideways without opening the side menu",
+  "date": "2026-11-17",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f328",
+  "title": "Desktop Share pins in a card",
+  "date": "2026-11-17",
+  "area": "Other",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f327",
+  "title": "Desktop Share header in one row",
+  "date": "2026-11-17",
+  "area": "Other",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f326",
+  "title": "Desktop Share panel unrolls from the top",
+  "date": "2026-11-17",
+  "area": "Appearance & layout",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f325",
+  "title": "Desktop side panels keep their width after minimising",
+  "date": "2026-11-17",
+  "area": "Appearance & layout",
+  "group": "Workspace layouts: tabs, splits & panels",
+  "summary": "Panel width while minimised"
+ },
+ {
+  "id": "f324",
+  "title": "Phone notifications come back by themselves after an update",
+  "date": "2026-11-17",
+  "area": "Phone app",
+  "group": "Notifications",
+  "summary": "Notification reader restart"
+ },
+ {
+  "id": "f323",
+  "title": "Hari Share: lists no longer squeeze a message",
+  "date": "2026-11-17",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Hari Share list width"
+ },
+ {
+  "id": "f322",
+  "title": "Desktop Share has tabs",
+  "date": "2026-11-17",
+  "area": "Appearance & layout",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Desktop Share tabs and Settings view"
+ },
+ {
+  "id": "f321",
+  "title": "Old Antigravity automations run again",
+  "date": "2026-11-17",
+  "area": "Providers & accounts",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": "Automations off the removed antigravity harness"
+ },
+ {
+  "id": "f320",
+  "title": "Hari Share: extra actions in the hold menu",
+  "date": "2026-11-17",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Hari Share hold menu and card row"
+ },
+ {
+  "id": "f319",
+  "title": "Interactive Claude sends long messages again",
+  "date": "2026-11-17",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Interactive CLI scrolled input box"
+ },
+ {
+  "id": "f318",
+  "title": "Hari one-handed: side menu on the right, Share background",
+  "date": "2026-11-17",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f317",
+  "title": "Hari Tasks: pickers that fit, a full editor, and an update fallback",
+  "date": "2026-11-17",
+  "area": "Phone app",
+  "group": "Task manager",
+  "summary": ""
+ },
+ {
+  "id": "f316",
+  "title": "Hari Share chat tidier, and Delete is back",
+  "date": "2026-11-17",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f315",
+  "title": "Phone notifications in desktop Share",
+  "date": "2026-11-16",
+  "area": "Phone app",
+  "group": "Notifications",
+  "summary": ""
+ },
+ {
+  "id": "f314",
+  "title": "Markdown Live mode removed",
+  "date": "2026-11-16",
+  "area": "Editor & files",
+  "group": "Editor & file viewing",
+  "summary": "Live removal"
+ },
+ {
+  "id": "f313",
+  "title": "Share opens smoothly",
+  "date": "2026-11-16",
+  "area": "Other",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Share smoothness"
+ },
+ {
+  "id": "f312",
+  "title": "Update check never hides a release",
+  "date": "2026-11-15",
+  "area": "Other",
+  "group": "Installer, updates & dev tooling",
+  "summary": ""
+ },
+ {
+  "id": "f311",
+  "title": "Share bar",
+  "date": "2026-11-15",
+  "area": "Other",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f310",
+  "title": "Restart and Shut down from the phone",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": ""
+ },
+ {
+  "id": "f309",
+  "title": "Minimal mode from the phone",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": ""
+ },
+ {
+  "id": "f308",
+  "title": "Share stays in step on both sides",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Share history fill-in, synced remove, file endings, one-card bubble"
+ },
+ {
+  "id": "f307",
+  "title": "Share reads as a chat",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Hari Share composer at the bottom"
+ },
+ {
+  "id": "f306",
+  "title": "Faster update downloads",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Installer, updates & dev tooling",
+  "summary": ""
+ },
+ {
+  "id": "f305",
+  "title": "Launch on startup (Windows)",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Windows support",
+  "summary": ""
+ },
+ {
+  "id": "f304",
+  "title": "Quit Hari (Android)",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f303",
+  "title": "A chat opened from a notification no longer stays on its spinner",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Notifications",
+  "summary": "Chat never waits behind its spinner"
+ },
+ {
+  "id": "f302",
+  "title": "Share is always one tap away on the phone",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Share always in the drawer; Back closes a composer picture; thin picture frame"
+ },
+ {
+  "id": "f301",
+  "title": "Sharing text from the phone no longer freezes the computer",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Phone outbox handled off the phone-service lock"
+ },
+ {
+  "id": "f300",
+  "title": "The chat box stays put when a picker opens",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Composer & Quick composer",
+  "summary": "Composer held in place while a picker is open"
+ },
+ {
+  "id": "f299",
+  "title": "Hari usage with real time left",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Usage & quota tracking",
+  "summary": "Hari usage time left; refresh in the header"
+ },
+ {
+  "id": "f298",
+  "title": "Hari's Control tab as a control centre, and extra dimming",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": ""
+ },
+ {
+  "id": "f297",
+  "title": "Desktop Share panel, fixed properly",
+  "date": "2026-11-15",
+  "area": "Appearance & layout",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f296",
+  "title": "Clearer phone notifications",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Notifications",
+  "summary": ""
+ },
+ {
+  "id": "f295",
+  "title": "Claude's terminal on the phone",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Terminal",
+  "summary": ""
+ },
+ {
+  "id": "f294",
+  "title": "Share without opening anything",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Background share, Android and Explorer"
+ },
+ {
+  "id": "f293",
+  "title": "Desktop Share panel",
+  "date": "2026-11-15",
+  "area": "Appearance & layout",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Desktop Share panel glass and hover actions"
+ },
+ {
+  "id": "f292",
+  "title": "Hari Share messages",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Hari Share footer actions and kept draft"
+ },
+ {
+  "id": "f291",
+  "title": "Phone composer keeps up with long prompts",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f290",
+  "title": "Hari phone polish",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f289",
+  "title": "Hari Computer hub as a proper modal on Android",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f288",
+  "title": "Browse files both ways",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": ""
+ },
+ {
+  "id": "f287",
+  "title": "Usage everywhere",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Usage & quota tracking",
+  "summary": "Command Code usage, phone Usage page"
+ },
+ {
+  "id": "f286",
+  "title": "Camera and Bluetooth",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": ""
+ },
+ {
+  "id": "f285",
+  "title": "The computer's sound and media",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": ""
+ },
+ {
+  "id": "f284",
+  "title": "Hari Control tab tidy",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": "Control tab spinners, folding, one-line Network, no Lock"
+ },
+ {
+  "id": "f283",
+  "title": "Hibernate when idle",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Auto-hibernate & idle handling",
+  "summary": ""
+ },
+ {
+  "id": "f282",
+  "title": "Send to Share from menus",
+  "date": "2026-11-15",
+  "area": "Editor & files",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f281",
+  "title": "Share as a side panel, synced both ways",
+  "date": "2026-11-15",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Share side panel, synced pins/saves, 1 GB, tap to download"
+ },
+ {
+  "id": "f280",
+  "title": "Storage: Project filter and smoother scrolling",
+  "date": "2026-11-14",
+  "area": "Settings & keybindings",
+  "group": "Settings, keybindings & search",
+  "summary": "Storage Project filter, app dropdowns, lighter scrolling"
+ },
+ {
+  "id": "f279",
+  "title": "One Computer screen with Share and Control",
+  "date": "2026-11-14",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": "Phone Computer hub, Monitor on, Wake in the side menu, Haptics setting"
+ },
+ {
+  "id": "f278",
+  "title": "Open a chat link on the phone or the computer",
+  "date": "2026-11-14",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f277",
+  "title": "Camera in the + menu",
+  "date": "2026-11-14",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Hari camera attachment"
+ },
+ {
+  "id": "f276",
+  "title": "Quicker composer and smoother chat scrolling",
+  "date": "2026-11-14",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Hari composer and transcript performance"
+ },
+ {
+  "id": "f275",
+  "title": "Aside link: clear names, Claude accounts, no loops",
+  "date": "2026-11-14",
+  "area": "Providers & accounts",
+  "group": "Aside link",
+  "summary": "Aside link fixes: provider keys Aside shows, per-account Claude providers, loop guard, Aside chat ID"
+ },
+ {
+  "id": "f274",
+  "title": "Activity: sites start folded",
+  "date": "2026-11-14",
+  "area": "Other",
+  "group": "Activity panel & automatic AI notes",
+  "summary": ""
+ },
+ {
+  "id": "f273",
+  "title": "Tasks and Notes offline on the phone",
+  "date": "2026-11-14",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f272",
+  "title": "Computer: control the computer from Hari",
+  "date": "2026-11-14",
+  "area": "Phone app",
+  "group": "Control the computer from the phone",
+  "summary": "Computer: stats and control of the computer from Hari, Wake-on-LAN, phone stats and Find my phone"
+ },
+ {
+  "id": "f271",
+  "title": "Share between Hari and the computer",
+  "date": "2026-11-14",
+  "area": "Phone app",
+  "group": "Share (phone ↔ computer)",
+  "summary": ""
+ },
+ {
+  "id": "f270",
+  "title": "Answer from Hari's notifications",
+  "date": "2026-11-14",
+  "area": "Phone app",
+  "group": "Notifications",
+  "summary": "Approve, Deny, Answer and Reply on Hari's panel notifications"
+ },
+ {
+  "id": "f269",
+  "title": "Hari keeps one link open to the computer",
+  "date": "2026-11-14",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Always-open phone link with outboxes"
+ },
+ {
+  "id": "f268",
+  "title": "The Windows app installs as Hari",
+  "date": "2026-11-14",
+  "area": "Phone app",
+  "group": "Installer, updates & dev tooling",
+  "summary": "Release product name Hari"
+ },
+ {
+  "id": "f267",
+  "title": "Aside link (\"Hari\" in Aside)",
+  "date": "2026-11-14",
+  "area": "Phone app",
+  "group": "Aside link",
+  "summary": ""
+ },
+ {
+  "id": "f266",
+  "title": "MCP page shows each MonoCode Claude account's servers",
+  "date": "2026-11-14",
+  "area": "Providers & accounts",
+  "group": "MCP manager",
+  "summary": ""
+ },
+ {
+  "id": "f265",
+  "title": "Whiteboard sends images to Interactive Claude",
+  "date": "2026-11-14",
+  "area": "Providers & accounts",
+  "group": "Whiteboard",
+  "summary": ""
+ },
+ {
+  "id": "f264",
+  "title": "Interactive Claude takes PDFs",
+  "date": "2026-11-14",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Interactive Claude PDF attachments"
+ },
+ {
+  "id": "f263",
+  "title": "Helpers use only the models you picked",
+  "date": "2026-11-14",
+  "area": "Settings & keybindings",
+  "group": "Model picker",
+  "summary": "Helper chain limited to picked models"
+ },
+ {
+  "id": "f262",
+  "title": "Image attachments show as thumbnails",
+  "date": "2026-11-14",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Attachment thumbnails and viewer"
+ },
+ {
+  "id": "f261",
+  "title": "Tool commands unfold on click",
+  "date": "2026-11-14",
+  "area": "Other",
+  "group": "Rich chat answers (code, tables, media)",
+  "summary": "Tool row command unfold"
+ },
+ {
+  "id": "f260",
+  "title": "Interactive Claude: per-chat Reasoning shown",
+  "date": "2026-11-14",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": ""
+ },
+ {
+  "id": "f259",
+  "title": "Interactive Claude shows auto-compaction and background tasks",
+  "date": "2026-11-14",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": ""
+ },
+ {
+  "id": "f258",
+  "title": "Zen: Settings button",
+  "date": "2026-11-14",
+  "area": "Settings & keybindings",
+  "group": "Zen mode",
+  "summary": "Zen: Settings button in the top bar"
+ },
+ {
+  "id": "f257",
+  "title": "Settings model dropdowns show Free and locked models",
+  "date": "2026-11-14",
+  "area": "Settings & keybindings",
+  "group": "Model picker",
+  "summary": ""
+ },
+ {
+  "id": "f256",
+  "title": "Improve prompt says why it used another helper",
+  "date": "2026-11-14",
+  "area": "Composer & chat",
+  "group": "Improve prompt (enhance prompt)",
+  "summary": "Improve prompt names why a fallback helper wrote the rewrite"
+ },
+ {
+  "id": "f255",
+  "title": "Drag a sent image onto a composer",
+  "date": "2026-11-12",
+  "area": "Editor & files",
+  "group": "Composer & Quick composer",
+  "summary": "Drag a sent image or file chip onto any composer to attach it again"
+ },
+ {
+  "id": "f254",
+  "title": "Copy keeps images after a restart",
+  "date": "2026-11-12",
+  "area": "Editor & files",
+  "group": "Composer & Quick composer",
+  "summary": "Copying a sent message includes its images after a restart"
+ },
+ {
+  "id": "f253",
+  "title": "Command Code model picker: Free and locked models",
+  "date": "2026-11-12",
+  "area": "Providers & accounts",
+  "group": "Model picker",
+  "summary": "Command Code picker: plan locks and Free pills from the CLI's cached catalog"
+ },
+ {
+  "id": "f252",
+  "title": "Command Code runs headless, with every model",
+  "date": "2026-11-12",
+  "area": "Providers & accounts",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": ""
+ },
+ {
+  "id": "f251",
+  "title": "Older images in long chats stay visible",
+  "date": "2026-11-12",
+  "area": "Editor & files",
+  "group": "Rich chat answers (code, tables, media)",
+  "summary": "The chat had 60 images, all still on disk.",
+  "body": "The chat had 60 images, all still on disk. Images now hold their URL while mounted, and trimming skips held ones, so the cache only goes over 50 by the number of images on screen and trims when they unmount. Not specific to Interactive Claude: every chat and the Whiteboard chat use the same cache."
+ },
+ {
+  "id": "f250",
+  "title": "Zen: the chat dropdown shows the open chat first",
+  "date": "2026-11-12",
+  "area": "Composer & chat",
+  "group": "Zen mode",
+  "summary": "A chat not in the list yet (new) is built from its open session.",
+  "body": "A chat not in the list yet (new) is built from its open session. Picking it in the pane header closes the dropdown and returns focus to the trigger. Focus mode's lists don't set current, so they are unchanged."
+ },
+ {
+  "id": "f249",
+  "title": "Live Updates can start",
+  "date": "2026-11-12",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f248",
+  "title": "Activity: lists scroll in place, and a day can show only its notes",
+  "date": "2026-11-12",
+  "area": "Notes",
+  "group": "Activity panel & automatic AI notes",
+  "summary": ""
+ },
+ {
+  "id": "f247",
+  "title": "Improve prompt: ✨ rewrites a rough draft into a clear prompt",
+  "date": "2026-11-12",
+  "area": "Composer & chat",
+  "group": "Improve prompt (enhance prompt)",
+  "summary": "Learned style: / term: / rule: lines…"
+ },
+ {
+  "id": "f246",
+  "title": "Interactive Claude: skills are no longer pasted in whole",
+  "date": "2026-11-12",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Now applySkillsToTurn replaces the body of a file skill with source === \"claude\" with a pointer.",
+  "body": "Now applySkillsToTurn replaces the body of a file skill with source === \"claude\" with a pointer. Claude Code 2.1.322 was seen loading both and the account's own skills folder; the…"
+ },
+ {
+  "id": "f245",
+  "title": "Interactive Claude: multi-line messages arrive as your own words",
+  "date": "2026-11-12",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Now chunks(text) splits each part into frames of at most 700 UTF-16 units (tab = 4) and 2 line breaks, never splitting \"\\r\\n\".",
+  "body": "Now chunks(text) splits each part into frames of at most 700 UTF-16 units (tab = 4) and 2 line breaks, never splitting \"\\r\\n\"; past 120 frames (about 240 lines or 80 KB) it keeps one frame per part, since Claude redraws its prompt per paste. Typed letter, /compact, letterless text and…"
+ },
+ {
+  "id": "f244",
+  "title": "Every running session shows on a project's screen",
+  "date": "2026-11-11",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "The skip button, the \"n of m\" counter and the tap-to-fan toggle are gone; a tap on any pill opens that session and its square stops it.",
+  "body": "The skip button, the \"n of m\" counter and the tap-to-fan toggle are gone; a tap on any pill opens that session and its square stops it. A session that starts on the desktop rises in with a buzz; the artwork pulses only if it lands in front."
+ },
+ {
+  "id": "f243",
+  "title": "Reopened long chats no longer spin until you scroll",
+  "date": "2026-11-11",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Now, when a missing row is past the unsettled transcript calls scrollToEnd({animated:false}) once, so the list draws the end and settles there."
+ },
+ {
+  "id": "f242",
+  "title": "Live Updates no longer close the app",
+  "date": "2026-11-11",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "The placeholder notification is gone.",
+  "body": "The placeholder notification is gone. The \"failed\" notice shows Android's message."
+ },
+ {
+  "id": "f241",
+  "title": "No blank chat after quick scrolls",
+  "date": "2026-11-11",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f240",
+  "title": "Hari look: accent, tint and wallpaper",
+  "date": "2026-11-11",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Replaces Hari's themes (Graphite, Ocean, Grove, Ember, Iris, Rose) and accent with a stored look {accent, tint, strength, glass}.",
+  "body": "Replaces Hari's themes (Graphite, Ocean, Grove, Ember, Iris, Rose) and accent with a stored look {accent, tint, strength, glass}; old choices carry over (a tinted theme becomes its accent with tint at 25%). A wallpaper store adds a backdrop drawn once per screen by expo-image (blurred once, no live blur) and dimmed in the page colour (more behind messages); with a wallpaper, pages are clear and cards are glass. Code, Changes, Tasks, Notes and other sheet stacks draw their own backdrop; reading routes dim it more. The project empty-chat photo gets a Dither switch (off by default: the photo itself over the whole screen). The Live Update card takes the accent"
+ },
+ {
+  "id": "f239",
+  "title": "Antigravity ACP is removed",
+  "date": "2026-11-11",
+  "area": "Phone app",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": ""
+ },
+ {
+  "id": "f238",
+  "title": "Hari Tasks can pin to Focus and carry over",
+  "date": "2026-11-11",
+  "area": "Phone app",
+  "group": "Task manager",
+  "summary": "Hari Tasks: per-task Focus pin/unpin and Carry over (unfinished tasks pinned to an earlier day and not in today's Focus are pinned to today)"
+ },
+ {
+  "id": "f237",
+  "title": "Interactive Claude forks show their replies again",
+  "date": "2026-11-11",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": ""
+ },
+ {
+  "id": "f236",
+  "title": "Running projects in the side menu, Tasks filters, colour logo",
+  "date": "2026-11-11",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "Running projects in the side menu, Tasks filters, colour logo; Live Update and Activity fixes."
+ },
+ {
+  "id": "f235",
+  "title": "Activity: a day, week or month of your work",
+  "date": "2026-11-10",
+  "area": "Performance & processes",
+  "group": "Activity panel & automatic AI notes",
+  "summary": ""
+ },
+ {
+  "id": "f234",
+  "title": "Running sessions as an Android Live Update",
+  "date": "2026-11-09",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f233",
+  "title": "The message queue on the phone; no blank chat on going back",
+  "date": "2026-11-09",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f232",
+  "title": "Patient release builds",
+  "date": "2026-11-09",
+  "area": "Phone app",
+  "group": "Installer, updates & dev tooling",
+  "summary": ""
+ },
+ {
+  "id": "f231",
+  "title": "Tasks, Notes and link cards on the phone",
+  "date": "2026-11-08",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f230",
+  "title": "Hari phone app with automatic updates",
+  "date": "2026-11-07",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f229",
+  "title": "Phone companion app",
+  "date": "2026-11-07",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": ""
+ },
+ {
+  "id": "f228",
+  "title": "Terminal button by the chat box; usage bar and terminal in Zen",
+  "date": "2026-11-02",
+  "area": "Usage & quota",
+  "group": "Zen mode",
+  "summary": ""
+ },
+ {
+  "id": "f227",
+  "title": "Session overview stays closed until you open it",
+  "date": "2026-11-02",
+  "area": "Tasks & Sessions manager",
+  "group": "Session overview (per-chat panel)",
+  "summary": ""
+ },
+ {
+  "id": "f226",
+  "title": "Recall sent messages with Up",
+  "date": "2026-11-02",
+  "area": "Composer & chat",
+  "group": "Message queue, steer & drafts",
+  "summary": ""
+ },
+ {
+  "id": "f225",
+  "title": "Zen mode",
+  "date": "2026-11-01",
+  "area": "Other",
+  "group": "Zen mode",
+  "summary": ""
+ },
+ {
+  "id": "f224",
+  "title": "Link card styles",
+  "date": "2026-10-31",
+  "area": "Editor & files",
+  "group": "Link previews & link cards",
+  "summary": ""
+ },
+ {
+  "id": "f223",
+  "title": "Link card and side panel edge fixes",
+  "date": "2026-10-31",
+  "area": "Appearance & layout",
+  "group": "Link previews & link cards",
+  "summary": ""
+ },
+ {
+  "id": "f222",
+  "title": "Links open beside the chat",
+  "date": "2026-10-31",
+  "area": "Composer & chat",
+  "group": "Built-in browser",
+  "summary": ""
+ },
+ {
+  "id": "f221",
+  "title": "Browser bookmarks and Copy all tab links",
+  "date": "2026-10-31",
+  "area": "Appearance & layout",
+  "group": "Built-in browser",
+  "summary": ""
+ },
+ {
+  "id": "f220",
+  "title": "Stop all Browser pages from the process monitor",
+  "date": "2026-10-31",
+  "area": "Performance & processes",
+  "group": "Process manager",
+  "summary": ""
+ },
+ {
+  "id": "f219",
+  "title": "Link cards on every line, and background tabs",
+  "date": "2026-10-31",
+  "area": "Appearance & layout",
+  "group": "Link previews & link cards",
+  "summary": ""
+ },
+ {
+  "id": "f218",
+  "title": "Whiteboard agent keeps working in the background",
+  "date": "2026-10-31",
+  "area": "Appearance & layout",
+  "group": "Whiteboard",
+  "summary": ""
+ },
+ {
+  "id": "f217",
+  "title": "Browser details, device sizes and steady zoom",
+  "date": "2026-10-31",
+  "area": "Composer & chat",
+  "group": "Built-in browser",
+  "summary": ""
+ },
+ {
+  "id": "f216",
+  "title": "Images in the Whiteboard agent chat",
+  "date": "2026-10-31",
+  "area": "Editor & files",
+  "group": "Whiteboard",
+  "summary": ""
+ },
+ {
+  "id": "f215",
+  "title": "One Web links setting",
+  "date": "2026-10-31",
+  "area": "Settings & keybindings",
+  "group": "Link previews & link cards",
+  "summary": "Settings row terminal-links relabelled \"Web links\"."
+ },
+ {
+  "id": "f214",
+  "title": "Panels slide in and out",
+  "date": "2026-10-31",
+  "area": "Appearance & layout",
+  "group": "Workspace layouts: tabs, splits & panels",
+  "summary": ""
+ },
+ {
+  "id": "f213",
+  "title": "Chats keep working with a Browser page open",
+  "date": "2026-10-31",
+  "area": "Composer & chat",
+  "group": "Built-in browser",
+  "summary": "Guard…"
+ },
+ {
+  "id": "f212",
+  "title": "Link cards in place",
+  "date": "2026-10-31",
+  "area": "Editor & files",
+  "group": "Link previews & link cards",
+  "summary": ""
+ },
+ {
+  "id": "f211",
+  "title": "Custom Browser page sizes",
+  "date": "2026-10-31",
+  "area": "Other",
+  "group": "Built-in browser",
+  "summary": ""
+ },
+ {
+  "id": "f210",
+  "title": "Right-click menu on Browser pages",
+  "date": "2026-10-31",
+  "area": "Settings & keybindings",
+  "group": "Built-in browser",
+  "summary": "Found while testing: with a Browser page attached, Tauri no longer treats the main window as a webview…"
+ },
+ {
+  "id": "f209",
+  "title": "Browser page freezes under overlays",
+  "date": "2026-10-31",
+  "area": "Settings & keybindings",
+  "group": "Built-in browser",
+  "summary": "When the overlap ends the page shows again and the picture drops a moment later.",
+  "body": "When the overlap ends the page shows again and the picture drops a moment later. Non-Windows: hides as before."
+ },
+ {
+  "id": "f208",
+  "title": "Grey window comes back by itself",
+  "date": "2026-10-31",
+  "area": "Git & worktrees",
+  "group": "Windows support",
+  "summary": ""
+ },
+ {
+  "id": "f207",
+  "title": "Smart link chips",
+  "date": "2026-10-31",
+  "area": "Other",
+  "group": "Link previews & link cards",
+  "summary": ""
+ },
+ {
+  "id": "f206",
+  "title": "Free OpenCode models listed first",
+  "date": "2026-10-31",
+  "area": "Providers & accounts",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": ""
+ },
+ {
+  "id": "f205",
+  "title": "Account picker in Sakha settings",
+  "date": "2026-10-31",
+  "area": "Sakhas",
+  "group": "Multiple accounts per provider",
+  "summary": ""
+ },
+ {
+  "id": "f204",
+  "title": "Images and files go to Antigravity CLI",
+  "date": "2026-10-31",
+  "area": "Providers & accounts",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": ""
+ },
+ {
+  "id": "f203",
+  "title": "Antigravity AI helpers run through the CLI",
+  "date": "2026-10-31",
+  "area": "Providers & accounts",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": ""
+ },
+ {
+  "id": "f202",
+  "title": "Browser side panel, tabs and chat context",
+  "date": "2026-10-31",
+  "area": "Composer & chat",
+  "group": "Built-in browser",
+  "summary": ""
+ },
+ {
+  "id": "f201",
+  "title": "Open a view from the + beside the tabs",
+  "date": "2026-10-31",
+  "area": "Appearance & layout",
+  "group": "Workspace layouts: tabs, splits & panels",
+  "summary": ""
+ },
+ {
+  "id": "f200",
+  "title": "Model picker rows click anywhere",
+  "date": "2026-10-31",
+  "area": "Providers & accounts",
+  "group": "Model picker",
+  "summary": "The row now picks on click; the name button stretches; the favourite star keeps stopPropagation."
+ },
+ {
+  "id": "f199",
+  "title": "Whiteboard agent can use Interactive Claude",
+  "date": "2026-10-31",
+  "area": "Providers & accounts",
+  "group": "Whiteboard",
+  "summary": ""
+ },
+ {
+  "id": "f198",
+  "title": "Browser tab",
+  "date": "2026-10-31",
+  "area": "Appearance & layout",
+  "group": "Built-in browser",
+  "summary": "Rust tests not run (rustc crash on this PC); cargo check clean."
+ },
+ {
+  "id": "f197",
+  "title": "Link right-click menu",
+  "date": "2026-10-31",
+  "area": "Settings & keybindings",
+  "group": "Link previews & link cards",
+  "summary": ""
+ },
+ {
+  "id": "f196",
+  "title": "Sakhas panel clears the bell",
+  "date": "2026-10-31",
+  "area": "Sakhas",
+  "group": "Sakhas (persistent agents)",
+  "summary": ""
+ },
+ {
+  "id": "f195",
+  "title": "Account switch asks each time",
+  "date": "2026-10-31",
+  "area": "Providers & accounts",
+  "group": "Multiple accounts per provider",
+  "summary": ""
+ },
+ {
+  "id": "f194",
+  "title": "Whiteboard upgrades",
+  "date": "2026-10-31",
+  "area": "Composer & chat",
+  "group": "Whiteboard",
+  "summary": ""
+ },
+ {
+  "id": "f193",
+  "title": "Drafts on top",
+  "date": "2026-10-31",
+  "area": "Composer & chat",
+  "group": "Session manager (Kanban board)",
+  "summary": ""
+ },
+ {
+  "id": "f192",
+  "title": "Chat code, tables and quotes",
+  "date": "2026-10-31",
+  "area": "Composer & chat",
+  "group": "Rich chat answers (code, tables, media)",
+  "summary": ""
+ },
+ {
+  "id": "f191",
+  "title": "Account name in the sidebar",
+  "date": "2026-10-31",
+  "area": "Providers & accounts",
+  "group": "Multiple accounts per provider",
+  "summary": ""
+ },
+ {
+  "id": "f190",
+  "title": "Antigravity CLI Reasoning and real errors; Antigravity ACP MCP servers",
+  "date": "2026-10-31",
+  "area": "Providers & accounts",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": ""
+ },
+ {
+  "id": "f189",
+  "title": "Whiteboard",
+  "date": "2026-10-30",
+  "area": "Terminal",
+  "group": "Whiteboard",
+  "summary": ""
+ },
+ {
+  "id": "f188",
+  "title": "Summary tidy, Send now, pickers and Operator fixes",
+  "date": "2026-10-30",
+  "area": "App CLI",
+  "group": "Session overview (per-chat panel)",
+  "summary": ""
+ },
+ {
+  "id": "f187",
+  "title": "Session overview",
+  "date": "2026-10-29",
+  "area": "Tasks & Sessions manager",
+  "group": "Session overview (per-chat panel)",
+  "summary": ""
+ },
+ {
+  "id": "f186",
+  "title": "Session panel",
+  "date": "2026-10-28",
+  "area": "Composer & chat",
+  "group": "Session overview (per-chat panel)",
+  "summary": "Rust table data, created in init and deleted with the session; / on emit monocode:session-panel-changed."
+ },
+ {
+  "id": "f185",
+  "title": "AI session metadata and cover on open",
+  "date": "2026-10-28",
+  "area": "Settings & keybindings",
+  "group": "Session overview (per-chat panel)",
+  "summary": ""
+ },
+ {
+  "id": "f184",
+  "title": "Continue",
+  "date": "2026-10-27",
+  "area": "Composer & chat",
+  "group": "Continue in a new chat (context card)",
+  "summary": ""
+ },
+ {
+  "id": "f183",
+  "title": "Sidechat context once, find pulse, quote actions",
+  "date": "2026-10-27",
+  "area": "Editor & files",
+  "group": "Multiple agents in one chat",
+  "summary": ""
+ },
+ {
+  "id": "f182",
+  "title": "Interactive Claude delivery",
+  "date": "2026-10-27",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": ""
+ },
+ {
+  "id": "f181",
+  "title": "Interactive Claude: when Claude is working on a turn MonoCode did not…",
+  "date": "2026-10-27",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": ""
+ },
+ {
+  "id": "f180",
+  "title": "Settings → General → Cover idle sessions",
+  "date": "2026-10-27",
+  "area": "Notes",
+  "group": "Auto-hibernate & idle handling",
+  "summary": "Capture-phase pointerdown/keydown/wheel/touchstart uncover and restart the wait.",
+  "body": "Capture-phase pointerdown/keydown/wheel/touchstart uncover and restart the wait; pointermove peeks when covered (overlay fades and lets the pointer through), else counts as activity."
+ },
+ {
+  "id": "f179",
+  "title": "Workspace split panes are rounded cards with gaps",
+  "date": "2026-10-26",
+  "area": "Appearance & layout",
+  "group": "Workspace layouts: tabs, splits & panels",
+  "summary": "Workspace split panes are rounded cards with gaps, like Focus mode, and the focused pane's ring glides between them."
+ },
+ {
+  "id": "f178",
+  "title": "In Notes, Tasks and the Session metadata dialog, Ctrl+E toggles…",
+  "date": "2026-10-23",
+  "area": "Editor & files",
+  "group": "Editor & file viewing",
+  "summary": "Links, buttons, inputs, media keep their double-click.",
+  "body": "Links, buttons, inputs, media keep their double-click. Tabs show the shortcut (aria-keyshortcuts, tooltip). File viewer…"
+ },
+ {
+  "id": "f177",
+  "title": "Session metadata: any chat can get a label and markdown notes",
+  "date": "2026-10-22",
+  "area": "Editor & files",
+  "group": "Session overview (per-chat panel)",
+  "summary": "Session metadata: any chat can get a label and markdown notes (right-click → Session metadata…)."
+ },
+ {
+  "id": "f176",
+  "title": "Typing # in the chat composer or Quick Composer lists Todo tasks of…",
+  "date": "2026-10-22",
+  "area": "Composer & chat",
+  "group": "Task manager",
+  "summary": "Closes on space after #, ##, or no match, so Markdown headings and issue numbers type normally."
+ },
+ {
+  "id": "f175",
+  "title": "Background git reads share a limit of four running at once",
+  "date": "2026-10-22",
+  "area": "Performance & processes",
+  "group": "Performance panel & speed work",
+  "summary": "New module: a Mutex/Condvar counter per lane, admit(lane) returns a slot that frees on drop.",
+  "body": "New module: a Mutex/Condvar counter per lane, admit(lane) returns a slot that frees on drop. Read allows 4 git processes at once across all repos, Network (fetch, used by PR diff deepening) allows 2. Taken in (lane by subcommand), (file listing, content search, PR full-context diff) and the per-worktree status/rev-list pair in Writes through (stage, commit, checkout, push, pull, discard, stash) and clone take no slot, so a click never queues behind reads. A slot covers one git process and is never held across calls, so holders cannot deadlock. Left outside on purpose: (reached from the sync command on the window's thread, where waiting would…"
+ },
+ {
+  "id": "f174",
+  "title": "The saved-data database flushes to disk at checkpoints instead of on…",
+  "date": "2026-10-22",
+  "area": "Performance & processes",
+  "group": "Performance panel & speed work",
+  "summary": "In WAL mode NORMAL syncs the WAL at checkpoints, not on every commit.",
+  "body": "In WAL mode NORMAL syncs the WAL at checkpoints, not on every commit. An app crash loses nothing; a power cut or OS crash can lose the last few commits, and the database never corrupts. The two reader connections do not write, so they keep the default. Watch: Performance log and save timings, and any missing recent saves after a power cut or Windows crash (record it in the changelog)."
+ },
+ {
+  "id": "f173",
+  "title": "Grouped Focus drag-to-arrange offers side and top/bottom drops",
+  "date": "2026-10-22",
+  "area": "Composer & chat",
+  "group": "Focus mode",
+  "summary": "Each other project's own grid stays the same.",
+  "body": "Each other project's own grid stays the same. Center still swaps in place. The pane header title is \"Drag to move\" in both modes."
+ },
+ {
+  "id": "f172",
+  "title": "Focus pane edges, the Git graph height, the Session Manager divider…",
+  "date": "2026-10-22",
+  "area": "Tasks & Sessions manager",
+  "group": "Performance panel & speed work",
+  "summary": "Session Manager divider: writes the board side's % width per frame and sets width on release; adds html.is-resizing."
+ },
+ {
+  "id": "f171",
+  "title": "Dragging the line between workspace split panes moves them without a…",
+  "date": "2026-10-22",
+  "area": "Performance & processes",
+  "group": "Performance panel & speed work",
+  "summary": ""
+ },
+ {
+  "id": "f170",
+  "title": "Focus chat search picks a project from a menu beside Model",
+  "date": "2026-10-22",
+  "area": "Notes",
+  "group": "Focus mode",
+  "summary": "Nesting works through a module-level dismiss stack in Popover: each dismissable popover registers a layer whose parent comes from React context, a pointer…",
+  "body": "Nesting works through a module-level dismiss stack in Popover: each dismissable popover registers a layer whose parent comes from React context, a pointer inside a later layer is not outside earlier ones, and only the top layer takes Escape."
+ },
+ {
+  "id": "f169",
+  "title": "Chats started from another chat show a coloured icon",
+  "date": "2026-10-22",
+  "area": "Terminal",
+  "group": "Multiple agents in one chat",
+  "summary": ""
+ },
+ {
+  "id": "f168",
+  "title": "A test fails the build check if any backend command touches the…",
+  "date": "2026-10-22",
+  "area": "Performance & processes",
+  "group": "Performance panel & speed work",
+  "summary": "A test fails the build check if any backend command touches the saved-data store on the window's threads.",
+  "body": "A test fails the build check if any backend command touches the saved-data store on the window's threads. Textual: it sees only the command's own body."
+ },
+ {
+  "id": "f167",
+  "title": "Opening a terminal and continuing a Claude chat on another account run…",
+  "date": "2026-10-22",
+  "area": "Performance & processes",
+  "group": "Multiple accounts per provider",
+  "summary": ""
+ },
+ {
+  "id": "f166",
+  "title": "Removing a worktree no longer holds the shared database lock while git…",
+  "date": "2026-10-22",
+  "area": "Performance & processes",
+  "group": "Performance panel & speed work",
+  "summary": ""
+ },
+ {
+  "id": "f165",
+  "title": "The Notes + menu (File note under…) lists every remembered project",
+  "date": "2026-10-22",
+  "area": "Editor & files",
+  "group": "Notes",
+  "summary": "The Notes + menu (File note under…) lists every remembered project, not just six, and scrolls when the list is long.",
+  "body": "The Notes + menu (File note under…) lists every remembered project, not just six, and scrolls when the list is long. The cap is removed; the current project still comes first and Personal last."
+ },
+ {
+  "id": "f164",
+  "title": "Chat lists, transcript pages, tasks and notes load while a save is…",
+  "date": "2026-10-22",
+  "area": "Performance & processes",
+  "group": "Performance panel & speed work",
+  "summary": "Chat lists, transcript pages, tasks and notes load while a save is still writing.",
+  "body": "Chat lists, transcript pages, tasks and notes load while a save is still writing. A list can miss a save still being written (it shows the last committed state)."
+ },
+ {
+  "id": "f163",
+  "title": "A chat's branch and repo are read from the .git folder instead of…",
+  "date": "2026-10-22",
+  "area": "Performance & processes",
+  "group": "Performance panel & speed work",
+  "summary": "When the files cannot decide it returns the last known value or the partial file result at once and refreshes with git on a git-info-refresh thread, at most one…",
+  "body": "When the files cannot decide it returns the last known value or the partial file result at once and refreshes with git on a git-info-refresh thread, at most one per folder (a claim set). Cached results are kept 10 minutes as the fallback. adds timeouts to every read (5 s branch lookup, 30 s reads, 120 s fetch) and kills a git that runs over."
+ },
+ {
+  "id": "f162",
+  "title": "Notes, tasks, sessions and other saved data load and save off the…",
+  "date": "2026-10-22",
+  "area": "Performance & processes",
+  "group": "Performance panel & speed work",
+  "summary": "JS names, arguments and results are unchanged. takes the lock the same way."
+ },
+ {
+  "id": "f161",
+  "title": "A sidechat of a sidechat (and deeper) nests in the project sidebar…",
+  "date": "2026-10-22",
+  "area": "Terminal",
+  "group": "Multiple agents in one chat",
+  "summary": "A sidechat of a sidechat (and deeper) nests in the project sidebar instead of disappearing.",
+  "body": "A sidechat of a sidechat (and deeper) nests in the project sidebar instead of disappearing. An extra row now shows when its parent chain reaches a listed chat through other shown extras; orphans and loops are still dropped, and listed chats never vanish."
+ },
+ {
+  "id": "f160",
+  "title": "In Focus mode, Ask in sidechat, Handoff and Second opinion open as…",
+  "date": "2026-10-22",
+  "area": "Composer & chat",
+  "group": "Multiple agents in one chat",
+  "summary": "In Focus the new chat is now added with placeInFocus (into the grid; it swaps in when it would land in \"+N more\") and the buttons are passed through.",
+  "body": "In Focus the new chat is now added with placeInFocus (into the grid; it swaps in when it would land in \"+N more\") and the buttons are passed through. Outside Focus nothing changes. The Sakha view still hides both, as before."
+ },
+ {
+  "id": "f159",
+  "title": "Saving or listing a project's chats no longer runs git while holding…",
+  "date": "2026-10-22",
+  "area": "Performance & processes",
+  "group": "Performance panel & speed work",
+  "summary": "The git lookup now runs first and is passed in to / the old wrappers that look git up themselves are test-only.",
+  "body": "The git lookup now runs first and is passed in to / the old wrappers that look git up themselves are test-only. Same results, the lock is held only for SQLite work. still holds the lock across git worktree remove (needed for its…"
+ },
+ {
+  "id": "f158",
+  "title": "The Performance overlay's log also times every backend call",
+  "date": "2026-10-22",
+  "area": "Performance & processes",
+  "group": "Performance panel & speed work",
+  "summary": "Diagnostics for app-wide slow clicks.",
+  "body": "Diagnostics for app-wide slow clicks. While a Performance log records (Ctrl+Alt+Shift+P), startBackendTiming wraps window.fetch (Tauri's invoke is read-only, and every call is a fetch to ipc.localhost): each backend call is timed to its reply headers, with how many other calls were waiting when it was sent and, for calls of 250 ms or more, which ones and for how long. Non-fetch resource loads of 50 ms or more (lazy chunks) are listed too. The saved report gets a Backend calls section: summary and ping medians, commands by total time, slow calls, the ping table and slow file loads. Stopping restores fetch. Nothing runs unless a log is recording."
+ },
+ {
+  "id": "f157",
+  "title": "On Windows a crashed display reloads by itself with a short notice",
+  "date": "2026-10-22",
+  "area": "Composer & chat",
+  "group": "Windows support",
+  "summary": "Only reloads the page, at most 3 times per window in 2 minutes; other kinds (browser, unresponsive, frame, GPU) are logged only.",
+  "body": "Only reloads the page, at most 3 times per window in 2 minutes; other kinds (browser, unresponsive, frame, GPU) are logged only. Every failure goes to stderr and webview-crashes.log in the app data folder. After a reload the page asks once and shows a status notice for 8 s. Composer drafts are also saved to localStorage: 400 ms after typing and on pagehide, at most 50 drafts of 100,000 characters, dropped after 14 days; each save merges only this window's changes into what is stored, so windows do not overwrite each other. Attachments and MCP tags are not saved. Focus mode keeps the workspace pane mounted but hidden, so a chat open in both…"
+ },
+ {
+  "id": "f156",
+  "title": "Focus project and chat tabs can be dragged along their row to reorder…",
+  "date": "2026-10-21",
+  "area": "Composer & chat",
+  "group": "Focus mode",
+  "summary": "Focus project and chat tabs can be dragged along their row to reorder them.",
+  "body": "Focus project and chat tabs can be dragged along their row to reorder them. Ctrl+Shift+Left/Right moves the focused tab. The new reorderFocusGrid puts the listed chats, in the new order, into the places they already hold, so the grid keeps its shape. Moving a chat tab reorders that project's chats and panes; moving a project tab lays every chat out project by project in the new order, so in the ungrouped view a project's chats end up side by side."
+ },
+ {
+  "id": "f155",
+  "title": "Focus project and chat tabs show a close button on hover",
+  "date": "2026-10-21",
+  "area": "Composer & chat",
+  "group": "Focus mode",
+  "summary": "Focus project and chat tabs show a close button on hover; a project's removes all its chats from Focus at once.",
+  "body": "Focus project and chat tabs show a close button on hover; a project's removes all its chats from Focus at once. A chat tab's close is the pane's close. Chats only leave Focus; they keep running."
+ },
+ {
+  "id": "f154",
+  "title": "In dark mode the hover sidebar's tint follows Settings > Sidebar opacity",
+  "date": "2026-10-21",
+  "area": "Appearance & layout",
+  "group": "Glass & blur",
+  "summary": "The dark hover (peek) sidebar's tint is var(--sidebar-opacity, 0.8), so the existing Sidebar opacity slider (0.15–1) sets it instead of a fixed value.",
+  "body": "The dark hover (peek) sidebar's tint is var(--sidebar-opacity, 0.8), so the existing Sidebar opacity slider (0.15–1) sets it instead of a fixed value. Light mode keeps 0.3, since light mode turns the translucency settings off."
+ },
+ {
+  "id": "f153",
+  "title": "The new layout's project tab menu no longer lists Settings",
+  "date": "2026-10-21",
+  "area": "Appearance & layout",
+  "group": "Workspace layouts: tabs, splits & panels",
+  "summary": "In the new (inset) layout, the project tab menu has no Settings row; Settings stays in the views list.",
+  "body": "In the new (inset) layout, the project tab menu has no Settings row; Settings stays in the views list. The classic layout is unchanged."
+ },
+ {
+  "id": "f152",
+  "title": "The hover sidebar looks frosted",
+  "date": "2026-10-21",
+  "area": "Appearance & layout",
+  "group": "Glass & blur",
+  "summary": "The hover sidebar looks frosted (tint, grain, light edge) without a live blur, so hover stays smooth.",
+  "body": "The hover sidebar looks frosted (tint, grain, light edge) without a live blur, so hover stays smooth. The hover (peek) sidebar is a fake frost: a mostly opaque tint of the sidebar surface (--peek-frost-alpha, dark follows Sidebar opacity / 0.3 light, with the window dim behind it at 0.3 / 0.2 and a grain of 0.14 dark / 0.045 light; lower shows more of the workspace), a static grain tile drawn once from an inline SVG (no filter or blend mode on the element), and a light inner top edge."
+ },
+ {
+  "id": "f151",
+  "title": "In Focus mode, a session card dragged from the sidebar and dropped on…",
+  "date": "2026-10-21",
+  "area": "Appearance & layout",
+  "group": "Focus mode",
+  "summary": "Sidebar session cards (pinned sidebar or the hover peek) can be dragged onto Focus mode's pane region; release opens that chat in Focus through the same path as Continue.",
+  "body": "Sidebar session cards (pinned sidebar or the hover peek) can be dragged onto Focus mode's pane region; release opens that chat in Focus through the same path as Continue. While held over Focus, an accent wash with an \"Open in Focus\" label shows. Uses the cards' existing pointer drag (the one that drops onto workspace panes); sidebar reordering drops still win. Not for remote-project cards."
+ },
+ {
+  "id": "f150",
+  "title": "In the new layout, Focus mode always uses the hover",
+  "date": "2026-10-21",
+  "area": "Terminal",
+  "group": "Focus mode",
+  "summary": "With the new (inset) layout on, entering Focus shows the sidebar as the hover peek whatever its saved state; the saved state is not written, so leaving Focus restores it.",
+  "body": "With the new (inset) layout on, entering Focus shows the sidebar as the hover peek whatever its saved state; the saved state is not written, so leaving Focus restores it. The toggle button and its shortcut do nothing to the saved state while in Focus (hovering the toggle or the left edge still peeks). Classic layout unchanged."
+ },
+ {
+  "id": "f149",
+  "title": "The Focus mode focused-pane accent edge and glow glide from the old…",
+  "date": "2026-10-21",
+  "area": "Appearance & layout",
+  "group": "Focus mode",
+  "summary": "Focus mode draws the focused pane's accent edge and outer glow on one ring element over the pane area instead of on each pane, so a focus change (click,…",
+  "body": "Focus mode draws the focused pane's accent edge and outer glow on one ring element over the pane area instead of on each pane, so a focus change (click, keyboard or pane move) glides it to the new pane in 260 ms with a strong ease-out. It snaps without a transition while a resize edge is dragged and under reduced motion, and is hidden with one pane or when the focused chat is not shown. The pane keeps focus-pane-active (z-order and tests) without its own outline styles."
+ },
+ {
+  "id": "f148",
+  "title": "Working (live agents) cards have a hover dismiss button that hides…",
+  "date": "2026-10-21",
+  "area": "Composer & chat",
+  "group": "Working agents dock",
+  "summary": "The sidebar's Working preview (both layouts) shows a × on hover or keyboard focus at each card's top right.",
+  "body": "The sidebar's Working preview (both layouts) shows a × on hover or keyboard focus at each card's top right. Dismissing hides that card for its run, keyed by the turn's start time, so it stays hidden when a working run finishes and returns on the next turn. Dismissals live in App memory only (cleared on restart) and do not mark the chat seen elsewhere."
+ },
+ {
+  "id": "f147",
+  "title": "New layout: Inbox, Notes and Automations are no longer filtered to the…",
+  "date": "2026-10-21",
+  "area": "Inbox & integrations",
+  "group": "Workspace layouts: tabs, splits & panels",
+  "summary": "New notes and automations still default to the current project.",
+  "body": "New notes and automations still default to the current project. Tasks and Session Manager were already unfiltered. In the inset sidebar the Views list (Search through Settings) moves out of the sessions scroller to the top, above the project slots header; only the sessions scroll, under the existing top fade."
+ },
+ {
+  "id": "f146",
+  "title": "New layout sidebar: Settings row under Session Manager; its pages",
+  "date": "2026-10-21",
+  "area": "Tasks & Sessions manager",
+  "group": "Workspace layouts: tabs, splits & panels",
+  "summary": "The inset sidebar Views list has a Settings row (Ctrl+,) after Session Manager.",
+  "body": "The inset sidebar Views list has a Settings row (Ctrl+,) after Session Manager. Every page the inset sidebar opens (search, inbox, notes, Task Manager, Session Manager, Automations, Settings, notification settings) first leaves Focus mode, since those pages draw in the workspace Focus hides. In the inset layout Focus no longer shows its Task Manager, Automations and Settings header buttons."
+ },
+ {
+  "id": "f145",
+  "title": "Focus mode project tabs show a status dot",
+  "date": "2026-10-21",
+  "area": "Composer & chat",
+  "group": "Focus mode",
+  "summary": "Grouped Focus tabs show status.",
+  "body": "Grouped Focus tabs show status. A project tab shimmers its name while any of its chats runs a turn, and shows a dot: amber when a chat asks (permission or question), green when no chat runs or asks and at least one finished. Queued chats do not count as working. A chat tab shimmers its title while it works, next to its existing tag. The tab text is trimmed to cap height and baseline (text-box) so it centres with the project icon and the count."
+ },
+ {
+  "id": "f144",
+  "title": "Closing the focused chat in Focus mode focuses a neighbour from the…",
+  "date": "2026-10-21",
+  "area": "Composer & chat",
+  "group": "Focus mode",
+  "summary": "Closing the focused chat in Focus mode focuses a neighbour from the same project, so grouped Focus stays on that project.",
+  "body": "Closing the focused chat in Focus mode focuses a neighbour from the same project, so grouped Focus stays on that project. Closing a pane that is not focused leaves focus alone."
+ },
+ {
+  "id": "f143",
+  "title": "Focus mode's Continue list has project chips to filter by project and…",
+  "date": "2026-10-21",
+  "area": "Composer & chat",
+  "group": "Focus mode",
+  "summary": "Focus mode's Continue list (New ⌄ → Continue, and the empty screen) shows project chips (All plus each project, with its icon) when its chats span more than one project.",
+  "body": "Focus mode's Continue list (New ⌄ → Continue, and the empty screen) shows project chips (All plus each project, with its icon) when its chats span more than one project; a chip narrows the list and hides the now-redundant project name on rows. A Model toggle beside the search box shows each chat's model as a small pill; the choice is saved in monocode.focusPickerShowModel.v1. Search also matches the model name."
+ },
+ {
+  "id": "f142",
+  "title": "Focus mode panes are rounded cards with gaps",
+  "date": "2026-10-21",
+  "area": "Appearance & layout",
+  "group": "Focus mode",
+  "summary": "Focus mode panes are rounded cards with gaps, and the focused one has an accent edge and a soft outer glow."
+ },
+ {
+  "id": "f141",
+  "title": "Focus mode panes resize: drag the gap between columns or between two…",
+  "date": "2026-10-21",
+  "area": "Composer & chat",
+  "group": "Focus mode",
+  "summary": "Focus mode panes resize: drag the gap between columns or between two chats; double-click for equal sizes.",
+  "body": "Focus mode panes resize: drag the gap between columns or between two chats; double-click for equal sizes. Focus panes were a CSS grid of equal columns and rows. They are now placed by percentage inside one container (still keyed by chat, so a move or resize never remounts a transcript). Each column has a width weight and each two-chat column a split, keyed by the column's first chat so sizes follow a moved pane, saved in monocode.focusLayout.v1 (capped at 32 entries). Panes stop at 260 px wide and 140 px tall. Drag-to-move by the header is unchanged."
+ },
+ {
+  "id": "f140",
+  "title": "In light mode with a Windows wallpaper",
+  "date": "2026-10-21",
+  "area": "Appearance & layout",
+  "group": "Appearance & theming",
+  "summary": "In light mode the pale base under the wallpaper washes the picture toward white, and dark text loses contrast on it; lowering Lightness only turns the white haze grey.",
+  "body": "In light mode the pale base under the wallpaper washes the picture toward white, and dark text loses contrast on it; lowering Lightness only turns the white haze grey. With a Windows wallpaper in light mode, text colour (--content-lightness) drops from 18% to 8%, so secondary text, drawn as content at reduced opacity, darkens too. A frosted panel behind the Settings and chat columns was tried and removed at your request. Dark mode and no-wallpaper light mode are unchanged."
+ },
+ {
+  "id": "f139",
+  "title": "Focus mode's header has Task Manager",
+  "date": "2026-10-21",
+  "area": "Tasks & Sessions manager",
+  "group": "Focus mode",
+  "summary": "Focus mode's header reads: Focus (leave), Task Manager, Automations, Settings, a divider, then New and Group by project.",
+  "body": "Focus mode's header reads: Focus (leave), Task Manager, Automations, Settings, a divider, then New and Group by project. Each shortcut leaves Focus (its grid is kept) and opens that view, since those views live in the hidden workspace."
+ },
+ {
+  "id": "f138",
+  "title": "Inset sidebar session rows show branch and model under the title",
+  "date": "2026-10-21",
+  "area": "Git & worktrees",
+  "group": "Workspace layouts: tabs, splits & panels",
+  "summary": "Inset sidebar session rows show branch and model under the title, as cards.",
+  "body": "Inset sidebar session rows show branch and model under the title, as cards. The inset (new) layout's session rows were single flat lines. Row padding and the list gap grow slightly so each row reads as a card."
+ },
+ {
+  "id": "f137",
+  "title": "The Lightness slider in Settings → Appearance → Color also works in…",
+  "date": "2026-10-21",
+  "area": "Appearance & layout",
+  "group": "Appearance & theming",
+  "summary": "The Lightness slider in Settings → Appearance → Color also works in light mode, with its own saved value.",
+  "body": "The Lightness slider in Settings → Appearance → Color also works in light mode, with its own saved value. Light theme's base brightness was fixed at 97 %, and the Dark-mode lightness slider was disabled in light mode, so white surfaces over a Windows wallpaper could not be softened. In light mode the same slider row (label \"Light-mode lightness\") now sets --theme-light-lightness, which html.theme-light uses as --background-lightness; the dark value is kept apart. Like the dark value, the inset layout keeps the default. Restore defaults resets both. Floating Sakha and Quick Composer windows apply it too."
+ },
+ {
+  "id": "f136",
+  "title": "An Interactive send with a slash skill whose SKILL.md has Windows line…",
+  "date": "2026-10-21",
+  "area": "Terminal",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": ""
+ },
+ {
+  "id": "f135",
+  "title": "Outline in your accent on the focused pane in Focus mode and workspace…",
+  "date": "2026-10-20",
+  "area": "Appearance & layout",
+  "group": "Focus mode",
+  "summary": "Outline in your accent on the focused pane in Focus mode and workspace splits.",
+  "body": "Outline in your accent on the focused pane in Focus mode and workspace splits. No shared active-pane style existed (Focus panes had only a tinted header and the composer's accent dot)."
+ },
+ {
+  "id": "f134",
+  "title": "Focus mode shows the project terminal dock inside the focused chat's…",
+  "date": "2026-10-20",
+  "area": "Usage & quota",
+  "group": "Focus mode",
+  "summary": "The project terminal docks rendered only inside the workspace, which Focus hides (hidden, inert), so the footer's Terminal button toggled an invisible dock.",
+  "body": "The project terminal docks rendered only inside the workspace, which Focus hides (hidden, inert), so the footer's Terminal button toggled an invisible dock. App now builds the dock list once and mounts it in one place: the workspace grid, or in Focus the focused pane's body, so a terminal is never attached twice. In Focus, projectCwd follows the focused chat's project, so the dock and…"
+ },
+ {
+  "id": "f133",
+  "title": "Focus grid chats count as on screen",
+  "date": "2026-10-20",
+  "area": "Composer & chat",
+  "group": "Focus mode",
+  "summary": "A chat made with Focus mode's New lives only in the Focus grid and is not saved until its first message, so it was discarded.",
+  "body": "A chat made with Focus mode's New lives only in the Focus grid and is not saved until its first message, so it was discarded; the grid upkeep then pruned the missing id and focus fell back to the first chat. The hook now takes shownSessionIds, and App passes the Focus grid's ids while Focus is on, so they count as visible. Leaving Focus lets a still-blank chat go as before."
+ },
+ {
+  "id": "f132",
+  "title": "Pasted images show at once with a loader while they are saved",
+  "date": "2026-10-20",
+  "area": "Editor & files",
+  "group": "Composer & Quick composer",
+  "summary": "A pasted file shows a placeholder chip at once: an image shows its thumbnail dimmed under a spinning loader, another file its name with a spinner, and a…",
+  "body": "A pasted file shows a placeholder chip at once: an image shows its thumbnail dimmed under a spinning loader, another file its name with a spinner, and a screenshot read from the native clipboard a \"Pasted image\" chip with a spinner (no thumbnail until its bytes arrive). The real chip replaces it when the file is saved, reusing the same image URL so it does not flicker; Send already waits for the read. A paste whose files all fail to read now shows \"Couldn't attach the pasted file. Try pasting it again.\" instead of vanishing."
+ },
+ {
+  "id": "f131",
+  "title": "Interactive paste gate: busy native output falls back to the prompt…",
+  "date": "2026-10-20",
+  "area": "Composer & chat",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "When Claude's status line keeps animating, native output never goes quiet for 1.5 s, so the Rust gate failed every send with \"Prompt delivery is unconfirmed\".…",
+  "body": "When Claude's status line keeps animating, native output never goes quiet for 1.5 s, so the Rust gate failed every send with \"Prompt delivery is unconfirmed\". now returns quiet or noisy: noisy means output advanced after the paste but stayed busy for 4 s past the ingest floor. A noisy paste is not proof by itself: the GUI presses the single Enter only once Claude's framed prompt shows the message and its text has held still for 1.5 s (the same rule after a repaste and before an Enter retry). Output that never advances still fails after 8 s with no Enter, and a quiet paste behaves as before."
+ },
+ {
+  "id": "f130",
+  "title": "Inset sidebar project slots",
+  "date": "2026-10-20",
+  "area": "Appearance & layout",
+  "group": "Workspace layouts: tabs, splits & panels",
+  "summary": "In the inset layout the project name in the top row is the first of up to four project slots.",
+  "body": "In the inset layout the project name in the top row is the first of up to four project slots. A + after the slots opens the project picker; the choice gets a new slot and becomes current, or, if it already has a slot, that slot becomes current. The current slot shows icon, name and ⌄ with the same project menu as before (worktree, Switch project, project settings, settings); other slots show their icon and muted name, on one row, truncating when space runs out. With several slots they sit in a bordered segmented track like the Settings Theme switch: a selected pill glides to the current slot (instant with reduced motion) and the shared hover highlight follows the pointer; one slot has no track. Inactive slots are wider (56–176 px). Clicking a slot switches. The project slide runs the way the slots do (left slot comes in from the left; swipes still follow the rail), and only the…"
+ },
+ {
+  "id": "f129",
+  "title": "Windows: the inset layout's shell follows Sidebar opacity",
+  "date": "2026-10-20",
+  "area": "Terminal",
+  "group": "Glass & blur",
+  "summary": "On Windows the inset layout's outer shell (sidebar, tabs, footer) uses Sidebar opacity instead of the fixed 80%, so the Desktop Acrylic blur shows through as it…",
+  "body": "On Windows the inset layout's outer shell (sidebar, tabs, footer) uses Sidebar opacity instead of the fixed 80%, so the Desktop Acrylic blur shows through as it does in the classic sidebar. Settings → Appearance shows a Translucency group with only Sidebar opacity in the inset layout on Windows (off in light mode or when Transparent window is off). macOS and Linux are unchanged."
+ },
+ {
+  "id": "f128",
+  "title": "Hover glide in the project menu and the Switch project list",
+  "date": "2026-10-20",
+  "area": "Settings & keybindings",
+  "group": "Appearance & theming",
+  "summary": "The shared hover marker no longer hides when focus leaves its list while the pointer is still over it, so project-menu rows that open a flyout (which takes…",
+  "body": "The shared hover marker no longer hides when focus leaves its list while the pointer is still over it, so project-menu rows that open a flyout (which takes focus) glide instead of snapping. Switch project rows, Sakhas and New project/New mono join the glide, and their own hover fills are gone."
+ },
+ {
+  "id": "f127",
+  "title": "Focus mode Group by project: project tabs and chat tabs",
+  "date": "2026-10-20",
+  "area": "Composer & chat",
+  "group": "Focus mode",
+  "summary": "A \"Group by project\" toggle in the Focus top bar (remembered across restarts) adds two tab rows below it: projects that have chats in Focus, and the selected…",
+  "body": "A \"Group by project\" toggle in the Focus top bar (remembered across restarts) adds two tab rows below it: projects that have chats in Focus, and the selected project's chats with their status. The grid shows only that project's chats in their usual order; other projects keep their places. Choosing a project returns to the chat last focused there; choosing an off-screen chat swaps it in. While grouped, dragging a pane only swaps."
+ },
+ {
+  "id": "f126",
+  "title": "Project logos fit inside their square",
+  "date": "2026-10-20",
+  "area": "Appearance & layout",
+  "group": "Projects, chats & sidebar",
+  "summary": "Project logos fit inside their square (object-contain) instead of being cropped.",
+  "body": "Project logos fit inside their square (object-contain) instead of being cropped. Project logos used object-cover, so a wide or tall logo was cropped to its middle in the project rail, switcher and every other project icon. They now use object-contain."
+ },
+ {
+  "id": "f125",
+  "title": "The new (inset) layout shows the Windows wallpaper through the…",
+  "date": "2026-10-20",
+  "area": "Appearance & layout",
+  "group": "Workspace layouts: tabs, splits & panels",
+  "summary": ""
+ },
+ {
+  "id": "f124",
+  "title": "A terminal stopped from the process monitor shows that it exited and…",
+  "date": "2026-10-20",
+  "area": "Performance & processes",
+  "group": "Process manager",
+  "summary": "A terminal stopped from the process monitor shows that it exited and offers Restart instead of freezing.",
+  "body": "A terminal stopped from the process monitor shows that it exited and offers Restart instead of freezing. Its Stop on a terminal row called killPty, which is meant for a closing view: it drops the tab's data and exit handlers before the kill. The backend's also removed the session before its wait thread could report the exit, so no pty-exit was sent at all. The open tab never learned its shell had died: it kept the last screen, typing was written to a missing PTY and silently dropped, and only closing the tab helped. Now emits pty-exit itself (code unknown), and the monitor calls stopPty, which keeps the handlers, so the tab prints [process exited] and offers Restart. Closing a tab still uses killPty, so a closed view gets no event."
+ },
+ {
+  "id": "f123",
+  "title": "Interactive Claude: a usage-limit notice shows as an error instead of…",
+  "date": "2026-10-20",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "The poll took that record for autonomous work and opened an external turn, and no Stop hook ever follows, so the chat showed Working with a running timer forever.",
+  "body": "The poll took that record for autonomous work and opened an external turn, and no Stop hook ever follows, so the chat showed Working with a running timer forever. Stop, the process monitor's close and a terminal exit did not end an open external turn either, so nothing cleared it until the app restarted."
+ },
+ {
+  "id": "f122",
+  "title": "Focus mode: running chats from every project side by side",
+  "date": "2026-10-20",
+  "area": "Composer & chat",
+  "group": "Focus mode",
+  "summary": "The Focus button, first in the header at the window's left edge in every view (project rail, session sidebar, overlay views such as Session Manager, or the…",
+  "body": "The Focus button, first in the header at the window's left edge in every view (project rail, session sidebar, overlay views such as Session Manager, or the title bar when no sidebar is open), or Ctrl+Shift+E, hides the sidebars, tab strip and title bar and shows a grid of chats from every project. Running chats join on entry and when they start working (automation chats too); finished chats stay, and nothing moves on its own. Columns fill first (up to 4), then the 5th to 8th chats split columns 1 to 4 into two rows; a 9th or later goes into \"+N more\", and narrow windows show at most 2 columns below 1100 px and 1 below 700 px. Each pane header shows the project mark, title and a Session Manager status tag (Permission, Question, Working…, Done, Needs attention…), and dragging a header moves the pane beside or onto another (drops that would make a 5th column or 3rd row are…"
+ },
+ {
+  "id": "f121",
+  "title": "The project name shimmers while a chat works on a turn the app did not…",
+  "date": "2026-10-20",
+  "area": "Phone app",
+  "group": "Hari phone app",
+  "summary": "The project name shimmer counted only local busy turns, while the sidebar session list also counts external turns.",
+  "body": "The project name shimmer counted only local busy turns, while the sidebar session list also counts external turns. So a chat could show as working while its project name stayed still. Both now use one predicate. Presentation only; submission, stop, notifications and auto-resume still use busy alone."
+ },
+ {
+  "id": "f120",
+  "title": "Interactive Claude: an auto-compact no longer ends the turn early",
+  "date": "2026-10-20",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "That work then showed as an external \"working\" turn, which does not set busy, so the next send skipped the queue and Claude refused it (\"has not reached an idle…",
+  "body": "That work then showed as an external \"working\" turn, which does not set busy, so the next send skipped the queue and Claude refused it (\"has not reached an idle conversation state\")."
+ },
+ {
+  "id": "f119",
+  "title": "Two queued messages both run in order",
+  "date": "2026-10-20",
+  "area": "Composer & chat",
+  "group": "Message queue, steer & drafts",
+  "summary": "Two queued messages both run in order: the finished turn no longer ends the next queued turn a moment after it starts.",
+  "body": "Two queued messages both run in order: the finished turn no longer ends the next queued turn a moment after it starts. With two messages queued, the first queued turn ended after about 0.3 s and the queue sent the second over it, so the first never reached the agent. When that checkpoint is slow (large database), the queue head has already started, so the late seal stamped the head's duration and released busy; the queue then sent the next row, which bumped the turn generation, and the head's send returned silently. With one queued message nothing replaced it, so the drop was not seen. Now the caller's last changes to the finished turn (the orchestration proposal) go in through finalizeSession, in the same update that releases busy, and the second seal is removed."
+ },
+ {
+  "id": "f118",
+  "title": "Link previews setting with rich page cards: image, title, description",
+  "date": "2026-10-19",
+  "area": "Editor & files",
+  "group": "Link previews & link cards",
+  "summary": "Settings → Chat → Link previews now offers Off, On hover (default) and Always.",
+  "body": "Settings → Chat → Link previews now offers Off, On hover (default) and Always. Cards show the page's preview image, title, description and site name. The image is redrawn to a JPEG at most 480 px wide before it is kept; previews stay in an in-memory cache of the 100 most recent links and nothing is written to disk. Before that, Always also showed up to three compact cards under a finished reply (not while it streams), each fetched only when it nears the screen; links in code are skipped and pages with nothing to show get no card."
+ },
+ {
+  "id": "f117",
+  "title": "Inline images and videos in every chat",
+  "date": "2026-10-19",
+  "area": "Sakhas",
+  "group": "Rich chat answers (code, tables, media)",
+  "summary": "Local media paths in replies rendered only in Sakha chats; they now render in every chat.",
+  "body": "Local media paths in replies rendered only in Sakha chats; they now render in every chat. An image path written as inline code shows a hover thumbnail, read only while the card is open."
+ },
+ {
+  "id": "f116",
+  "title": "Claude Interactive keeps rendering after a pasted image",
+  "date": "2026-10-19",
+  "area": "Editor & files",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "After any observation fault the frontend phase is frozen, so Return to chat no longer checks it and lets the backend phase gate decide."
+ },
+ {
+  "id": "f115",
+  "title": "Links in chat (reply links",
+  "date": "2026-10-19",
+  "area": "Editor & files",
+  "group": "Link previews & link cards",
+  "summary": ""
+ },
+ {
+  "id": "f114",
+  "title": "Before Claude Interactive starts",
+  "date": "2026-10-19",
+  "area": "Composer & chat",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Keys are the absolute and real folder path, NFC, / on Windows."
+ },
+ {
+  "id": "f113",
+  "title": "The send that starts Claude passes its message on Claude's command line",
+  "date": "2026-10-19",
+  "area": "Composer & chat",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "A send that starts Claude (first message after opening a chat, after idle parking, or after a model change restart) no longer pastes into the starting TUI,…",
+  "body": "A send that starts Claude (first message after opening a chat, after idle parking, or after a model change restart) no longer pastes into the starting TUI, where Claude CLI 2.1.303 discards input. The backend records the submission and starts in phase sending. If Claude has not submitted it after 45 s, the send fails with a message naming a waiting startup dialog (folder trust) and saying not to resend, because Claude sends it once the…"
+ },
+ {
+  "id": "f112",
+  "title": "An Interactive send presses Enter only once Claude's prompt shows the…",
+  "date": "2026-10-19",
+  "area": "Composer & chat",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "If Claude redraws an empty prompt after the paste, the paste is resent once.",
+  "body": "If Claude redraws an empty prompt after the paste, the paste is resent once; if that is dropped too, the send ends with \"Claude did not receive this message … Send it again\" and no fault. It never repastes after Enter or while the screen is still drawing. Enter is retried up to twice (3 s apart) while the prompt still holds the message."
+ },
+ {
+  "id": "f111",
+  "title": "Return to chat works after an Interactive send that Claude never…",
+  "date": "2026-10-19",
+  "area": "Composer & chat",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Return to chat works after an Interactive send that Claude never acknowledged.",
+  "body": "Return to chat works after an Interactive send that Claude never acknowledged. Return to chat now also accepts that stuck \"sending\" phase (no write in progress, no hook for 15 s) and \"unconfirmed\", once the GUI has recorded the failed send and the screen shows an empty, idle prompt; it sets the phase back to ready. Nothing is resent, and a pending approval or a running turn still blocks it."
+ },
+ {
+  "id": "f110",
+  "title": "Add MCP server can add Antigravity CLI servers",
+  "date": "2026-10-19",
+  "area": "Providers & accounts",
+  "group": "MCP manager",
+  "summary": "Settings → MCP listed Antigravity CLI servers but hid the provider from Add MCP server.",
+  "body": "Settings → MCP listed Antigravity CLI servers but hid the provider from Add MCP server. Modal gains glass=\"composer\": the floating Quick Composer's 45% base tint over the blur and a light scrim (12% dark, 8% light theme) instead of the standard fill under a 35–40% scrim; Add Draft and Add MCP server use it, and Add MCP's inputs use a translucent fill. Other dialogs are unchanged."
+ },
+ {
+  "id": "f109",
+  "title": "The Quick Composer and the Add Draft dialog match the chat composer",
+  "date": "2026-10-19",
+  "area": "Composer & chat",
+  "group": "Composer & Quick composer",
+  "summary": "The floating window applied only the theme, so it used the system font at the default size and ignored the workspace theme.",
+  "body": "The floating window applied only the theme, so it used the system font at the default size and ignored the workspace theme; it now also applies the UI font, UI font size and workspace theme on every show (not UI scale: the window has a fixed native width). The Add Draft / Edit Draft / Work on… dialog uses the lg modal and Modal's description, and the embedded composer hides its own close button. quick-composer.html loads the same…"
+ },
+ {
+  "id": "f108",
+  "title": "An Interactive chat recovers after a failed send",
+  "date": "2026-10-19",
+  "area": "Composer & chat",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Any failed Interactive send left a fault that was never cleared, so every later send was refused at once with the same old error and nothing was pasted, until…",
+  "body": "Any failed Interactive send left a fault that was never cleared, so every later send was refused at once with the same old error and nothing was pasted, until Claude was stopped. (2) Return to chat clears the fault and restarts observation, but only when Claude is idle with no tracked turn and the prompt is empty, so an unconfirmed paste is still never resent without review. (3) A repeat send names that way out."
+ },
+ {
+  "id": "f107",
+  "title": "An earlier Stop with no turn left to finish no longer fails the next…",
+  "date": "2026-10-19",
+  "area": "Composer & chat",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "An earlier Stop with no turn left to finish no longer fails the next Interactive send.",
+  "body": "An earlier Stop with no turn left to finish no longer fails the next Interactive send. That Stop stayed recorded, and the next chat send was ended within a second as \"Claude stopped without confirming this prompt\", before its paste even landed; once it happened, every send failed. A Stop now completes a queued prompt only when it arrives after that prompt was queued. Autonomous replies (a Stop before its transcript) are unchanged."
+ },
+ {
+  "id": "f106",
+  "title": "Reopening a chat no longer repeats an Interactive turn that Claude…",
+  "date": "2026-10-19",
+  "area": "Composer & chat",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Reopening a chat no longer repeats an Interactive turn that Claude stored as a folded paste.",
+  "body": "Reopening a chat no longer repeats an Interactive turn that Claude stored as a folded paste. Interactive types a prompt's first letter and pastes the rest, and Claude stores it as T + id=…>his id=…>, with any attachment paths inside. The native-history merge compared that raw text with the chat's own prompt, found no match, and showed the turn a second time when the chat was reopened (display only; the saved chat was not changed). Claude history now unfolds that exact single-fold shape, and the match also accepts the attachment list Interactive appends."
+ },
+ {
+  "id": "f105",
+  "title": "Interactive send takes input back from the native terminal when its…",
+  "date": "2026-10-19",
+  "area": "Terminal",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Answering a native dialog (such as the folder-trust question a new account asks) hands input to the terminal, and every chat send then failed with \"The native…",
+  "body": "Answering a native dialog (such as the folder-trust question a new account asks) hands input to the terminal, and every chat send then failed with \"The native terminal currently has input\" until Return to chat was clicked. A send now takes input back itself when the prompt is idle and empty, the last keystroke is at least 1.5 s old, and the screen has redrawn since it, so a draft whose echo has not arrived yet still blocks. Drafts, dialogs and busy turns still refuse."
+ },
+ {
+  "id": "f104",
+  "title": "Interactive Claude on Windows finds the prompt when a named chat shows…",
+  "date": "2026-10-18",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Interactive Claude on Windows finds the prompt when a named chat shows its name in the input border.",
+  "body": "Interactive Claude on Windows finds the prompt when a named chat shows its name in the input border. A named chat draws its name inside the prompt's top border (──── Process monitor and idle shutdown ─). The check now accepts one label between the rules; anything else still fails closed."
+ },
+ {
+  "id": "f103",
+  "title": "Interactive Claude explains a native dialog",
+  "date": "2026-10-18",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Readiness snapshots gain dialogOnScreen, which checks the whole visible terminal for native dialog text.",
+  "body": "Readiness snapshots gain dialogOnScreen, which checks the whole visible terminal for native dialog text. When a send is blocked and a dialog is anywhere on screen, the message names a native dialog and mentions the folder trust question a new account asks, instead of \"could not recognize Claude's empty input prompt\". Diagnostic only: readiness, gating and repaint are unchanged."
+ },
+ {
+  "id": "f102",
+  "title": "Process monitor totals count readable processes instead of blanking…",
+  "date": "2026-10-18",
+  "area": "Performance & processes",
+  "group": "Process manager",
+  "summary": "Chat and terminal rows sum CPU and RAM over the processes that could be read in shared with the app row) instead of showing \"—\" when one helper is protected or…",
+  "body": "Chat and terminal rows sum CPU and RAM over the processes that could be read in shared with the app row) instead of showing \"—\" when one helper is protected or exits mid-sample. The bottom-bar chip sums the parts that have readings, so one unreadable chat no longer turns RAM into \"unavailable\"; its tooltip says when totals are partial. A total is unknown only when nothing in it could be read."
+ },
+ {
+  "id": "f101",
+  "title": "Continue a Claude chat on another account with its full history",
+  "date": "2026-10-18",
+  "area": "Providers & accounts",
+  "group": "Multiple accounts per provider",
+  "summary": "Continue a Claude chat on another account with its full history (copies the native transcript).",
+  "body": "Continue a Claude chat on another account with its full history (copies the native transcript). Every place states the one-time uncached cost. Copy only (source untouched, same bytes reused, a target that is an older byte prefix of the source is brought up to date so switching back works, any other different target file is refused, new sibling files are added without replacing existing ones, UUID ids only, paths stay inside the account roots). After the copy the chat's Claude resume and Interactive bindings are…"
+ },
+ {
+  "id": "f100",
+  "title": "Process monitor shows CPU, RAM and GPU columns",
+  "date": "2026-10-18",
+  "area": "Performance & processes",
+  "group": "Process manager",
+  "summary": "Process monitor shows CPU, RAM and GPU columns; Stop is a hover/focus-only icon.",
+  "body": "Process monitor shows CPU, RAM and GPU columns; Stop is a hover/focus-only icon. GPU is read from the Windows \"GPU Engine\" performance counters with Task Manager's rule (sum engines per type, busiest type, capped at 100%); the first refresh primes the counter, and machines without the counters (or non-Windows) show \"—\". Stop is now a square icon, hidden until the row is hovered or the button is focused, with a spinner while stopping."
+ },
+ {
+  "id": "f99",
+  "title": "Interactive Claude follow-ups sent mid-turn always queue instead of…",
+  "date": "2026-10-18",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Steer support is now checked per session, not only per harness.",
+  "body": "Steer support is now checked per session, not only per harness. Interactive Claude runs the native CLI, which takes one composer turn at a time and rejects steers; before, a Sakha or a session with background tasks steered anyway, the rejection posted a session.error that failed the running turn and paused the queue. Now its busy follow-ups always queue and send when the turn ends; the Sakha queue flusher no longer steers it; the queued message's Steer button stops the turn first (as for providers without native steer); the agent steer tool refuses it. Headless Claude and other providers are unchanged."
+ },
+ {
+  "id": "f98",
+  "title": "Experimentation toggle draws visible terminals on the GPU",
+  "date": "2026-10-18",
+  "area": "Performance & processes",
+  "group": "Terminal",
+  "summary": "Experimentation toggle draws visible terminals on the GPU (WebGL) instead of the CPU.",
+  "body": "Experimentation toggle draws visible terminals on the GPU (WebGL) instead of the CPU. Settings → Experimentation → \"GPU terminal rendering\" (off by default). Hidden terminals release their GPU context; at most 8 use it at once (Chromium drops contexts past ~16). Agent CLI processes, builds and the background Interactive parser are unchanged (they are not drawing work)."
+ },
+ {
+  "id": "f97",
+  "title": "Each usage card in the bottom bar has its own Refresh button",
+  "date": "2026-10-18",
+  "area": "Providers & accounts",
+  "group": "Usage & quota tracking",
+  "summary": "The usage details popover (opened from any bottom-bar usage chip) has a Refresh icon beside the title.",
+  "body": "The usage details popover (opened from any bottom-bar usage chip) has a Refresh icon beside the title. It forces a new read of that one account only, through the existing rate-limits cache (a second click while a read is running queues at most one more). While reading, the icon becomes the existing \"Updating\" spinner. The footer-wide Refresh button is unchanged. Covers the selected-account chips, every all-accounts chip and the Antigravity CLI chip; the \"+N\" overflow list has no per-row button."
+ },
+ {
+  "id": "f96",
+  "title": "Antigravity CLI usage chip shows each model family's 5-hour quota…",
+  "date": "2026-10-18",
+  "area": "Providers & accounts",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": "Antigravity CLI usage chip shows each model family's 5-hour quota inline when no family is selected.",
+  "body": "Antigravity CLI usage chip shows each model family's 5-hour quota inline when no family is selected. When the open chat is not an Antigravity CLI chat with a known model family, the CLI chip used to say only \"Model quotas\". It now names every family with its shortest limit, e.g. \"Gemini 0% used 5h · Claude & GPT 0% used 5h\", and the tooltip lists them. It still never borrows one family's quota as the chip's own. The all-accounts strip reserves 260 px for this chip."
+ },
+ {
+  "id": "f95",
+  "title": "Model picker offers an Account choice when the chat's provider has…",
+  "date": "2026-10-18",
+  "area": "Providers & accounts",
+  "group": "Multiple accounts per provider",
+  "summary": "When the chat's provider (Claude, Codex, Devin) has more than one account, the model picker shows an Account section at the top (both the menu and the…",
+  "body": "When the chat's provider (Claude, Codex, Devin) has more than one account, the model picker shows an Account section at the top (both the menu and the beside-pills flyout). The current account is checked and highlighted. Picking another switches an empty chat in place; a chat with history opens a new chat on that account (the hint says so), same as clicking a bottom-bar chip. Hidden for remote sessions."
+ },
+ {
+  "id": "f94",
+  "title": "The bottom-bar usage chip of the open chat's account is highlighted",
+  "date": "2026-10-18",
+  "area": "Providers & accounts",
+  "group": "Usage & quota tracking",
+  "summary": "The usage chip for the account the open chat uses gets the selected style (bg-selection, same as the model picker button), aria-current=\"true\" and \"· In use by…",
+  "body": "The usage chip for the account the open chat uses gets the selected style (bg-selection, same as the model picker button), aria-current=\"true\" and \"· In use by this chat\" in its tooltip."
+ },
+ {
+  "id": "f93",
+  "title": "Task editor header on one row: no \"Task\" label",
+  "date": "2026-10-18",
+  "area": "Editor & files",
+  "group": "Task manager",
+  "summary": "The Task editor header is one row: project mark, project picker, status, then + New task, focus, copy and delete.",
+  "body": "The Task editor header is one row: project mark, project picker, status, then + New task, focus, copy and delete. The \"Task\" label and icon are gone."
+ },
+ {
+  "id": "f92",
+  "title": "Bottom bar (usage, CPU, terminals) stays visible in Task Manager and…",
+  "date": "2026-10-18",
+  "area": "Tasks & Sessions manager",
+  "group": "Task manager",
+  "summary": ""
+ },
+ {
+  "id": "f91",
+  "title": "Foreground account usage refresh every 15 minutes",
+  "date": "2026-10-17",
+  "area": "Providers & accounts",
+  "group": "Usage & quota tracking",
+  "summary": "Selected-account footer, all-account chips including overflow, Settings Accounts and open account pickers refresh cached usage every 15 minutes while…",
+  "body": "Selected-account footer, all-account chips including overflow, Settings Accounts and open account pickers refresh cached usage every 15 minutes while visible/focused, and on activation when at least five minutes old. Automatic reads are staggered by 750ms and share the existing identity-scoped cache; in-flight reads are joined without queuing a second forced fetch. Hidden/unfocused windows and obsolete/unmounted scopes stop queued reads; error/unavailable readings also have the five-minute floor. Matches Orca's normal cadence, not its complete provider-specific retry policy; no chat prompts or new dependency."
+ },
+ {
+  "id": "f90",
+  "title": "Title-bar notification bell and panel",
+  "date": "2026-10-17",
+  "area": "Automations",
+  "group": "Notifications",
+  "summary": "Title-bar notification bell and panel (chat replies, approvals, questions, automation runs).",
+  "body": "Title-bar notification bell and panel (chat replies, approvals, questions, automation runs). A bell before the window controls shows an unread dot and opens a glass panel of notification cards (kind, title, project, harness · model, age; click to expand and Open chat; hover dismiss; Dismiss all). Capped at 100 in localStorage."
+ },
+ {
+  "id": "f89",
+  "title": "Task editor icon-only + New task button",
+  "date": "2026-10-17",
+  "area": "Editor & files",
+  "group": "Task manager",
+  "summary": "The Task editor (peek pane) has an icon-only + New task button just before Focus today, filled so it reads differently from copy and delete.",
+  "body": "The Task editor (peek pane) has an icon-only + New task button just before Focus today, filled so it reads differently from copy and delete. It and plain Ctrl/Cmd+Enter (Shift optional) save this task and start the next in the same project. The Add more toggle was briefly restored and then dropped the same day: Ctrl+Enter no longer needs it. The full task tab never had these."
+ },
+ {
+  "id": "f88",
+  "title": "Paste, drop or Insert image in Notes and Task markdown",
+  "date": "2026-10-17",
+  "area": "Editor & files",
+  "group": "Task manager",
+  "summary": "Paste, drop or Insert image in Notes and Task markdown; task delete removes its images.",
+  "body": "Paste, drop or Insert image in Notes and Task markdown; task delete removes its images. Deleting a task removes its image folder."
+ },
+ {
+  "id": "f87",
+  "title": "Forks, sidechats and second opinions nest under their source chat in…",
+  "date": "2026-10-17",
+  "area": "Terminal",
+  "group": "Multiple agents in one chat",
+  "summary": "Forks, sidechats and second opinions nest under their source chat in the sidebar; empty sidechats are kept.",
+  "body": "Forks, sidechats and second opinions nest under their source chat in the sidebar; empty sidechats are kept. A child nests only when its parent is listed, so filters never hide it; link loops break at the first row. Sidechats are persisted from the moment they open (even with no message) and listed until archived. Children are not in keyboard arrow order yet."
+ },
+ {
+  "id": "f86",
+  "title": "Chat code blocks have a wrap-lines toggle (on by default)",
+  "date": "2026-10-17",
+  "area": "Composer & chat",
+  "group": "Rich chat answers (code, tables, media)",
+  "summary": "Each chat code block has a \"Wrap lines\" toggle beside Copy (aria-pressed); wrap is on by default and per block."
+ },
+ {
+  "id": "f85",
+  "title": "Automations list is resizable by dragging its edge",
+  "date": "2026-10-17",
+  "area": "Automations",
+  "group": "Automations",
+  "summary": "Automations list is resizable by dragging its edge (like Notes); double-click resets.",
+  "body": "Automations list is resizable by dragging its edge (like Notes); double-click resets. Same useDragResize hook and handle as Notes."
+ },
+ {
+  "id": "f84",
+  "title": "Experimentation toggle \"All accounts usage\"",
+  "date": "2026-10-17",
+  "area": "Providers & accounts",
+  "group": "Usage & quota tracking",
+  "summary": "With \"All accounts usage\" on, the footer shows one labelled chip per claude/codex/devin account (shortest limit inline, rest in popover, overflow in \"+N\").",
+  "body": "With \"All accounts usage\" on, the footer shows one labelled chip per claude/codex/devin account (shortest limit inline, rest in popover, overflow in \"+N\"); loads staggered through the existing cache. Explicit Refresh reads every account, including overflow and snapshots younger than five minutes; failures retain their last reading with an error state and allow retry. Automatic refresh retains its separate freshness floor. No report before installation is known, no managed CLI profiles, and no family inferred from another provider's model. Chips are grouped by provider (Claude, Codex, Devin, then Antigravity CLI last) with a thin divider between groups; the account in use comes first inside its group…"
+ },
+ {
+  "id": "f83",
+  "title": "Opt-in native CPU/memory/GPU process-tree monitor",
+  "date": "2026-10-17",
+  "area": "Performance & processes",
+  "group": "Process manager",
+  "summary": "Opt-in native CPU/memory/GPU process-tree monitor, combined pressure warning and verified per-tool Stop.",
+  "body": "Opt-in native CPU/memory/GPU process-tree monitor, combined pressure warning and verified per-tool Stop. Chip scans every 10s, open popover every 3s; disabled mode has no sampler/timer/IPC. Loading, empty, exited, measuring and unavailable states remain explicit. Existing windows-sys/libc native APIs only; no new crate."
+ },
+ {
+  "id": "f82",
+  "title": "Settings → Debug Inspector",
+  "date": "2026-10-17",
+  "area": "Performance & processes",
+  "group": "Debug inspector",
+  "summary": "Settings has a separate read-only Debug Inspector with Overview, filtered Timeline/correlation, Local evidence and Quota views.",
+  "body": "Settings has a separate read-only Debug Inspector with Overview, filtered Timeline/correlation, Local evidence and Quota views. Capture observes accepted/queued/steered submissions, dispatch attempts, native binding/resume intention, process lifecycle, title/AI/Git helpers, tools, raw Claude/Codex metadata and identified Claude RC turns. It ignores streaming text and private payloads, keeps overlapping usage scopes separate, preserves unknowns and bounds rows/identities/notifications. Existing quota readings compare only matching windows/accounts, with timestamped local evidence separate from live totals. Pause/clear…"
+ },
+ {
+  "id": "f81",
+  "title": "New task picker is the searchable project list",
+  "date": "2026-10-17",
+  "area": "Appearance & layout",
+  "group": "Task manager",
+  "summary": "Ctrl/Cmd+Shift+Enter flushes pending edits before creating a blank task in the same project and focusing its title.",
+  "body": "Ctrl/Cmd+Shift+Enter flushes pending edits before creating a blank task in the same project and focusing its title; repeated/IME shortcuts and failed saves cannot duplicate or discard changes."
+ },
+ {
+  "id": "f80",
+  "title": "Separate local dev profile",
+  "date": "2026-10-16",
+  "area": "Editor & files",
+  "group": "Installer, updates & dev tooling",
+  "summary": "Separate local dev profile: npm run tauri:dev-profile uses MonoCode Dev app data and webview storage.",
+  "body": "Separate local dev profile: npm run tauri:dev-profile uses MonoCode Dev app data and webview storage. Default provider accounts/transcripts remain shared."
+ },
+ {
+  "id": "f79",
+  "title": "Claude Code Interactive in the existing model picker",
+  "date": "2026-10-16",
+  "area": "Providers & accounts",
+  "group": "Interactive Claude (native terminal mode)",
+  "summary": "Claude execution selector preserves Structured by default and adds a local interactive CLI owner.",
+  "body": "Claude execution selector preserves Structured by default and adds a local interactive CLI owner. VT input checks, submission ledger, cancellation fencing and confirmed process teardown prevent duplicate or misdirected sends. The existing model picker holds Structured/Interactive choices in both layouts; an explicit terminal dialog handles native menus and unsupported inputs."
+ },
+ {
+  "id": "f78",
+  "title": "Native Claude/Codex history status sits beside Show earlier above the…",
+  "date": "2026-10-13",
+  "area": "Providers & accounts",
+  "group": "Cloud & Remote Control sessions",
+  "summary": "Imported Claude/Codex history source and incomplete-coverage status are shown once in the existing strip above the conversation, beside Show earlier.",
+  "body": "Imported Claude/Codex history source and incomplete-coverage status are shown once in the existing strip above the conversation, beside Show earlier. History reconciliation no longer manufactures a system footer after the latest response. Imported content, local/external ordering, replay deduplication, paging/loading/retry and RC controls remain intact."
+ },
+ {
+  "id": "f77",
+  "title": "Second-opinion chats use the title Second opinion — <source chat title>",
+  "date": "2026-10-09",
+  "area": "Composer & chat",
+  "group": "Multiple agents in one chat",
+  "summary": ""
+ },
+ {
+  "id": "f76",
+  "title": "Wrap tool output and code fences while preserving exact Copy/line…",
+  "date": "2026-10-09",
+  "area": "Editor & files",
+  "group": "Rich chat answers (code, tables, media)",
+  "summary": "Tool output and fenced code wrap while preserving source Copy and logical line numbering.",
+  "body": "Tool output and fenced code wrap while preserving source Copy and logical line numbering. Markdown local images use the canonical, bounded, byte-sniffed project reader and existing lightbox. Invalid/unreadable paths inside the project retain alt text and Open file; blocked out-of-project paths show alt text only. Existing note images stay on their own resolver; remote Markdown images remain blocked."
+ },
+ {
+  "id": "f75",
+  "title": "Claude Remote Control displays activity on its actual external turn…",
+  "date": "2026-10-09",
+  "area": "Providers & accounts",
+  "group": "Cloud & Remote Control sessions",
+  "summary": "Claude RC activity is shown on its actual external turn, including phone work beside a queued local prompt."
+ },
+ {
+  "id": "f74",
+  "title": "Sidechats persist as separate Chats with their own provider identity…",
+  "date": "2026-10-09",
+  "area": "Providers & accounts",
+  "group": "Multiple agents in one chat",
+  "summary": "Sidechats are separate durable Chats with their own native provider identity/account and real project cwd."
+ },
+ {
+  "id": "f73",
+  "title": "Sakhas keep your to-dos in Tasks",
+  "date": "2026-10-07",
+  "area": "Sakhas",
+  "group": "Sakhas (persistent agents)",
+  "summary": "Sakha instructions tell a Sakha to keep your to-dos for its projects in Tasks via app tasks.list / app tasks.write.",
+  "body": "Sakha instructions tell a Sakha to keep your to-dos for its projects in Tasks via app tasks.list / app tasks.write. For Sakhas only, tasks.list and tasks.write accept project (path or name, resolved by the existing Sakha project-access check) as an alias for projectCwd; passing both is rejected, and a Sakha's unfiltered list still requires a project. help documents the alias."
+ },
+ {
+  "id": "f72",
+  "title": "Native Resume session (Settings → Migration, auto-loading",
+  "date": "2026-10-07",
+  "area": "Providers & accounts",
+  "group": "Cloud & Remote Control sessions",
+  "summary": "Ten-row paging filters the full source first; names and activity ages come from native metadata.",
+  "body": "Ten-row paging filters the full source first; names and activity ages come from native metadata. No scan until Find; stale requests and provider/account changes cannot replace the current results. Read-only metadata lookup includes older/archived chats, reuses durable/live native identity and never seeds a summary or starts a fresh native chat on failure. Native…"
+ },
+ {
+  "id": "f71",
+  "title": "Task Manager week strip inline beside Focus in the toolbar centre",
+  "date": "2026-10-06",
+  "area": "Tasks & Sessions manager",
+  "group": "Task manager",
+  "summary": ""
+ },
+ {
+  "id": "f70",
+  "title": "Separate Antigravity CLI alongside ACP",
+  "date": "2026-10-06",
+  "area": "Providers & accounts",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": "Separately selectable Antigravity CLI uses official agy streaming with one warm process per chat, validated native identity before send, exact resume through…",
+  "body": "Separately selectable Antigravity CLI uses official agy streaming with one warm process per chat, validated native identity before send, exact resume through Stop/restart, text/tool events, per-turn usage and read-only reports. Model discovery and setup errors appear in the existing provider row; no CLI daemon is installed."
+ },
+ {
+  "id": "f69",
+  "title": "Global Local / Remote / Cloud new-chat default",
+  "date": "2026-10-06",
+  "area": "Providers & accounts",
+  "group": "Cloud & Remote Control sessions",
+  "summary": "Settings → Providers → Advanced chooses Local / Remote / Cloud for new chats.",
+  "body": "Settings → Providers → Advanced chooses Local / Remote / Cloud for new chats. Migrates the old Claude RC default. Remote is Claude-only; Cloud applies to eligible Claude/Codex chats and retains existing cloud restrictions/environment input. Per-chat RC choices and named-draft Local/Cloud overrides survive reopening; native discoveries carry their validated provider ID immediately so defaults cannot launch them as fresh chats."
+ },
+ {
+  "id": "f68",
+  "title": "Clear approvals: Allow once and Always for chat",
+  "date": "2026-10-06",
+  "area": "Composer & chat",
+  "group": "Approvals & agent questions",
+  "summary": "Granted labels also say \"this chat\".",
+  "body": "Granted labels also say \"this chat\". Server grants stay within the chat, folder and account; questions/forms/OAuth stay separate. Ambiguous identities keep ordinary approval."
+ },
+ {
+  "id": "f67",
+  "title": "Remote Control PC icon, Cloud session in the + menu, Session Manager…",
+  "date": "2026-10-04",
+  "area": "Tasks & Sessions manager",
+  "group": "Cloud & Remote Control sessions",
+  "summary": "Remote Control shows as a PC icon only: an icon button in the chat, and the same accent icon on project Sessions cards, provider conversation rows and Session…",
+  "body": "Remote Control shows as a PC icon only: an icon button in the chat, and the same accent icon on project Sessions cards, provider conversation rows and Session Manager cards only while it is turned on. Cloud is chosen with \"Cloud session\" in the + menu of the chat composer and the floating composer; every + menu row uses the gliding hover. Session Manager cards show the Automations icon for running automation sessions; its session pane has a slim header with the session title and one Close session icon instead of the workspace tab strip and window buttons. Update 2026-10-05: new chats choose \"Work in\" beside the branch, fixed as an indicator once started (Remote opens the Remote Control menu); the chat no longer shows a top-right Remote Control…"
+ },
+ {
+  "id": "f66",
+  "title": "Automation Operator switch",
+  "date": "2026-10-04",
+  "area": "App CLI",
+  "group": "Operator mode (agent controls the harness)",
+  "summary": "The existing saved-chat chip stays visible, including compact chats.",
+  "body": "The existing saved-chat chip stays visible, including compact chats. Its cross and composer menu now turn Operator off after local/phone work finishes: backend revocation precedes an ordered persisted system marker, ordinary later turns get no app access, and explicit Operator re-enables it without deleting history. Failed revocation leaves state enabled with an error; submissions cannot race the revoke. Automation Off alone does not revoke a continued chat. Agent instructions/CLI help direct session launches through supported APIs; direct SQLite writes bypass workers/receipts/Session Manager. The complete Operator prompt is prepared before a single branch-aware submission; ordinary turns also submit once. Stop prevents a late launch during prompt…"
+ },
+ {
+  "id": "f65",
+  "title": "Advanced custom cron schedules with field editor",
+  "date": "2026-10-04",
+  "area": "Automations",
+  "group": "Automations",
+  "summary": "Time triggers offer Advanced custom in the Scheduled menu and an Advanced switch.",
+  "body": "Time triggers offer Advanced custom in the Scheduled menu and an Advanced switch. Edit numeric five-field cron as a complete expression or labeled fields; reuse examples, error messages, local timezone and next-run preview. The editor explains valid selections in plain language, including minute/hour selections, named weekdays/months and day OR/AND rules; every-minute versus once-per-two-hours is explicit. Next run shows its timezone once after the time, using IST for India instead of GMT+5:30. Scheduler and catch-up remain unchanged. Lists/ranges/steps and Sunday 0/7 are supported; invalid expressions cannot save and backend validates the same grammar. Saved simple/event/multiple triggers and missed-run claims remain intact. DST gaps skip; repeated wall times run once."
+ },
+ {
+  "id": "f64",
+  "title": "Provider conversations UI",
+  "date": "2026-10-04",
+  "area": "Providers & accounts",
+  "group": "Cloud & Remote Control sessions",
+  "summary": "Provider folder rows under the projects open a secondary-sidebar list of discovered conversations.",
+  "body": "Provider folder rows under the projects open a secondary-sidebar list of discovered conversations. The folder-inline refresh is removed; automatic/list refresh remain. Claude list rows show RC Off/Connecting/On/Paused/Needs setup/Failed from live confirmation or saved intent. Opening a row reuses or creates a metadata-only native chat and shows its earlier history read-only above new turns (never saved, sent or counted), with native UUID suffix dedup to avoid repeating saved phone turns after…"
+ },
+ {
+  "id": "f63",
+  "title": "Provider cloud launch, retained IDs and supported CLI actions (backend)",
+  "date": "2026-10-04",
+  "area": "Providers & accounts",
+  "group": "Cloud & Remote Control sessions",
+  "summary": "Installed-help capabilities gate Claude follow-up and Codex list/status/diff/explicit clean-checkout apply.",
+  "body": "Installed-help capabilities gate Claude follow-up and Codex list/status/diff/explicit clean-checkout apply. Codex follow-up and Claude teleport are unavailable with reasons. No auto-open browser or duplicate launch on retention failure."
+ },
+ {
+  "id": "f62",
+  "title": "Local Claude Remote Control lifecycle",
+  "date": "2026-10-04",
+  "area": "Phone app",
+  "group": "Cloud & Remote Control sessions",
+  "summary": "Local Claude Remote Control lifecycle, remembered choices, isolated phone transcript routing and hidden-chat retention.",
+  "body": "Local Claude Remote Control lifecycle, remembered choices, isolated phone transcript routing and hidden-chat retention. Opt-in local Claude RC independent of the local turn queue; real connection/consent/failure events, remembered desired state/default off, idle exemption/reconnect and stale-action protection. Process exit releases waiting sends and ends phone activity honestly. RC remains Claude-only; actual CLI phone wire verification is pending. Hidden opted-in/connecting/on RC chats and active phone turns remain attached even without an open tab; disabling RC restores ordinary detachment."
+ },
+ {
+  "id": "f61",
+  "title": "Read-only local Claude/Codex discovery",
+  "date": "2026-10-04",
+  "area": "Providers & accounts",
+  "group": "Multi-provider AI agents",
+  "summary": "Read-only local Claude/Codex discovery, strict native resume and MonoCode-only archive backend.",
+  "body": "Read-only local Claude/Codex discovery, strict native resume and MonoCode-only archive backend. Blank native views save without invented history."
+ },
+ {
+  "id": "f60",
+  "title": "Saved prompts: Settings → Prompts,",
+  "date": "2026-10-03",
+  "area": "Composer & chat",
+  "group": "Saved prompts",
+  "summary": "Saved prompts: Settings → Prompts lists, filters, adds, edits, pins and deletes reusable prompts (global, new table).",
+  "body": "Saved prompts: Settings → Prompts lists, filters, adds, edits, pins and deletes reusable prompts (global, new table). Typing ! after whitespace in the session composer, the floating composer's Session mode (not Task mode) or automation instructions opens a picker; Enter/Tab inserts at the caret. Selecting reply text offers Add to Prompts (4th action after Add to chat, Add Task, Add to notes)."
+ },
+ {
+  "id": "f59",
+  "title": "One composer: Task/Session switch, Save to Draft + Start, Work on…",
+  "date": "2026-10-03",
+  "area": "Composer & chat",
+  "group": "Composer & Quick composer",
+  "summary": "One composer in three places: the floating window has a Task / Session switch (remembered.",
+  "body": "One composer in three places: the floating window has a Task / Session switch (remembered; Task mode saves a task with status, focus day, tags and project), sessions get Save to Draft and Start (Enter = Start, Ctrl+Enter = Start and open); Session Manager Add Draft and Task Manager Work on… use it without the switch, and Work on moves the task to Progress when it starts"
+ },
+ {
+  "id": "f58",
+  "title": "Task Manager Focus, Archive, task menu, board drag",
+  "date": "2026-10-03",
+  "area": "Tasks & Sessions manager",
+  "group": "Task manager",
+  "summary": "Task Manager: Focus, Archive instead of Deferred with a Show archived toggle, right-click menu with icons (Start Work, Focus today, Status ▸, Copy, Archive,…",
+  "body": "Task Manager: Focus, Archive instead of Deferred with a Show archived toggle, right-click menu with icons (Start Work, Focus today, Status ▸, Copy, Archive, Delete), Target icon for Focus (button centred in the toolbar; the celebration bursts at the button only), toolbar padding matches the board's so New task and the view switch line up with the board columns, focus-day chip on cards/rows (Today, Oct 5, From Oct 2), status shown instead of project when grouped by Project, no Columns control, no sideways board scroll, one resize divider (the side pane's), multi-select Status/Project filters, draggable board columns and cards, celebrations on Focus and Completed; Draft/Deferred retired without a migration (draft → Todo, deferred → archived Todo)"
+ },
+ {
+  "id": "f57",
+  "title": "Model picker full-row hover and selected fill",
+  "date": "2026-10-03",
+  "area": "Providers & accounts",
+  "group": "Model picker",
+  "summary": "Model picker rows: the hover glides over the whole row and the selected model's fill covers the whole row; the row fill is kept for arrow-key navigation"
+ },
+ {
+  "id": "f56",
+  "title": "Speed pill beside Effort",
+  "date": "2026-10-03",
+  "area": "Composer & chat",
+  "group": "Model picker",
+  "summary": "Output speed has its own pill beside the effort pill"
+ },
+ {
+  "id": "f55",
+  "title": "Performance overlay and log recording",
+  "date": "2026-10-03",
+  "area": "Performance & processes",
+  "group": "Performance panel & speed work",
+  "summary": "Performance overlay (View: Toggle Performance Overlay, Ctrl+Alt+Shift+P): FPS, stutters, long tasks and hover glide/snap/hide with reasons.",
+  "body": "Performance overlay (View: Toggle Performance Overlay, Ctrl+Alt+Shift+P): FPS, stutters, long tasks and hover glide/snap/hide with reasons; Start log / Stop & save writes a Markdown report to Downloads"
+ },
+ {
+  "id": "f54",
+  "title": "Reply header/footer layout",
+  "date": "2026-10-03",
+  "area": "Composer & chat",
+  "group": "Agent activity & transcript",
+  "summary": ""
+ },
+ {
+  "id": "f53",
+  "title": "Queue holds independent of quota notice",
+  "date": "2026-10-03",
+  "area": "Usage & quota",
+  "group": "Usage & quota tracking",
+  "summary": "Queued follow-ups are held independently of the quota notice, the hold reason survives a restart, and only a deliberate Resume (or opt-in quota-reset…",
+  "body": "Queued follow-ups are held independently of the quota notice, the hold reason survives a restart, and only a deliberate Resume (or opt-in quota-reset continuation) releases them"
+ },
+ {
+  "id": "f52",
+  "title": "Antigravity temp files under ~/.monocode; Downloads lookup",
+  "date": "2026-10-03",
+  "area": "Providers & accounts",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": "The Antigravity runtime's large temporary files go to instead of the system temp folder, and a runtime unpacked in Downloads is found"
+ },
+ {
+  "id": "f51",
+  "title": "NSIS installer build and local versioning",
+  "date": "2026-10-03",
+  "area": "Other",
+  "group": "Installer, updates & dev tooling",
+  "summary": "Windows installer build: npm run build:windows makes an NSIS installer; archiving is a separate step in the current script.",
+  "body": "Windows installer build: npm run build:windows makes an NSIS installer; archiving is a separate step in the current script. Nakul explicitly selected plain 0.6.0 on 2 Oct 2026; npm and Cargo regenerate version metadata in their lockfiles"
+ },
+ {
+  "id": "f50",
+  "title": "Compact rail uses the sliding highlight",
+  "date": "2026-10-03",
+  "area": "Terminal",
+  "group": "Appearance & theming",
+  "summary": "The narrow project rail uses the same sliding highlight as the rest of the app"
+ },
+ {
+  "id": "f49",
+  "title": "Model lists keep the newest model",
+  "date": "2026-10-03",
+  "area": "Providers & accounts",
+  "group": "Model picker",
+  "summary": "Model lists keep the newest model: Claude's \"default\" row is resolved to the model behind it, and Codex paging accepts both spellings of the next-page field"
+ },
+ {
+  "id": "f48",
+  "title": "Settings → Skills page",
+  "date": "2026-10-03",
+  "area": "MCP & skills",
+  "group": "Skills manager",
+  "summary": "Settings has a Skills page: list, filter, rescan, switch a skill on or off, copy path, reveal.",
+  "body": "Settings has a Skills page: list, filter, rescan, switch a skill on or off, copy path, reveal. It has no \"run an install command\" box (that box caused a Defender false alarm and was removed)"
+ },
+ {
+  "id": "f47",
+  "title": "Sliding hover highlight in menus and lists",
+  "date": "2026-10-03",
+  "area": "Settings & keybindings",
+  "group": "Appearance & theming",
+  "summary": "One highlight slides between hovered rows in menus and lists.",
+  "body": "One highlight slides between hovered rows in menus and lists. In popovers the glass layer sits on the fixed frame so the highlight is not blurred away"
+ },
+ {
+  "id": "f46",
+  "title": "Compact model labels experiment",
+  "date": "2026-10-02",
+  "area": "Other",
+  "group": "Model picker",
+  "summary": "Experiment (off by default): compact model labels on session cards, preferring the model that actually ran the turn"
+ },
+ {
+  "id": "f45",
+  "title": "Wallpaper Haze effect",
+  "date": "2026-10-02",
+  "area": "Appearance & layout",
+  "group": "Live wallpapers & wallpaper effects",
+  "summary": "Wallpaper \"Haze\" effect: the top stays clear, the lower image softens and fades"
+ },
+ {
+  "id": "f44",
+  "title": "Markdown table icon actions",
+  "date": "2026-10-02",
+  "area": "Editor & files",
+  "group": "Editor & file viewing",
+  "summary": "Rendered Markdown tables have icon-only Add to Note, Add Draft to Sessions and Copy actions; Copy keeps headers, alignment and inline formatting as HTML and Markdown"
+ },
+ {
+  "id": "f43",
+  "title": "Quick Composer on Windows, global shortcut, glass",
+  "date": "2026-10-02",
+  "area": "Composer & chat",
+  "group": "Composer & Quick composer",
+  "summary": "Quick Composer on Windows with a global shortcut (Ctrl+Shift+Space by default, rebindable, Alt+Space allowed with conflict checks).",
+  "body": "Quick Composer on Windows with a global shortcut (Ctrl+Shift+Space by default, rebindable, Alt+Space allowed with conflict checks); the floating and embedded composer use transparent glass"
+ },
+ {
+  "id": "f42",
+  "title": "File/session tab-opening preferences",
+  "date": "2026-10-02",
+  "area": "Editor & files",
+  "group": "Workspace layouts: tabs, splits & panels",
+  "summary": "Settings → General chooses separately how files and sessions open (reuse the current tab or a new one).",
+  "body": "Settings → General chooses separately how files and sessions open (reuse the current tab or a new one); Alt-click opens a new tab; dirty files, drafts and running work are never replaced"
+ },
+ {
+  "id": "f41",
+  "title": "Session Manager drafts and Operator",
+  "date": "2026-10-02",
+  "area": "App CLI",
+  "group": "Session manager (Kanban board)",
+  "summary": "Session Manager drafts: prepare an unsent session (model, settings, permissions, prompt, attachments, workspace) with the Quick Composer, edit it, and start it…",
+  "body": "Session Manager drafts: prepare an unsent session (model, settings, permissions, prompt, attachments, workspace) with the Quick Composer, edit it, and start it later from the board or through Operator"
+ },
+ {
+  "id": "f40",
+  "title": "Session Manager: 4 columns, tags, 2×2, sidebar counts",
+  "date": "2026-10-02",
+  "area": "Tasks & Sessions manager",
+  "group": "Session manager (Kanban board)",
+  "summary": "Session Manager: run cards persist across restarts in four columns (Draft, In progress, Needs attention, Done) with a reason tag (Permission, Question, Usage…",
+  "body": "Session Manager: run cards persist across restarts in four columns (Draft, In progress, Needs attention, Done) with a reason tag (Permission, Question, Usage limit, Failed, Interrupted, Stopped); compact 3-line cards; the board turns into a 2×2 grid when narrow; a session opens beside the board with a slide; the sidebar entry shows In progress / Needs attention / Done counts"
+ },
+ {
+  "id": "f39",
+  "title": "Task Manager views: List/Table/Board, peek pane, task tabs",
+  "date": "2026-10-02",
+  "area": "Tasks & Sessions manager",
+  "group": "Task manager",
+  "summary": "Task Manager views: full-width List (default), Table and Board with no sidebar.",
+  "body": "Task Manager views: full-width List (default), Table and Board with no sidebar; group by status or project in every view; faceted counts in the header and filters; resizable board columns that shrink to fit; a peek pane that slides in and out; open a task beside the session as a workspace tab"
+ },
+ {
+  "id": "f38",
+  "title": "Task Manager (tasks, filters, Operator tasks.*, Copy Markdown)",
+  "date": "2026-10-02",
+  "area": "App CLI",
+  "group": "Task manager",
+  "summary": "Task Manager: persistent Personal and project tasks with five statuses, tags and combined filters.",
+  "body": "Task Manager: persistent Personal and project tasks with five statuses, tags and combined filters; chat text can be captured as a task (Add Task); Operator can list, read, write and delete tasks; Copy Markdown beside Preview/Source in Notes, Tasks, Markdown files, plans and skills"
+ },
+ {
+  "id": "f37",
+  "title": "Menu bar visible by default; Alt+O toggles it",
+  "date": "2026-10-02",
+  "area": "Terminal",
+  "group": "Windows support",
+  "summary": "The menu bar is visible by default on Windows and Linux.",
+  "body": "The menu bar is visible by default on Windows and Linux; View: Toggle Menu Bar (Alt+O, rebindable, also View → Hide Menu Bar) hides or restores it and the choice is remembered."
+ },
+ {
+  "id": "f36",
+  "title": "Session grants never auto-answer in Plan mode or after stop",
+  "date": "2026-10-01",
+  "area": "Orchestration",
+  "group": "Approvals & agent questions",
+  "summary": "A session grant never answers a prompt by itself in Plan mode, or after the chat was stopped or replaced"
+ },
+ {
+  "id": "f35",
+  "title": "Human-typed messages marked for Claude",
+  "date": "2026-09-30",
+  "area": "Providers & accounts",
+  "group": "Agent activity & transcript",
+  "summary": ""
+ },
+ {
+  "id": "f34",
+  "title": "Branch uses provider's native fork",
+  "date": "2026-09-30",
+  "area": "Providers & accounts",
+  "group": "Git & worktrees",
+  "summary": ""
+ },
+ {
+  "id": "f33",
+  "title": "Context meter uses provider numbers",
+  "date": "2026-09-30",
+  "area": "Providers & accounts",
+  "group": "Context meter & token usage",
+  "summary": "The context meter shows the provider's own numbers for Claude and Codex and marks estimates as estimates"
+ },
+ {
+  "id": "f32",
+  "title": "Typed forms for Codex MCP input",
+  "date": "2026-09-30",
+  "area": "Providers & accounts",
+  "group": "Approvals & agent questions",
+  "summary": "When a Codex MCP tool asks for input, a typed form is shown with validation"
+ },
+ {
+  "id": "f31",
+  "title": "Live model/permission switch for running Claude chats",
+  "date": "2026-09-30",
+  "area": "Providers & accounts",
+  "group": "Model picker",
+  "summary": "Changing the model or permission mode of a running Claude chat takes effect in that chat without a restart"
+ },
+ {
+  "id": "f30",
+  "title": "Model choice for commit and PR text",
+  "date": "2026-09-30",
+  "area": "Git & worktrees",
+  "group": "Git & worktrees",
+  "summary": "A setting chooses which model writes commit messages and PR text, with a main choice and a fallback"
+ },
+ {
+  "id": "f29",
+  "title": "Wallpaper with effects; Wallpaper & menus settings",
+  "date": "2026-09-25",
+  "area": "Appearance & layout",
+  "group": "Live wallpapers & wallpaper effects",
+  "summary": "Wallpaper behind the app with five effects (None, Dither, ASCII, Halftone, Scanlines), in a \"Wallpaper & menus\" settings group.",
+  "body": "Wallpaper behind the app with five effects (None, Dither, ASCII, Halftone, Scanlines), in a \"Wallpaper & menus\" settings group. Works in the installed app"
+ },
+ {
+  "id": "f28",
+  "title": "Light provider check 2 s after launch",
+  "date": "2026-09-23",
+  "area": "Providers & accounts",
+  "group": "Settings, keybindings & search",
+  "summary": "A title-bar indicator shows \"Checking providers…\", then \"Providers ready\" for 2 s, or an amber dot that opens Settings → Providers.",
+  "body": "A title-bar indicator shows \"Checking providers…\", then \"Providers ready\" for 2 s, or an amber dot that opens Settings → Providers. Settings → Providers shows the shared result instead of re-checking on each visit (it runs a check only when none has completed) and has a \"Refresh all\" button that forces a check including Antigravity"
+ },
+ {
+  "id": "f27",
+  "title": "Repair legacy e%3A project paths",
+  "date": "2026-09-23",
+  "area": "Other",
+  "group": "Windows support",
+  "summary": "Old saved project paths written as e%3A/... are repaired, so the same project is not listed twice"
+ },
+ {
+  "id": "f26",
+  "title": "Providers page shows Checking providers…",
+  "date": "2026-09-23",
+  "area": "Providers & accounts",
+  "group": "Settings, keybindings & search",
+  "summary": "The Providers page shows \"Checking providers…\" and keeps Recheck disabled until the first discovery finishes"
+ },
+ {
+  "id": "f25",
+  "title": "Honest provider errors and CLI update notice",
+  "date": "2026-09-23",
+  "area": "Providers & accounts",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": "When a provider cannot be found or its model list fails, the real reason is shown with a retry hint.",
+  "body": "When a provider cannot be found or its model list fails, the real reason is shown with a retry hint. An outdated CLI shows one notice with the update command and a Copy button"
+ },
+ {
+  "id": "f24",
+  "title": "Terminals start lazily",
+  "date": "2026-09-23",
+  "area": "Terminal",
+  "group": "Terminal",
+  "summary": "Terminals do not start at launch.",
+  "body": "Terminals do not start at launch. A restored terminal stays dormant until it is opened, and is released on close"
+ },
+ {
+  "id": "f23",
+  "title": "Removing a chat drops its queue and terminals",
+  "date": "2026-09-23",
+  "area": "Terminal",
+  "group": "Message queue, steer & drafts",
+  "summary": "Removing a chat also drops its saved queue and closes the terminals that disappear with it"
+ },
+ {
+  "id": "f22",
+  "title": "Source Control full-row diff, deleted files open",
+  "date": "2026-09-11",
+  "area": "Git & worktrees",
+  "group": "Git & worktrees",
+  "summary": "In Source Control, clicking anywhere on a row opens its diff, and a deleted file opens a diff too"
+ },
+ {
+  "id": "f21",
+  "title": "Settings → Experimentation page",
+  "date": "2026-09-11",
+  "area": "Settings & keybindings",
+  "group": "Settings, keybindings & search",
+  "summary": "Settings has an Experimentation page with two switches, both off by default: the detailed context inspector, and \"show remaining quota\""
+ },
+ {
+  "id": "f20",
+  "title": "Busy-chat keyboard: Enter / Ctrl+Enter / Shift+Enter",
+  "date": "2026-09-11",
+  "area": "Composer & chat",
+  "group": "Message queue, steer & drafts",
+  "summary": "Keyboard in a busy chat: Enter does the default follow-up, Ctrl/Cmd+Enter does the other one (Queue or Steer), Shift+Enter is always a new line"
+ },
+ {
+  "id": "f19",
+  "title": "CRLF kept in editor and partial staging",
+  "date": "2026-09-11",
+  "area": "Git & worktrees",
+  "group": "Git & worktrees",
+  "summary": "Files with Windows line endings keep them in the editor and when staging parts of a file"
+ },
+ {
+  "id": "f18",
+  "title": "Usage footer can show % left",
+  "date": "2026-09-11",
+  "area": "Usage & quota",
+  "group": "Usage & quota tracking",
+  "summary": "The usage footer can show the percentage left instead of the percentage used"
+ },
+ {
+  "id": "f17",
+  "title": "Held/paused/steering queue never auto-sends",
+  "date": "2026-09-11",
+  "area": "Composer & chat",
+  "group": "Message queue, steer & drafts",
+  "summary": "A queue that is held, paused or being steered never sends by itself; cancelling a Steer is settled before the next message goes"
+ },
+ {
+  "id": "f16",
+  "title": "Queued messages survive restart",
+  "date": "2026-09-11",
+  "area": "Composer & chat",
+  "group": "Message queue, steer & drafts",
+  "summary": "Queued messages and their attachments are saved and come back after a restart"
+ },
+ {
+  "id": "f15",
+  "title": "Stop stays visible while busy; send becomes Queue/Steer",
+  "date": "2026-09-11",
+  "area": "Composer & chat",
+  "group": "Message queue, steer & drafts",
+  "summary": "While a chat is busy, Stop stays visible as its own button, and the send button becomes Queue or Steer"
+ },
+ {
+  "id": "f14",
+  "title": "Gliding hover in Notes, Automations, managers, project Sessions",
+  "date": "2026-09-09",
+  "area": "Automations",
+  "group": "Appearance & theming",
+  "summary": "The gliding hover also runs in Notes, Automations, Task Manager, Session Manager (whole card) and the project Sessions list, keeps gliding across small gaps,…",
+  "body": "The gliding hover also runs in Notes, Automations, Task Manager, Session Manager (whole card) and the project Sessions list, keeps gliding across small gaps, re-measures (no glide) or hides when the hovered item resizes, moves or disappears under a still pointer (for example the board narrowing when the side pane opens), and board surfaces follow the Menu surface tint and backdrop blur settings"
+ },
+ {
+  "id": "f13",
+  "title": "One shared token/cost calculation",
+  "date": "2026-09-09",
+  "area": "Usage & quota",
+  "group": "Usage & quota tracking",
+  "summary": "Token and cost figures come from one shared calculation per turn and per chat"
+ },
+ {
+  "id": "f12",
+  "title": "Busy project conversation cards can be dismissed from the current…",
+  "date": "2026-09-08",
+  "area": "Appearance & layout",
+  "group": "Working agents dock",
+  "summary": "A busy project conversation card has a hover close control that hides only the current run's card.",
+  "body": "A busy project conversation card has a hover close control that hides only the current run's card. It does not stop, archive or delete the session. The dismissal is tied to the active run so a later run can appear; the global live-agents preview is unchanged."
+ },
+ {
+  "id": "f11",
+  "title": "Drafts group in the project Sessions list",
+  "date": "2026-09-08",
+  "area": "Composer & chat",
+  "group": "Session manager (Kanban board)",
+  "summary": ""
+ },
+ {
+  "id": "f10",
+  "title": "Tab strip edge fade",
+  "date": "2026-09-08",
+  "area": "Terminal",
+  "group": "Workspace layouts: tabs, splits & panels",
+  "summary": "The tab strip fades at an edge where more tabs are hidden"
+ },
+ {
+  "id": "f9",
+  "title": "Sidechat",
+  "date": "2026-09-08",
+  "area": "Composer & chat",
+  "group": "Multiple agents in one chat",
+  "summary": "Sidechat: a temporary side conversation opened from a chat, carrying that chat's context"
+ },
+ {
+  "id": "f8",
+  "title": "Reveal in Explorer without false error or console",
+  "date": "2026-09-08",
+  "area": "Editor & files",
+  "group": "Windows support",
+  "summary": "\"Reveal in Explorer\" opens without a false error and without a console window.",
+  "body": "\"Reveal in Explorer\" opens without a false error and without a console window. Its tests do not open Explorer"
+ },
+ {
+  "id": "f7",
+  "title": "ConPTY terminal with timed output flushing and stalled-output replay",
+  "date": "2026-09-07",
+  "area": "Terminal",
+  "group": "Terminal",
+  "summary": ""
+ },
+ {
+  "id": "f6",
+  "title": "Import and resume provider CLI conversations",
+  "date": "2026-09-05",
+  "area": "Providers & accounts",
+  "group": "Cloud & Remote Control sessions",
+  "summary": ""
+ },
+ {
+  "id": "f5",
+  "title": ".cmd/.bat provider launchers found and started",
+  "date": "2026-09-04",
+  "area": "Providers & accounts",
+  "group": "Multi-provider AI agents",
+  "summary": ""
+ },
+ {
+  "id": "f4",
+  "title": "No console flash; child processes tied to the app (Windows)",
+  "date": "2026-09-04",
+  "area": "Providers & accounts",
+  "group": "Process manager",
+  "summary": "On Windows, helper programs (git, gh, provider probes) run without a console window flashing, and child processes are tied to the app so they close with it"
+ },
+ {
+  "id": "f3",
+  "title": "MCP Enable/Disable switches for coding providers",
+  "date": "2026-09-03",
+  "area": "Providers & accounts",
+  "group": "MCP manager",
+  "summary": "Flipping a switch updates its row in place (requested state at once, \"Saving…\", then a quiet background refresh.",
+  "body": "Flipping a switch updates its row in place (requested state at once, \"Saving…\", then a quiet background refresh; on error that row reverts and shows its error) with no page flash. Commands, credentials, unrelated fields, TOML/JSONC comments and Windows line endings are preserved. Errors remain on the affected row; unsupported provider/health-only entries explain the unavailable control. Existing chats may need a new session/reload."
+ },
+ {
+  "id": "f2",
+  "title": "Acrylic window glass strength and font choices",
+  "date": "2026-09-03",
+  "area": "Appearance & layout",
+  "group": "Glass & blur",
+  "summary": "Windows look: acrylic window glass with an adjustable strength, and a choice of interface and terminal fonts"
+ },
+ {
+  "id": "f1",
+  "title": "Cline provider",
+  "date": "2026-09-03",
+  "area": "Providers & accounts",
+  "group": "Extra providers (Cline, Antigravity CLI, Command Code)",
+  "summary": ""
+ }
+]

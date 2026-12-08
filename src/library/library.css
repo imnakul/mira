@@ -1,0 +1,25 @@
+/* Murli UI's own chrome: the sidebar, names, tabs and code. The components keep their own fonts. */
+.murli {
+  font-family: var(--font-murli), system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+.murli-code {
+  font-family: var(--font-code);
+  font-size: 12.5px;
+  line-height: 1.7;
+  tab-size: 2;
+  --sh-class: var(--color-peacock-blue);
+  --sh-identifier: var(--color-ink);
+  --sh-sign: var(--color-ink-3);
+  --sh-property: var(--color-peacock);
+  --sh-entity: var(--color-peacock-green);
+  --sh-jsxliterals: var(--color-ink-2);
+  --sh-string: var(--color-peacock-green);
+  --sh-keyword: var(--color-tint-rose);
+  --sh-comment: var(--color-ink-3);
+}
+
+.murli-code .sh__line {
+  display: block;
+}

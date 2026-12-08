@@ -1,0 +1,51 @@
+/**
+ * The Hari component library. Every section imports UI from "@/ui" (and the rebuilt
+ * app from "@/ui/mock"); hooks live in "@/ui/motion". See DESIGN.md.
+ */
+export { cn } from "./cn";
+export * from "./icons";
+export { Button } from "./primitives/Button";
+export { Section, Container } from "./primitives/Section";
+export { Heading } from "./primitives/Heading";
+export { SectionIntro, INTRO_GAP, type SectionIntroStyle } from "./primitives/SectionIntro";
+export { BentoPane, BentoCard } from "./primitives/Bento";
+export { Accordion, type AccordionItem } from "./primitives/Accordion";
+export { Text } from "./primitives/Text";
+export { Stage, WALL_CLASS, type Wallpaper } from "./primitives/Stage";
+export { Tile, CaptionBar, type TileTone } from "./primitives/Tile";
+export { Chip, Kbd } from "./primitives/Chip";
+export { GlidingTabs, type TabOption } from "./primitives/GlidingTabs";
+export { ProviderMark } from "./primitives/ProviderMark";
+export { HariEmblem } from "./primitives/HariEmblem";
+export { StatusRing, type AgentStatus } from "./primitives/StatusRing";
+export { PauseButton } from "./primitives/PauseButton";
+export { SearchField } from "./primitives/SearchField";
+export { ScaleFrame } from "./primitives/ScaleFrame";
+export { CropView, type CropFocus, type CropMotion } from "./primitives/CropView";
+export { FocusTile } from "./primitives/FocusTile";
+export { VisualBackdrop, type VisualBackdropKind } from "./primitives/VisualBackdrop";
+export { VideoSlot, type ClipSource } from "./primitives/VideoSlot";
+export { Marquee } from "./primitives/Marquee";
+export { Halftone } from "./primitives/Halftone";
+export { BandBackdrop } from "./primitives/BandBackdrop";
+export { RotatingWord } from "./primitives/RotatingWord";
+export { ExpandingCards, type ExpandingCard } from "./primitives/ExpandingCards";
+export { ListPreview, type ListPreviewItem } from "./primitives/ListPreview";
+export { LogoCluster } from "./primitives/LogoCluster";
+export { Annotation, type ArrowShape } from "./primitives/Annotation";
+export { Sticker } from "./primitives/Sticker";
+export { Prop } from "./primitives/Prop";
+export { PropCard } from "./primitives/PropCard";
+export { ConnectorMark, type ConnectorId } from "./primitives/ConnectorMark";
+export { Reveal } from "./primitives/Reveal";
+export { ScrollRing } from "./primitives/ScrollRing";
+export { ScrollTop } from "./primitives/ScrollTop";
+export { FlyIn } from "./primitives/FlyIn";
+export { Spotlight, type SpotlightWall } from "./primitives/Spotlight";
+export { FeatureTag, CheckList, FeatureRow, FeatureCell, type FeatureTint } from "./primitives/Feature";
+export { CurvedEdge } from "./primitives/CurvedEdge";
+export { TickRail, type TickRailItem } from "./primitives/TickRail";
+export { Rays, type RaysKind, type RaysTone } from "./backgrounds/Rays";
+export { PeacockMascot } from "./playful/PeacockMascot";
+export { SendClick } from "./playful/SendClick";
+export { FeatherCursor } from "./playful/FeatherCursor";

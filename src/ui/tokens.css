@@ -1,0 +1,2025 @@
+/*
+ * Hari design tokens: the single source for colour, type, radii, spacing and motion.
+ * Documented in DESIGN.md. Sections and tiles use these through Tailwind utilities
+ * (bg-pearl, text-ink-2, rounded-tile, font-ui, ease-out …) or the classes below.
+ * No raw hex values outside this file.
+ */
+
+:root {
+  /* The product visuals' font: Inter (Visual font = Geist is kept for the gallery). */
+  --font-visual: var(--font-inter);
+  /* Page fonts: Hanken Grotesk for headings, Geist for everything else. */
+  --font-display-active: var(--font-hanken), var(--font-geist), system-ui, sans-serif;
+  --font-page-active: var(--font-geist), system-ui, sans-serif;
+
+  /* Peacock sheen hue shift, driven by scroll (degrees). */
+  --sheen-shift: 0deg;
+}
+
+/* Retired Visual font, and the temporary Page font toggle. Scoped rules re-declare the derived
+   font tokens so a gallery wrapper (data-uifont / data-pagefont on any element) works too. */
+[data-uifont="geist"] {
+  --font-visual: var(--font-geist);
+  --font-ui: var(--font-geist), system-ui, sans-serif;
+  --font-app: var(--font-geist), system-ui, sans-serif;
+}
+[data-pagefont="inter-text"] {
+  --font-page-active: var(--font-inter), system-ui, sans-serif;
+  --font-page: var(--font-page-active);
+  font-family: var(--font-page);
+}
+[data-pagefont="inter"] {
+  --font-display-active: var(--font-inter), system-ui, sans-serif;
+  --font-page-active: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-display-active);
+  --font-page: var(--font-page-active);
+  font-family: var(--font-page);
+}
+
+/* Colours are not inlined, so the temporary page-colour variant can swap them. */
+@theme {
+  /* Canvas and ink */
+  --color-pearl: #f5f6f7;
+  --color-pearl-2: #fbfbfc;
+  --color-pearl-3: #eceef1;
+  /* Paper: the white reading surface of the feature sections. */
+  --color-paper: #ffffff;
+  /* Lift: small raised parts inside a well (cards and chips in the feature visuals). */
+  --color-lift: #ffffff;
+  --color-ink: #1a1c21;
+  --color-ink-2: #5f646d;
+  --color-ink-3: #8a8f98;
+  --color-hairline: #e2e4e8;
+
+  /* Stage (where Hari appears as it really is) */
+  --color-stage: #0d0f12;
+  --color-stage-2: #15181d;
+  --color-stage-3: #1d2128;
+  --color-stage-ink: #e9ebee;
+  --color-stage-ink-2: #a3a9b3;
+  --color-stage-ink-3: #6f7580;
+  --color-stage-line: rgb(255 255 255 / 0.08);
+  --color-glass: rgb(20 18 24 / 0.62);
+  --color-glass-deep: rgb(12 14 18 / 0.7);
+
+  /* Accent: peacock (structural colour, from the feather and the working ring) */
+  --color-peacock: #0e6e72;
+  --color-peacock-glow: #3bb3ac;
+  --color-peacock-blue: #2f7fd6;
+  --color-peacock-green: #3a9d5d;
+
+  /* Agent status (Hari's status ring) */
+  --color-working: #3bb3ac;
+  --color-needs: #f0a531;
+  --color-done: #46c37b;
+  --color-idle: #6b717b;
+  --color-danger: #e5484d;
+
+  /* Card tints: Hari's own tab-group colours (mono-clone tabGroups.ts) */
+  --color-tint-teal: hsl(175 55% 48%);
+  --color-tint-blue: hsl(211 92% 62%);
+  --color-tint-purple: hsl(280 55% 62%);
+  --color-tint-amber: hsl(45 90% 55%);
+  --color-tint-rose: hsl(330 70% 62%);
+  --color-tint-coral: hsl(12 80% 58%);
+  --color-tint-green: hsl(142 55% 50%);
+  --color-tint-slate: hsl(210 8% 58%);
+
+  /* Wallpaper (Hari's dusk plum and peacock night, rebuilt in CSS) */
+  --color-wall-plum: #3a1838;
+  --color-wall-wine: #5a1f45;
+  --color-wall-night: #10141c;
+  --color-wall-teal: #0f4f55;
+
+  /* Harness: the real Hari shell. Light Hari on the pearl page, dark Hari on the dark page
+     (values from mono-clone's inset layout: shell, card, raised rows, 92% / 8% ink). */
+  --color-hx-base: #f3f3f4;
+  --color-hx-shell: rgb(246 246 247 / 0.5);
+  --color-hx-card: rgb(255 255 255 / 0.46);
+  --color-hx-raise: rgb(255 255 255 / 0.62);
+  --color-hx-raise-2: rgb(255 255 255 / 0.86);
+  --color-hx-select: rgb(20 20 20 / 0.07);
+  --color-hx-stroke: rgb(20 20 20 / 0.09);
+  --color-hx-ink: #141414;
+  --color-hx-ink-2: rgb(20 20 20 / 0.66);
+  --color-hx-ink-3: rgb(20 20 20 / 0.46);
+  --color-hx-accent: hsl(211 80% 50%);
+  --color-hx-on-accent: #ffffff;
+  /* Phone: the Hari Android app, always dark as on the phone (mono-clone mobile/src/ui/theme.ts).
+     The accent defaults to the dusk violet (the default wall); each phone wall sets its own (see data-ph-wall below).
+     Cards are frosted: a light tint over the already-blurred wallpaper, no backdrop blur. */
+  --color-ph-base: #131313;
+  --color-ph-card: rgb(255 255 255 / 0.1);
+  --color-ph-raise: rgb(255 255 255 / 0.08);
+  --color-ph-raise-2: rgb(255 255 255 / 0.14);
+  --color-ph-stroke: rgb(255 255 255 / 0.12);
+  --color-ph-ink: #ebebeb;
+  --color-ph-ink-2: #a3a3a3;
+  --color-ph-ink-3: #6f6f6f;
+  --color-ph-accent: hsl(266 85% 79%);
+  --color-ph-accent-soft: hsl(266 70% 70% / 0.32);
+  --color-ph-on-accent: #1c1230;
+  --color-ph-frame: #1b1c1f;
+  /* The surface the focus tiles sit on (Harness and Visual cards). */
+  --color-well: #eff0f2;
+}
+
+@theme inline {
+  /* Type */
+  --font-display: var(--font-display-active);
+  --font-page: var(--font-page-active);
+  --font-ui: var(--font-visual), system-ui, sans-serif;
+  --font-code: var(--font-geist-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-note: var(--font-shantell), "Comic Sans MS", cursive;
+  /* The Hari app's own UI font (mono-clone src/styles/index.css --font-sans), used by the harness. */
+  --font-app: var(--font-visual), system-ui, sans-serif;
+
+  --text-display: clamp(2.6rem, 1.55rem + 4.4vw, 5.4rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  /* A calmer h1 for laptops: about 63–66px at 1280–1366, 68px max. On trial in the panel (Hero size). */
+  --text-display-sm: clamp(2.5rem, 1.4rem + 3.2vw, 4.25rem);
+  --text-display-sm--line-height: 1.04;
+  --text-display-sm--letter-spacing: -0.033em;
+  --text-title: clamp(2rem, 1.35rem + 2.5vw, 3.4rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.03em;
+  /* Two-tone section heading (title + grey line), Raycast-style. */
+  --text-section: clamp(1.75rem, 1.45rem + 1.1vw, 2.25rem);
+  --text-section--line-height: 1.18;
+  --text-section--letter-spacing: -0.025em;
+  --text-heading: clamp(1.35rem, 1.15rem + 0.6vw, 1.7rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.02em;
+  --text-lead: clamp(1.05rem, 0.98rem + 0.3vw, 1.22rem);
+  --text-lead--line-height: 1.55;
+  --text-body: 1rem;
+  --text-body--line-height: 1.55;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.4;
+  --text-ui: 0.78rem;
+  --text-ui--line-height: 1.45;
+  --text-ui-sm: 0.68rem;
+  --text-ui-sm--line-height: 1.4;
+  --text-ui-xs: 0.6rem;
+  --text-ui-xs--line-height: 1.35;
+
+  /* Radii: stage 28 / tile 20 / inner 12 */
+  --radius-stage: 28px;
+  --radius-tile: 20px;
+  --radius-inner: 12px;
+  --radius-chip: 8px;
+  --radius-key: 6px;
+  --radius-chrome: var(--radius-tile);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Shadows */
+  --shadow-tile: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 1px 2px rgb(26 28 33 / 0.04), 0 12px 32px -18px rgb(26 28 33 / 0.18);
+  --shadow-stage: 0 40px 80px -40px rgb(13 15 18 / 0.45), 0 18px 36px -24px rgb(13 15 18 / 0.3);
+  --shadow-float: 0 18px 40px -16px rgb(13 15 18 / 0.35), 0 4px 10px -4px rgb(13 15 18 / 0.2);
+  --shadow-sticker: 0 10px 24px -10px rgb(13 15 18 / 0.35), 0 2px 4px rgb(13 15 18 / 0.12);
+  --shadow-soft: 0 1px 2px rgb(13 15 18 / 0.08), 0 6px 16px -8px rgb(13 15 18 / 0.16);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-pearl);
+    color: var(--color-ink);
+    scroll-padding-top: 5.5rem;
+    /* Page scrollbar: normal width, tinted to the page (thumb, then track). */
+    --scroll-thumb: rgb(13 15 18 / 0.28);
+    scrollbar-color: var(--scroll-thumb) var(--color-pearl);
+  }
+
+  body {
+    font-family: var(--font-page);
+    background-color: var(--color-pearl);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-peacock);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ---------- Layout ---------- */
+
+.hari-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.hari-section {
+  padding-block: 96px;
+}
+
+@media (min-width: 768px) {
+  .hari-section {
+    padding-block: 160px;
+  }
+}
+
+/* The canvas: pearl. */
+.hari-canvas {
+  background-color: var(--color-pearl);
+}
+
+/* ---------- Surfaces ---------- */
+
+/* A light bento tile on the canvas. */
+.hari-tile {
+  background: var(--color-pearl-2);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-tile);
+  box-shadow: var(--shadow-tile);
+}
+
+/* A dark stage: Hari shown as it really is. */
+/* Hero bezel (Hero frame: Frosted): a frosted glass rim around the app window, two edges
+   (the rim's own lit border and a hairline on the window). Concentric: the outer corner is
+   the card radius, the window's is that minus the 6px rim, so the hero matches the cards. */
+.hari-bezel {
+  padding: 6px;
+  border-radius: var(--radius-tile);
+  background: rgb(255 255 255 / 0.42);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 0 0 1px rgb(13 15 18 / 0.06),
+    0 40px 80px -48px rgb(13 15 18 / 0.45),
+    0 12px 24px -18px rgb(13 15 18 / 0.2);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+[data-page="dark"] .hari-bezel {
+  background: rgb(255 255 255 / 0.05);
+  border-color: rgb(255 255 255 / 0.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 0 0 1px rgb(0 0 0 / 0.4),
+    0 40px 90px -40px rgb(0 0 0 / 0.7);
+}
+.hari-bezel-inner {
+  border-radius: calc(var(--radius-tile) - 6px);
+  box-shadow: 0 0 0 1px rgb(13 15 18 / 0.1);
+}
+[data-page="dark"] .hari-bezel-inner {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+/* Hero frame: a thin light shell around the stage, concentric radius */
+.hari-frame {
+  padding: 8px;
+  border-radius: calc(var(--radius-stage) + 8px);
+  background: rgb(255 255 255 / 0.6);
+  border: 1px solid var(--color-hairline);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 40px 80px -48px rgb(13 15 18 / 0.4), 0 12px 24px -18px rgb(13 15 18 / 0.18);
+}
+.hari-frame > .hari-stage {
+  box-shadow: 0 0 0 1px rgb(13 15 18 / 0.08);
+}
+
+.hari-stage {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgb(59 179 172 / 0.1), transparent 60%),
+    var(--color-stage);
+  border-radius: var(--radius-stage);
+  box-shadow: var(--shadow-stage);
+  color: var(--color-stage-ink);
+}
+
+/* Hari's dark glass pane (used inside stages only; max 3 blurred at once). */
+.hari-glass {
+  background: var(--color-glass);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.hari-glass-blur {
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Light frosted chrome for the navbar and the variant panel. */
+/* Liquid glass (light): a lens highlight at the top, a bright inner rim and a soft
+   shadow, so it reads as a curved piece of glass. No backdrop blur (the canvas
+   behind is plain), so it stays outside the blur budget. */
+.hari-liquid {
+  background:
+    radial-gradient(120% 90% at 30% 0%, rgb(255 255 255 / 0.95), transparent 62%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.78), rgb(236 239 243 / 0.62));
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.95),
+    inset 0 -1px 1px rgb(26 28 33 / 0.06),
+    inset 0 0 0 1px rgb(255 255 255 / 0.55),
+    0 0 0 1px rgb(26 28 33 / 0.07),
+    0 10px 24px -12px rgb(26 28 33 / 0.28);
+}
+/* Dark page: smoked glass, so light text stays readable (buttons and tab pills override it below). */
+[data-page="dark"] .hari-liquid {
+  background:
+    radial-gradient(120% 90% at 30% 0%, rgb(255 255 255 / 0.1), transparent 62%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.03));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 10px 24px -12px rgb(0 0 0 / 0.6);
+}
+
+/* Peacock glass: the primary call to action. Deep teal glass with a specular top
+   and a darker base; white text keeps at least 4.5:1 through the middle. */
+.hari-liquid-peacock {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.16), transparent 55%),
+    linear-gradient(180deg, color-mix(in oklab, var(--color-peacock-glow) 22%, var(--color-peacock)), var(--color-peacock));
+  color: white;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 8px 20px -10px rgb(14 110 114 / 0.5);
+}
+/* Light glass button on hover: the lens brightens a touch. */
+.hari-btn-light.hari-liquid:hover {
+  filter: brightness(1.03);
+}
+.hari-liquid-peacock:hover {
+  filter: brightness(1.06);
+}
+
+.hari-chrome {
+  background: rgb(250 251 252 / 0.72);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgb(26 28 33 / 0.06);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 12px 32px -18px rgb(26 28 33 / 0.22);
+}
+
+/* Bento tray (Dither-style): one rounded tray holds every tile. */
+.hari-tray {
+  background: linear-gradient(180deg, #121419, #0b0d10);
+  border: 1px solid rgb(255 255 255 / 0.06);
+  border-radius: calc(var(--radius-stage) + 6px);
+  box-shadow: var(--shadow-stage), inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+.hari-tray-tile {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-stage-2);
+  border: 1px solid rgb(255 255 255 / 0.06);
+  border-radius: var(--radius-tile);
+  color: var(--color-stage-ink);
+}
+
+/* ---------- Wallpapers (Hari's wallpaper behind dark glass) ---------- */
+
+.hari-wall-dusk {
+  background:
+    radial-gradient(60% 70% at 85% 110%, rgb(196 92 62 / 0.55), transparent 65%),
+    radial-gradient(55% 60% at 8% 0%, rgb(126 40 92 / 0.75), transparent 70%),
+    radial-gradient(70% 80% at 60% 40%, var(--color-wall-wine), transparent 75%),
+    linear-gradient(160deg, var(--color-wall-plum), #1c0d1d 70%);
+}
+
+.hari-wall-peacock {
+  background:
+    radial-gradient(55% 60% at 12% 8%, rgb(59 179 172 / 0.55), transparent 70%),
+    radial-gradient(50% 60% at 92% 30%, rgb(47 127 214 / 0.45), transparent 70%),
+    radial-gradient(60% 70% at 70% 110%, rgb(58 157 93 / 0.4), transparent 70%),
+    linear-gradient(170deg, var(--color-wall-teal), var(--color-wall-night) 75%);
+}
+
+.hari-wall-valley {
+  background: url("/wallpapers/hero-valley.webp") center 70% / cover no-repeat, var(--color-wall-night);
+}
+
+/* Radha Krishna wallpapers, shown whole as the app does. */
+.hari-wall-rk-moon-lake {
+  background: url("/wallpapers/rk-moon-lake.webp") center / cover no-repeat, var(--color-wall-night);
+}
+
+.hari-wall-rk-rain {
+  background: url("/wallpapers/rk-rain.webp") center / cover no-repeat, var(--color-wall-night);
+}
+
+.hari-wall-rk-dusk-swing {
+  background: url("/wallpapers/rk-dusk-swing.webp") center / cover no-repeat, var(--color-wall-night);
+}
+
+.hari-wall-rk-misty-dawn {
+  background: url("/wallpapers/rk-misty-dawn.webp") center / cover no-repeat, var(--color-wall-night);
+}
+
+.hari-wall-rk-sunset {
+  background: url("/wallpapers/rk-sunset.webp") center / cover no-repeat, var(--color-wall-night);
+}
+
+.hari-wall-meadow {
+  background: url("/wallpapers/hero-meadow.webp") center / cover no-repeat, var(--color-wall-teal);
+}
+
+/* ---------- Paper sections: white, with the wallpaper fading off into it ---------- */
+
+/* A white band that melts into the pearl canvas above and below. */
+/* ---------- Accordion: the answer opens by growing its row (0fr → 1fr) and fading in.
+   This is the one place that animates size: a single row, only when clicked. ---------- */
+.hari-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 360ms var(--ease-out),
+    opacity 240ms var(--ease-out);
+}
+.hari-accordion-panel[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.hari-accordion-chevron {
+  transition: transform 240ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hari-accordion-panel,
+  .hari-accordion-chevron {
+    transition: none;
+  }
+}
+
+/* ---------- Bento pane ----------
+   One pane holds a section's cards: 8px padding, 8px gaps, concentric radius
+   (pane 28 = card 20 + 8). Colours follow the page theme below. */
+:root {
+  --bento-pane: var(--color-pearl);
+  --bento-card: var(--color-paper);
+}
+.hari-bento {
+  padding: 8px;
+  border-radius: var(--radius-stage);
+  background: var(--bento-pane);
+  border: 1px solid var(--color-hairline);
+}
+.hari-bento-card {
+  border-radius: var(--radius-tile);
+  background: var(--bento-card);
+  border: 1px solid var(--color-hairline);
+}
+
+.hari-paper {
+  background: linear-gradient(
+    to bottom,
+    var(--color-pearl),
+    var(--color-paper) 12rem,
+    var(--color-paper) calc(100% - 12rem),
+    var(--color-pearl)
+  );
+}
+
+/* Page-colour variant: data-page on <html> (set by the variant panel), or on any
+   .hari-tone wrapper (the gallery shows light and dark side by side).
+   Dark: a blue-tinted near-black with a peacock glow from the top of each paper section,
+   and cards lit softly from above, so the page has depth instead of one flat black. */
+[data-page="dark"] {
+  color-scheme: dark;
+  --scroll-thumb: rgb(233 235 238 / 0.22);
+  --color-pearl: #0b0d11;
+  --color-pearl-2: #13161c;
+  --color-pearl-3: #1b1f27;
+  --color-paper: #0f1217;
+  --color-lift: #20252e;
+  --color-ink: #eef0f3;
+  --color-ink-2: #a1a7b1;
+  --color-ink-3: #6f7682;
+  --color-hairline: rgb(255 255 255 / 0.07);
+  --bento-pane: rgb(255 255 255 / 0.02);
+  --bento-card: linear-gradient(to bottom, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.015));
+  --color-hx-base: #0d0d0d;
+  --color-hx-shell: rgb(13 13 13 / 0.52);
+  --color-hx-card: rgb(6 6 6 / 0.3);
+  --color-hx-raise: rgb(255 255 255 / 0.075);
+  --color-hx-raise-2: rgb(255 255 255 / 0.12);
+  --color-hx-select: rgb(235 235 235 / 0.11);
+  --color-hx-stroke: rgb(235 235 235 / 0.075);
+  --color-hx-ink: #ebebeb;
+  --color-hx-ink-2: rgb(235 235 235 / 0.64);
+  --color-hx-ink-3: rgb(235 235 235 / 0.42);
+  --color-hx-accent: hsl(211 92% 64%);
+  --color-hx-on-accent: #0d0d0d;
+  --color-well: #13161b;
+}
+html[data-page="dark"] body,
+.hari-tone[data-page="dark"] {
+  color: var(--color-ink);
+  background:
+    radial-gradient(70rem 36rem at 50% -8rem, rgb(59 179 172 / 0.14), transparent 70%),
+    var(--color-pearl);
+}
+[data-page="dark"] .hari-bento-card {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+/* The hero in dark: the same lit band as the paper sections (a peacock glow from the top,
+   a slightly lifted middle), so the headline sits in light instead of on flat black.
+   Light mode keeps the plain canvas. */
+[data-page="dark"] .hari-hero {
+  background:
+    radial-gradient(64rem 30rem at 50% 0, rgb(59 179 172 / 0.1), transparent 70%),
+    radial-gradient(50rem 26rem at 50% 42rem, rgb(47 127 214 / 0.05), transparent 70%),
+    linear-gradient(to bottom, var(--color-pearl), var(--color-paper) 14rem, var(--color-paper) calc(100% - 14rem), var(--color-pearl));
+}
+/* ---------- Light-mode looks and the hero background (temporary, ?lhero= / ?lcards= / ?lwall=) ----------
+   Card and wall rules skip [data-page="dark"]; the hero background has a look in both modes. */
+/* Hero, rays (light): the dark hero's peacock light from the top, re-tuned for the pearl canvas.
+   The Rays shader draws its beams in ink over it. Dark keeps its own gradient (above). */
+:root:not([data-page="dark"]) .hari-hero[data-lhero="rays"] {
+  background:
+    radial-gradient(52rem 30rem at 50% 2rem, rgb(59 179 172 / 0.24), transparent 70%),
+    var(--color-pearl);
+}
+/* Retired (gallery only): the glow with blue and pink side spots. */
+:root:not([data-page="dark"]) .hari-hero[data-lhero="glow"] {
+  background:
+    radial-gradient(52rem 30rem at 50% 4rem, rgb(59 179 172 / 0.26), transparent 70%),
+    radial-gradient(36rem 24rem at 86% 22rem, rgb(47 127 214 / 0.16), transparent 70%),
+    radial-gradient(34rem 24rem at 12% 28rem, rgb(232 150 190 / 0.2), transparent 70%),
+    var(--color-pearl);
+}
+/* Hero, wall: Hari's own wallpaper, blurred, fading into the canvas. Misty dawn in light,
+   moon lake in dark. A soft pool of the page colour behind the text keeps it readable. */
+.hari-hero:is([data-lhero="wall"], [data-lhero="both"]) {
+  background: var(--color-pearl);
+}
+.hari-hero:is([data-lhero="wall"], [data-lhero="both"])::before {
+  content: "";
+  position: absolute;
+  inset: -2rem -2rem auto;
+  height: 58rem;
+  z-index: 0;
+  pointer-events: none;
+  background: url("/wallpapers/rk-misty-dawn.webp") center 30% / cover no-repeat;
+  filter: blur(28px) saturate(1.2);
+  opacity: 0.42;
+  -webkit-mask-image: linear-gradient(to bottom, #000 10%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 10%, transparent 92%);
+}
+[data-page="dark"] .hari-hero:is([data-lhero="wall"], [data-lhero="both"])::before {
+  background-image: url("/wallpapers/rk-moon-lake.webp");
+  filter: blur(28px) saturate(1.1);
+  opacity: 0.55;
+}
+.hari-hero:is([data-lhero="wall"], [data-lhero="both"])::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 58rem;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(48rem 24rem at 50% 16rem, color-mix(in srgb, var(--color-pearl) 78%, transparent), transparent 75%);
+}
+/* Hero, both: the wallpaper with the rays falling over it, and the peacock glow at the top. */
+.hari-hero[data-lhero="both"] {
+  background:
+    radial-gradient(52rem 30rem at 50% 2rem, rgb(59 179 172 / 0.18), transparent 70%),
+    var(--color-pearl);
+}
+[data-page="dark"] .hari-hero[data-lhero="both"] {
+  background:
+    radial-gradient(64rem 30rem at 50% 0, rgb(59 179 172 / 0.1), transparent 70%),
+    var(--color-pearl);
+}
+/* The closing band reuses the hero backdrop. Here the wallpaper fades in at the top too, so
+   both edges are soft (the hero's runs off the top of the page, the band's would cut hard). */
+.hari-hero.hari-hero-close::before {
+  inset: 0 -2rem;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 30%, #000 70%, transparent 96%);
+  mask-image: linear-gradient(to bottom, transparent 4%, #000 30%, #000 70%, transparent 96%);
+}
+.hari-hero.hari-hero-close::after {
+  height: auto;
+  inset: 0;
+}
+/* Cards, white: a white sheet that lifts off the canvas, with a lit top rim. */
+:root:not([data-page="dark"]) [data-lcards="white"] .hari-well {
+  background: #ffffff;
+  box-shadow: var(--shadow-tile), 0 0 0 1px rgb(26 28 33 / 0.05);
+}
+/* Cards, mist: white with a faint peacock wash from the top. */
+:root:not([data-page="dark"]) [data-lcards="mist"] .hari-well {
+  background:
+    radial-gradient(42rem 24rem at 20% 0, rgb(14 110 114 / 0.08), transparent 70%),
+    radial-gradient(34rem 22rem at 100% 100%, rgb(47 127 214 / 0.05), transparent 70%),
+    #fbfcfc;
+  box-shadow: var(--shadow-tile), 0 0 0 1px rgb(14 110 114 / 0.07);
+}
+/* Retired (gallery only). Cards, glow: white with the wallpaper's colours blooming softly behind the window. */
+:root:not([data-page="dark"]) [data-lcards="glow"] .hari-well {
+  background:
+    radial-gradient(30rem 20rem at 85% 10%, rgb(232 150 190 / 0.22), transparent 70%),
+    radial-gradient(30rem 22rem at 10% 90%, rgb(59 179 172 / 0.2), transparent 70%),
+    radial-gradient(26rem 18rem at 60% 60%, rgb(240 190 110 / 0.08), transparent 70%),
+    #ffffff;
+  box-shadow: var(--shadow-tile), 0 0 0 1px rgb(26 28 33 / 0.05);
+}
+/* ---------- Premium looks: cards, tabs and visual text settled on (2026-12-08); ?ptext= / ?pband= still temporary ----------
+   The recipe from the glass tray (gallery, Premium reference; DESIGN.md, What reads as premium):
+   light from above, a ring instead of a border, a shadow that sits under, nothing at full black. */
+/* Cards: lit sheet. White to a cool off-white, a white top rim, a faint ring, a shadow pulled in at the sides. */
+:root:not([data-page="dark"]) [data-pcards="on"] :is(.hari-well, .hari-faq),
+:root:not([data-page="dark"])[data-pcards="on"] :is(.hari-well, .hari-faq) {
+  background: linear-gradient(180deg, #ffffff, #f8f9fa);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -1px 0 rgb(26 28 33 / 0.04),
+    0 0 0 1px rgb(26 28 33 / 0.07),
+    0 1px 2px rgb(26 28 33 / 0.04),
+    0 18px 36px -22px rgb(26 28 33 / 0.3);
+}
+[data-page="dark"] [data-pcards="on"] :is(.hari-well, .hari-faq),
+[data-page="dark"][data-pcards="on"] :is(.hari-well, .hari-faq) {
+  background:
+    radial-gradient(40rem 22rem at 30% 0, rgb(255 255 255 / 0.05), transparent 70%),
+    var(--color-well);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    0 0 0 1px rgb(255 255 255 / 0.06),
+    0 18px 36px -22px rgb(0 0 0 / 0.7);
+}
+/* The FAQ becomes one lit card; its rows keep their hairlines between them only. */
+[data-pcards="on"] .hari-faq {
+  padding: 0.25rem 1.75rem;
+  border-radius: var(--radius-tile);
+}
+[data-pcards="on"] .hari-faq > li:first-child {
+  border-top-width: 0;
+}
+[data-pcards="on"] .hari-faq > li:last-child {
+  border-bottom-width: 0;
+}
+/* Tabs: the track sinks in (shade from the top, a light bottom edge), so the lit pill sits on it. */
+:root:not([data-page="dark"]) [data-ptabs="on"] .hari-tabtrack,
+:root:not([data-page="dark"])[data-ptabs="on"] .hari-tabtrack {
+  background: linear-gradient(180deg, rgb(26 28 33 / 0.06), rgb(26 28 33 / 0.03));
+  box-shadow:
+    inset 0 1px 2px rgb(26 28 33 / 0.07),
+    inset 0 -1px 0 rgb(255 255 255 / 0.8),
+    0 0 0 1px rgb(26 28 33 / 0.06);
+}
+/* Soft text: headings and body a step off black, still above 4.5:1 on the canvas. */
+:root:not([data-page="dark"])[data-ptext="on"],
+:root:not([data-page="dark"]) [data-ptext="on"] {
+  --color-ink: #2b2e35;
+  --color-ink-2: #686d76;
+}
+/* Lit band: the agents band brightens toward the top, like light falling on it. No lines. */
+[data-pband="on"] .hari-band,
+[data-pband="on"].hari-band {
+  background:
+    radial-gradient(70% 120% at 50% 0, color-mix(in srgb, var(--color-paper) 55%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-pearl-3) 30%, transparent), color-mix(in srgb, var(--color-pearl-3) 75%, transparent));
+}
+/* Dark: the agents band fades in and out at its top and bottom, so it never reads as a hard strip. */
+[data-page="dark"] .hari-band {
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--color-pearl-3) 55%, transparent) 30%, color-mix(in srgb, var(--color-pearl-3) 55%, transparent) 70%, transparent);
+}
+/* Soft visual text: the rebuilt Hari UI's near-black (#141414, copied from the app) eased to a cool dark grey. */
+:root:not([data-page="dark"])[data-pvis="on"],
+:root:not([data-page="dark"]) [data-pvis="on"] {
+  --color-hx-ink: #2a2d33;
+  --color-hx-ink-2: rgb(28 31 38 / 0.64);
+  --color-hx-ink-3: rgb(28 31 38 / 0.45);
+}
+/* Non-grey cards drop the grain (it multiplies white into grey). */
+:root:not([data-page="dark"]) :is([data-lcards="white"], [data-lcards="mist"], [data-lcards="glow"]) .hari-hx-grain {
+  display: none;
+}
+/* Non-grey cards show the window's wallpaper at more strength, so the art carries the colour. */
+:root:not([data-page="dark"]) :is([data-lcards="white"], [data-lcards="mist"], [data-lcards="glow"]) .hari-hx-wall {
+  opacity: 0.85;
+}
+
+/* Light walls, bright: light Hari on a dark wallpaper reads as muddy grey-blue, so in light
+   mode the dark night wallpapers swap for their daytime ones, at full strength, with a
+   thinner shell (the panes keep their own white glass, so text still reads). */
+:root:not([data-page="dark"]) [data-lwall="bright"] .hari-hx-wall {
+  opacity: 1;
+}
+:root:not([data-page="dark"]) [data-lwall="bright"] .hari-hx {
+  --color-hx-shell: rgb(246 246 247 / 0.28);
+}
+:root:not([data-page="dark"]) [data-lwall="bright"] .hari-hx-wall .hari-wall-rk-moon-lake {
+  background-image: url("/wallpapers/rk-misty-dawn.webp");
+}
+:root:not([data-page="dark"]) [data-lwall="bright"] .hari-hx-wall .hari-wall-rk-rain {
+  background-image: url("/wallpapers/rk-sunset.webp");
+}
+:root:not([data-page="dark"]) [data-lwall="bright"] .hari-hx-wall .hari-wall-valley {
+  background-image: url("/wallpapers/hero-meadow.webp");
+}
+
+/* Light rays behind the hero (Rays): the top of the hero, fading out before the product stage. */
+.hari-rays {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(100svh, 60rem);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+}
+/* The answer half of a two-tone headline: grey in light and dark, like the duo intros. */
+.hari-answer,
+[data-page="dark"] .hari-answer {
+  color: var(--color-ink-3);
+}
+/* The navbar glass in dark: a smoked pane, so white text reads on it. */
+[data-page="dark"] .hari-chrome {
+  background: rgb(15 18 23 / 0.72);
+  border-color: rgb(255 255 255 / 0.08);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 12px 32px -18px rgb(0 0 0 / 0.6);
+}
+/* Logos flattened to one tone: black on light, white on dark. Colour returns on hover. */
+.hari-mono-mark {
+  filter: grayscale(1) brightness(0);
+  transition: filter 200ms ease;
+}
+[data-page="dark"] .hari-mono-mark {
+  filter: grayscale(1) brightness(0) invert(1);
+}
+.group:hover .hari-mono-mark {
+  filter: none;
+}
+[data-page="dark"] .hari-paper {
+  background:
+    radial-gradient(60rem 24rem at 50% 16rem, rgb(59 179 172 / 0.08), transparent 70%),
+    linear-gradient(to bottom, var(--color-pearl), var(--color-paper) 12rem, var(--color-paper) calc(100% - 12rem), var(--color-pearl));
+}
+
+/* The wallpaper dissolves into the page at its edges: soft at the sides, longest at the bottom. */
+.hari-fade-wall {
+  -webkit-mask-image: radial-gradient(closest-side, black 58%, transparent);
+  mask-image: radial-gradient(closest-side, black 58%, transparent);
+}
+
+/* A tinted pill that names a feature. Set --tint to a tint token. */
+.hari-tag {
+  background: color-mix(in oklab, var(--tint, var(--color-peacock)) 12%, var(--color-paper));
+  color: color-mix(in oklab, var(--tint, var(--color-peacock)) 62%, var(--color-ink));
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--tint, var(--color-peacock)) 22%, transparent) inset;
+}
+
+/* Inside a panel: the wallpaper fills it and only melts away towards the edges. */
+.hari-fade-wall-soft {
+  -webkit-mask-image: radial-gradient(120% 115% at 50% 40%, black 50%, transparent 82%);
+  mask-image: radial-gradient(120% 115% at 50% 40%, black 50%, transparent 82%);
+}
+
+/* Faint dot grid for grid-layout panels. */
+.hari-dots {
+  background-color: var(--color-pearl-2);
+  background-image: radial-gradient(rgb(26 28 33 / 0.09) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Hari's glass pane, as the app draws it over a wallpaper (no blur: the blur budget is for chrome). */
+.hari-pane {
+  background: rgb(18 16 24 / 0.8);
+  border-radius: var(--radius-inner);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1) inset, var(--shadow-float);
+  color: var(--color-stage-ink);
+}
+
+.hari-pane-light {
+  background: rgb(255 255 255 / 0.72);
+  border-radius: var(--radius-inner);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7) inset, var(--shadow-float);
+  color: var(--color-ink);
+}
+
+/* Fine grain over wallpapers so gradients never band. */
+.hari-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Halftone dot fade (Paper-style, peacock tint) ---------- */
+
+.hari-halftone {
+  background-image: radial-gradient(currentColor 1.1px, transparent 1.4px);
+  background-size: 9px 9px;
+  -webkit-mask-image: linear-gradient(to top, black, transparent 85%);
+  mask-image: linear-gradient(to top, black, transparent 85%);
+}
+
+/* ---------- Peacock sheen (accent only) ---------- */
+
+.hari-sheen {
+  background-image: linear-gradient(
+    110deg,
+    var(--color-peacock) 0%,
+    var(--color-peacock-blue) 40%,
+    var(--color-peacock-green) 70%,
+    var(--color-peacock) 100%
+  );
+  background-size: 240% 100%;
+  background-position: calc(50% + var(--sheen-shift) / 3.6) 50%;
+}
+
+.hari-sheen-text {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-peacock) 0%,
+    var(--color-peacock-blue) 45%,
+    var(--color-peacock-green) 80%
+  );
+  background-size: 200% 100%;
+  background-position: calc(30% + var(--sheen-shift) / 3.6) 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hari-sheen-ring {
+  filter: hue-rotate(calc(var(--sheen-shift) * 0.25));
+}
+
+/* ---------- Motion helpers ---------- */
+
+@keyframes hari-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hari-marquee-rev {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hari-marquee-track {
+  animation: hari-marquee var(--marquee-duration, 48s) linear infinite;
+}
+
+.hari-marquee-track[data-reverse="true"] {
+  animation-name: hari-marquee-rev;
+}
+
+.hari-marquee:hover .hari-marquee-track,
+.hari-marquee[data-paused="true"] .hari-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes hari-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hari-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hari-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes hari-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes hari-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(var(--r, 0deg));
+  }
+}
+
+@keyframes hari-shimmer-x {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes hari-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hari-enter {
+  animation: hari-enter 520ms var(--ease-out) both;
+}
+
+.hari-caret {
+  animation: hari-caret 1s steps(1) infinite;
+}
+
+.hari-spin {
+  animation: hari-spin 1.1s linear infinite;
+}
+
+@keyframes hari-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.hari-flow {
+  animation: hari-flow 0.9s linear infinite;
+}
+
+.hari-tick {
+  animation: hari-progress linear both;
+}
+
+.hari-pulse {
+  animation: hari-pulse 1.6s var(--ease-in-out) infinite;
+}
+
+/* Every CSS loop in an off-screen section pauses (SmoothProviders sets data-offscreen).
+   Tested 2026-12-08: a lighter rule matching only the loop classes cost more style work,
+   because loops outside the list kept running off screen. Keep the wide rule. */
+[data-offscreen],
+[data-offscreen] * {
+  animation-play-state: paused !important;
+}
+
+/* Loops pause when their [data-playing] parent is off screen or paused. */
+[data-playing="false"] .hari-spin,
+[data-playing="false"] .hari-pulse,
+[data-playing="false"] .hari-caret,
+[data-playing="false"] .hari-float,
+[data-playing="false"] .hari-flow {
+  animation-play-state: paused;
+}
+
+/* Hand-drawn arrows draw themselves once. */
+.hari-draw {
+  stroke-dasharray: var(--len, 400);
+  stroke-dashoffset: var(--len, 400);
+  transition: stroke-dashoffset 900ms var(--ease-out);
+}
+
+[data-drawn="true"] .hari-draw {
+  stroke-dashoffset: 0;
+}
+
+.hari-press {
+  transition: transform 160ms var(--ease-out);
+}
+
+.hari-press:active {
+  transform: scale(0.97);
+}
+
+/* A sideways row that runs to the screen edges but starts and snaps in line with the page content (.hari-container). */
+.hari-bleed-row {
+  --bleed: calc(max(0px, (100vw - 1240px) / 2) + clamp(1.25rem, 4vw, 2.5rem));
+  margin-inline: calc(var(--bleed) * -1);
+  padding-inline: var(--bleed);
+  scroll-padding-inline: var(--bleed);
+}
+/* Hide scrollbars on chip rows. */
+.hari-no-scrollbar {
+  scrollbar-width: none;
+}
+
+.hari-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hari-marquee-track,
+  .hari-spin,
+  .hari-pulse,
+  .hari-caret,
+  .hari-enter,
+  .hari-float,
+  .hari-flow,
+  .hari-tick {
+    animation: none !important;
+  }
+
+  .hari-draw {
+    transition: none;
+    stroke-dashoffset: 0;
+  }
+
+  .hari-canvas {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Button signature: the composer button with a peacock sheen.
+   Shape: a small Hari composer. The corner matches the app's input
+   (--radius-inner) and the icon sits on the right in a round send button.
+   Hover: the icon rolls up as if sent, and two peacock reflections sweep
+   across at once (ease-out, no resting delay; the sheen snaps back unseen).
+   Transform and opacity only.
+   --------------------------------------------------------------------------- */
+.hari-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-inner);
+  --icon-box: 1.75rem;
+  transition:
+    transform 160ms var(--ease-out),
+    filter 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    background-color 200ms var(--ease-out);
+}
+.hari-btn[data-size="lg"] {
+  --icon-box: 2.25rem;
+  border-radius: calc(var(--radius-inner) + 2px);
+}
+.hari-btn:has(.hari-btn-icon) {
+  padding-right: 0.375rem;
+}
+.hari-btn:active {
+  transform: scale(0.97);
+}
+
+/* Send button: holds the icon twice so hover can roll to the fresh copy. */
+.hari-btn-icon {
+  order: 2;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--icon-box);
+  height: var(--icon-box);
+  margin-left: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-chip);
+  background: rgb(255 255 255 / 0.2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+}
+.hari-btn-light .hari-btn-icon {
+  background: var(--color-peacock);
+  color: var(--color-pearl);
+  box-shadow: none;
+}
+/* The light button in dark: frosted light glass with a specular top, not a black pill. */
+[data-page="dark"] .hari-btn-light {
+  background:
+    radial-gradient(120% 100% at 30% 0%, rgb(255 255 255 / 0.34), transparent 65%),
+    linear-gradient(180deg, rgb(226 236 240 / 0.3), rgb(226 236 240 / 0.16));
+  color: var(--color-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(255 255 255 / 0.08),
+    inset 0 0 0 1px rgb(255 255 255 / 0.2),
+    0 10px 24px -12px rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+/* The selected tab on the dark page wears the same frosted light glass as the light button. */
+[data-page="dark"] .hari-tab-pill {
+  background:
+    radial-gradient(120% 100% at 30% 0%, rgb(255 255 255 / 0.34), transparent 65%),
+    linear-gradient(180deg, rgb(226 236 240 / 0.3), rgb(226 236 240 / 0.16));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(255 255 255 / 0.08),
+    inset 0 0 0 1px rgb(255 255 255 / 0.2),
+    0 8px 20px -12px rgb(0 0 0 / 0.6);
+}
+[data-page="dark"] .hari-btn-light:hover {
+  background:
+    radial-gradient(120% 100% at 30% 0%, rgb(255 255 255 / 0.42), transparent 65%),
+    linear-gradient(180deg, rgb(226 236 240 / 0.38), rgb(226 236 240 / 0.22));
+}
+[data-page="dark"] .hari-btn-light .hari-btn-icon {
+  background: var(--color-peacock-glow);
+  color: var(--color-pearl);
+}
+/* The roll rests on its second copy; hover brings the first down into view (a download moves down). */
+.hari-btn-roll {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  width: 100%;
+  transform: translateY(calc(-1 * var(--icon-box)));
+  transition: transform 420ms var(--ease-out);
+}
+.hari-btn-roll > span {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: var(--icon-box);
+}
+.hari-btn-roll svg {
+  width: 1rem;
+  height: 1rem;
+}
+.hari-btn:hover .hari-btn-roll {
+  transform: translateY(0);
+}
+
+/* Sheen: a wide reflection followed by a thin one. */
+.hari-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 18%,
+    rgb(59 179 172 / 0.55) 27%,
+    rgb(255 255 255 / 0.6) 33%,
+    rgb(47 127 214 / 0.5) 39%,
+    transparent 47%,
+    transparent 55%,
+    rgb(255 255 255 / 0.5) 59%,
+    transparent 63%
+  );
+  mix-blend-mode: screen;
+  /* Fully off the left edge at rest, so no reflection shows until hover. */
+  transform: translateX(-100%);
+  transition: none;
+}
+.hari-btn-light::after {
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+}
+/* On dark the shine brightens instead (multiply would hide it on the dark glass). */
+[data-page="dark"] .hari-btn-light::after {
+  mix-blend-mode: normal;
+  opacity: 0.5;
+}
+.hari-btn:hover::after {
+  transform: translateX(105%);
+  transition: transform 1000ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hari-btn,
+  .hari-btn-roll,
+  .hari-btn:hover::after {
+    transition: none;
+  }
+  .hari-btn::after {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Closing band backdrops (temporary variant html-free: aurora | wallpaper |
+   feather | plain). Aurora drifts with transform only and stops with
+   reduced motion.
+   --------------------------------------------------------------------------- */
+.hari-aurora {
+  position: absolute;
+  inset: -20% -10% 0;
+  pointer-events: none;
+  background:
+    radial-gradient(45% 55% at 22% 100%, rgb(59 179 172 / 0.55), transparent 70%),
+    radial-gradient(40% 50% at 55% 105%, rgb(47 127 214 / 0.45), transparent 70%),
+    radial-gradient(38% 48% at 82% 100%, rgb(58 157 93 / 0.4), transparent 70%),
+    radial-gradient(70% 40% at 50% 0%, rgb(59 179 172 / 0.08), transparent 70%);
+  filter: saturate(1.1);
+  animation: hari-aurora-drift 18s var(--ease-in-out) infinite alternate;
+}
+@keyframes hari-aurora-drift {
+  from {
+    transform: translate3d(-3%, 2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+  }
+}
+
+.hari-wall-dim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(13 15 18 / 0.92), rgb(13 15 18 / 0.7) 45%, rgb(13 15 18 / 0.86)),
+    url("/wallpapers/hero-meadow.webp") center / cover no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hari-aurora {
+    animation: none;
+  }
+}
+
+
+/* ---------- Focus tiles (Cards = Harness / Visual) ----------
+   One feature per tile, no border. The picture fades out toward the far edges so the eye
+   lands on one spot, and the caption sits in the faded corner. */
+.hari-well {
+  background: var(--color-well);
+}
+[data-page="dark"] .hari-well {
+  background:
+    radial-gradient(40rem 22rem at 30% 0, rgb(255 255 255 / 0.035), transparent 70%),
+    var(--color-well);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+/* Fades right and bottom (the harness crop: its top-left corner stays crisp). */
+.hari-fade-br {
+  -webkit-mask-image: linear-gradient(to right, black 62%, transparent 97%), linear-gradient(to bottom, black 40%, transparent 72%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, black 62%, transparent 97%), linear-gradient(to bottom, black 40%, transparent 72%);
+  mask-composite: intersect;
+}
+/* Fades left and bottom (the top-right corner stays crisp). */
+.hari-fade-bl {
+  -webkit-mask-image: linear-gradient(to left, black 62%, transparent 97%), linear-gradient(to bottom, black 40%, transparent 72%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, black 62%, transparent 97%), linear-gradient(to bottom, black 40%, transparent 72%);
+  mask-composite: intersect;
+}
+/* Fades every edge, longest at the bottom (the visuals). */
+.hari-fade-soft {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent), linear-gradient(to bottom, transparent, black 8%, black 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent), linear-gradient(to bottom, transparent, black 8%, black 80%, transparent);
+  mask-composite: intersect;
+}
+/* Harness wallpaper: full strength under dark Hari, washed under light Hari (as the app does). */
+.hari-hx-wall {
+  opacity: 0.5;
+}
+[data-page="dark"] .hari-hx-wall {
+  opacity: 1;
+}
+/* The window body is one sheet of frosted glass under the title bar (one backdrop blur per
+   window), so text stays readable. Its top edge fades in so the
+   sharp wallpaper strip behind the title bar runs into it without a seam. */
+.hari-hx-body {
+  position: relative;
+  z-index: 0;
+}
+.hari-hx-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(8px) saturate(140%);
+  mask-image: linear-gradient(to bottom, transparent, #000 1.25rem);
+}
+[data-page="dark"] .hari-hx-body::before {
+  background: rgb(0 0 0 / 0.14);
+}
+[data-page="dark"] .hari-hx-side {
+  background: rgb(0 0 0 / 0.14);
+}
+/* Premium edge in dark: a lit top rim on every pane and card, like light catching the
+   edge of frosted glass. Adds to the ring and shadow the element already has. */
+[data-page="dark"] .hari-hx .ring-hx-stroke {
+  --tw-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 0.11);
+  --tw-ring-color: rgb(255 255 255 / 0.09);
+}
+/* Frosted glass: a blurred copy of the wallpaper, drawn once (no backdrop blur). */
+.hari-hx-frost {
+  filter: blur(12px) saturate(1.15);
+  transform: scale(1.05);
+}
+
+/* ---------- Harness motion (Cards = Harness, the `moment` option) ----------
+   Parts marked data-hx-in wait, then play once when the tile comes into view.
+   --hx-d is each part's delay. Transform and opacity only. */
+[data-hx-motion="moment"]:not([data-hx-play]) [data-hx-in="rise"],
+[data-hx-motion="moment"]:not([data-hx-play]) [data-hx-in="pop"],
+[data-hx-motion="moment"]:not([data-hx-play]) [data-hx-in="cursor"] {
+  opacity: 0;
+}
+[data-hx-motion="moment"]:not([data-hx-play]) [data-hx-in="fill"] {
+  transform: scaleX(0);
+}
+[data-hx-motion="moment"] [data-hx-in="draw"] {
+  stroke-dasharray: 1;
+}
+[data-hx-motion="moment"]:not([data-hx-play]) [data-hx-in="draw"] {
+  stroke-dashoffset: 1;
+}
+[data-hx-motion="moment"][data-hx-play] [data-hx-in="rise"] {
+  animation: hx-rise 560ms var(--ease-out) var(--hx-d, 0ms) both;
+}
+[data-hx-motion="moment"][data-hx-play] [data-hx-in="pop"] {
+  animation: hx-pop 480ms var(--ease-out) var(--hx-d, 0ms) both;
+}
+[data-hx-motion="moment"] [data-hx-in="fill"] {
+  transform-origin: left;
+}
+[data-hx-motion="moment"][data-hx-play] [data-hx-in="fill"] {
+  animation: hx-fill 1100ms var(--ease-out) var(--hx-d, 0ms) both;
+}
+[data-hx-motion="moment"][data-hx-play] [data-hx-in="draw"] {
+  animation: hx-draw 700ms var(--ease-out) var(--hx-d, 0ms) both;
+}
+[data-hx-motion="moment"][data-hx-play] [data-hx-in="cursor"] {
+  animation: hx-cursor 900ms var(--ease-in-out) var(--hx-d, 0ms) both;
+}
+[data-hx-motion="moment"][data-hx-play] [data-hx-in="press"] {
+  animation: hx-press 360ms var(--ease-out) var(--hx-d, 0ms) both;
+}
+@keyframes hx-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+@keyframes hx-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes hx-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes hx-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hx-cursor {
+  from {
+    opacity: 0;
+    transform: translate3d(70px, 46px, 0);
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes hx-press {
+  50% {
+    transform: scale(0.93);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-hx-motion] [data-hx-in] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* Peek: shows, holds, then leaves (a phone notification banner). */
+[data-hx-motion="moment"]:not([data-hx-play]) [data-hx-in="peek"] {
+  opacity: 0;
+}
+[data-hx-motion="moment"][data-hx-play] [data-hx-in="peek"] {
+  animation: hx-peek 3200ms var(--ease-out) var(--hx-d, 0ms) both;
+}
+@keyframes hx-peek {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0);
+  }
+  14%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0);
+  }
+}
+
+/* ---------- Phone (src/ui/mock/android) ---------- */
+/* The phone wallpaper: blurred once, behind the app (no backdrop blur). */
+.hari-ph-wall {
+  filter: blur(16px) saturate(1.2);
+  transform: scale(1.15);
+}
+/* The phone's photo wallpaper (Phone wall toggle). Default: the desktop dusk wallpaper,
+   lightly blurred and dimmed for the text on top. */
+.hari-ph-wall-photo {
+  background: url("/wallpapers/rk-dusk-swing.webp") 30% center / cover no-repeat, var(--color-wall-night);
+  filter: blur(3px) saturate(1.3) brightness(0.88);
+  transform: scale(1.05);
+}
+[data-ph-wall="garden"] .hari-ph-wall-photo,
+[data-ph-wall="feather"] .hari-ph-wall-photo {
+  filter: blur(2px) saturate(1.1);
+  transform: scale(1.04);
+}
+[data-ph-wall="garden"] .hari-ph-wall-photo {
+  background: url("/wallpapers/ph-rk-garden.webp") center 30% / cover no-repeat, var(--color-wall-night);
+}
+[data-ph-wall="feather"] .hari-ph-wall-photo {
+  background: url("/wallpapers/ph-mor-pankh.webp") center / cover no-repeat, var(--color-wall-night);
+}
+/* "Desktop" phone wall: the colourful desktop wallpapers, one per card with data-ph-wall="desk-…". */
+[data-ph-wall="desk-dusk"] .hari-ph-wall-photo {
+  background: url("/wallpapers/rk-dusk-swing.webp") 30% center / cover no-repeat, var(--color-wall-night);
+}
+[data-ph-wall="desk-sunset"] .hari-ph-wall-photo {
+  background: url("/wallpapers/rk-sunset.webp") 20% center / cover no-repeat, var(--color-wall-night);
+}
+[data-ph-wall="desk-rain"] .hari-ph-wall-photo {
+  background: url("/wallpapers/rk-rain.webp") center / cover no-repeat, var(--color-wall-night);
+}
+[data-ph-wall="desk-moon"] .hari-ph-wall-photo {
+  background: url("/wallpapers/rk-moon-lake.webp") 80% center / cover no-repeat, var(--color-wall-night);
+}
+/* Each wall tints the phone's accent (links, progress, switches, icons) with its own colour. */
+[data-ph-wall="garden"] {
+  --color-ph-accent: hsl(92 52% 66%);
+  --color-ph-accent-soft: hsl(92 45% 58% / 0.32);
+  --color-ph-on-accent: #16200c;
+}
+[data-ph-wall="feather"],
+[data-ph-wall="desk-dusk"] {
+  --color-ph-accent: hsl(266 85% 79%);
+  --color-ph-accent-soft: hsl(266 70% 70% / 0.32);
+  --color-ph-on-accent: #1c1230;
+}
+[data-ph-wall="desk-sunset"] {
+  --color-ph-accent: hsl(30 95% 68%);
+  --color-ph-accent-soft: hsl(30 85% 60% / 0.32);
+  --color-ph-on-accent: #2a1405;
+}
+[data-ph-wall="desk-moon"] {
+  --color-ph-accent: hsl(208 90% 72%);
+  --color-ph-accent-soft: hsl(208 75% 64% / 0.32);
+  --color-ph-on-accent: #0b1824;
+}
+[data-ph-wall="desk-rain"] {
+  --color-ph-accent: hsl(158 55% 62%);
+  --color-ph-accent-soft: hsl(158 45% 54% / 0.32);
+  --color-ph-on-accent: #0b2018;
+}
+
+/* Phone colours, light (Phone colours = Auto on the light page): the app's light palette
+   (mono-clone mobile/src/ui/theme.ts `light`), frosted white over a brighter wallpaper.
+   Each wall's accent goes deeper so it holds its contrast on white. The device body stays dark. */
+:root:not([data-page="dark"]) [data-phscheme="auto"] {
+  --color-ph-base: #f7f7f7;
+  --color-ph-card: rgb(255 255 255 / 0.62);
+  --color-ph-raise: rgb(255 255 255 / 0.5);
+  --color-ph-raise-2: rgb(255 255 255 / 0.78);
+  --color-ph-stroke: rgb(46 46 46 / 0.1);
+  --color-ph-ink: #2e2e2e;
+  --color-ph-ink-2: #5c5c5c;
+  --color-ph-ink-3: #767676;
+  --color-ph-on-accent: #ffffff;
+}
+:root:not([data-page="dark"]) [data-phscheme="auto"] .hari-ph-wall-photo {
+  filter: blur(3px) saturate(1.15) brightness(1.08);
+}
+:root:not([data-page="dark"]) [data-phscheme="auto"] [data-ph-wall="garden"] {
+  --color-ph-accent: hsl(96 48% 34%);
+  --color-ph-accent-soft: hsl(96 45% 40% / 0.18);
+}
+:root:not([data-page="dark"]) [data-phscheme="auto"] :is([data-ph-wall="feather"], [data-ph-wall="desk-dusk"]) {
+  --color-ph-accent: hsl(266 60% 52%);
+  --color-ph-accent-soft: hsl(266 60% 55% / 0.18);
+}
+:root:not([data-page="dark"]) [data-phscheme="auto"] [data-ph-wall="desk-sunset"] {
+  --color-ph-accent: hsl(24 85% 46%);
+  --color-ph-accent-soft: hsl(24 85% 50% / 0.18);
+}
+:root:not([data-page="dark"]) [data-phscheme="auto"] [data-ph-wall="desk-moon"] {
+  --color-ph-accent: hsl(211 80% 46%);
+  --color-ph-accent-soft: hsl(211 80% 50% / 0.18);
+}
+:root:not([data-page="dark"]) [data-phscheme="auto"] [data-ph-wall="desk-rain"] {
+  --color-ph-accent: hsl(158 60% 30%);
+  --color-ph-accent-soft: hsl(158 55% 36% / 0.18);
+}
+
+/* The edge of the phone body: a lit rim and a soft drop shadow. */
+.hari-ph-body {
+  box-shadow:
+    inset 0 0 0 1.5px rgb(255 255 255 / 0.14),
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 40px 80px -30px rgb(0 0 0 / 0.55),
+    0 18px 36px -18px rgb(0 0 0 / 0.4);
+}
+
+/* ---------- Harness highlight (the `spot` option) ----------
+   The window fades toward its own base colour around the marked parts, which keep a soft
+   accent ring. Fades in once the tile is in view. */
+.hari-hx-spot {
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out) 450ms;
+}
+.hari-hx-spot[data-on] {
+  opacity: 1;
+}
+.hari-hx-spot-dim {
+  fill: color-mix(in srgb, var(--color-hx-base) 58%, transparent);
+}
+.hari-hx-spot-ring {
+  stroke: color-mix(in srgb, var(--color-hx-accent) 70%, transparent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-hx-accent) 45%, transparent));
+}
+
+/* ---------- Visual backdrops (Cards = Visual, the `vbg` option) ---------- */
+/* A faint dot floor that fades out at the edges. */
+.hari-vbg-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 16%, transparent) 1.1px, transparent 1.3px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(70% 62% at 50% 40%, black 30%, transparent 100%);
+  mask-image: radial-gradient(70% 62% at 50% 40%, black 30%, transparent 100%);
+}
+/* A soft glow in the feature's colour (--tint) under the main object. */
+.hari-vbg-glow {
+  background: radial-gradient(46% 42% at 50% 38%, color-mix(in oklab, var(--tint, var(--color-peacock)) 22%, transparent), transparent 72%);
+}
+[data-page="dark"] .hari-vbg-glow {
+  background: radial-gradient(46% 42% at 50% 38%, color-mix(in oklab, var(--tint, var(--color-peacock)) 26%, transparent), transparent 72%);
+}
+/* Fine film grain (a static noise texture, drawn once). */
+.hari-vbg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+}
+[data-page="dark"] .hari-vbg-grain {
+  filter: invert(1);
+  mix-blend-mode: screen;
+  opacity: 0.3;
+}
+/* Cards version toggle (temporary): the first version's visuals used paper for raised parts. */
+[data-cards-version="first"] {
+  --color-lift: var(--color-paper);
+}
+/* Round 3 crops: only the outer margin fades (the focus region itself stays whole), and
+   the bottom fades just above a two-line caption. */
+.hari-fade-rim-r,
+.hari-fade-rim-l,
+.hari-fade-rim {
+  --rim: 2rem;
+  --rim-bottom: 10.5rem;
+}
+.hari-fade-rim-r {
+  mask-image: linear-gradient(to right, black calc(100% - var(--rim)), transparent), linear-gradient(to bottom, black calc(100% - var(--rim-bottom)), transparent calc(100% - var(--rim-bottom) + 4.5rem));
+  mask-composite: intersect;
+}
+.hari-fade-rim-l {
+  mask-image: linear-gradient(to left, black calc(100% - var(--rim)), transparent), linear-gradient(to bottom, black calc(100% - var(--rim-bottom)), transparent calc(100% - var(--rim-bottom) + 4.5rem));
+  mask-composite: intersect;
+}
+.hari-fade-rim {
+  mask-image: linear-gradient(to right, transparent, black var(--rim), black calc(100% - var(--rim)), transparent), linear-gradient(to bottom, black calc(100% - var(--rim-bottom)), transparent calc(100% - var(--rim-bottom) + 4.5rem));
+  mask-composite: intersect;
+}
+/* Fade Version 2: shorter fades that start later, so more of the picture shows. The side
+   fades over the last ~14% only; the bottom ends just above the caption. */
+[data-fade="v2"] {
+  --fade-end: 8.5rem;
+}
+@media (min-width: 768px) {
+  [data-fade="v2"] {
+    --fade-end: 7rem;
+  }
+}
+[data-fade="v2"] .hari-fade-br {
+  -webkit-mask-image: linear-gradient(to right, black 86%, transparent 99%), linear-gradient(to bottom, black calc(100% - var(--fade-end) - 4rem), transparent calc(100% - var(--fade-end)));
+  mask-image: linear-gradient(to right, black 86%, transparent 99%), linear-gradient(to bottom, black calc(100% - var(--fade-end) - 4rem), transparent calc(100% - var(--fade-end)));
+}
+[data-fade="v2"] .hari-fade-bl {
+  -webkit-mask-image: linear-gradient(to left, black 86%, transparent 99%), linear-gradient(to bottom, black calc(100% - var(--fade-end) - 4rem), transparent calc(100% - var(--fade-end)));
+  mask-image: linear-gradient(to left, black 86%, transparent 99%), linear-gradient(to bottom, black calc(100% - var(--fade-end) - 4rem), transparent calc(100% - var(--fade-end)));
+}
+/* Grain over the Harness cards (toggle): fainter than the Visual cards' grain, as it sits on the UI. */
+.hari-hx-grain {
+  opacity: 0.16;
+}
+[data-page="dark"] .hari-hx-grain {
+  opacity: 0.18;
+}
+/* Phone stages: the phone fades into the card at the bottom edge, as the harness windows do. */
+.hari-fade-phone {
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 7rem), transparent);
+  mask-image: linear-gradient(to bottom, black calc(100% - 7rem), transparent);
+}
+/* Caption at the bottom: the phone fades out just above it, like the harness crops. */
+.hari-fade-phone-cap {
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 12rem), transparent calc(100% - 7rem));
+  mask-image: linear-gradient(to bottom, black calc(100% - 12rem), transparent calc(100% - 7rem));
+}
+/* Narrow (phone) crops: the picture ends above the caption instead of running under it. */
+.hari-fade-narrow {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent), linear-gradient(to bottom, transparent, black 6%, black 50%, transparent 68%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent), linear-gradient(to bottom, transparent, black 6%, black 50%, transparent 68%);
+  mask-composite: intersect;
+}
+
+
+/* ---------------------------------------------------------------------------
+   Playful layer (temporary toggles: mascot, send, cursor).
+   Transform and opacity only; reduced motion keeps everything still.
+   --------------------------------------------------------------------------- */
+/* Peacock mascot: tail folded at rest, fans out on send or click. */
+.hari-peacock-tail {
+  transform-origin: 60px 92px;
+  transform: scale(0.62);
+  transition: transform 520ms var(--ease-out);
+}
+[data-fanned] .hari-peacock-tail {
+  transform: scale(1.08);
+}
+.hari-peacock-body {
+  transform-origin: 60px 104px;
+  animation: hari-peacock-bob 3.6s var(--ease-in-out) infinite alternate;
+}
+[data-fanned] .hari-peacock-body {
+  animation: hari-peacock-hop 520ms var(--ease-out);
+}
+.hari-peacock-lids,
+.hari-peacock-z {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+[data-asleep] .hari-peacock-eyes {
+  opacity: 0;
+}
+[data-asleep] .hari-peacock-lids {
+  opacity: 1;
+}
+[data-asleep] .hari-peacock-z {
+  opacity: 1;
+  animation: hari-peacock-z 2.4s var(--ease-out) infinite;
+}
+@keyframes hari-peacock-bob {
+  to {
+    transform: rotate(2deg) translateY(-1px);
+  }
+}
+@keyframes hari-peacock-hop {
+  40% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+}
+@keyframes hari-peacock-z {
+  from {
+    transform: translate(0, 4px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(6px, -10px);
+    opacity: 0;
+  }
+}
+
+/* Send: the icon flies out and comes back; the label reads the new state. */
+.hari-btn[data-sent] .hari-btn-roll > span {
+  animation: hari-send-fly 640ms var(--ease-in-out);
+}
+@keyframes hari-send-fly {
+  45% {
+    transform: translate(130%, -130%);
+    opacity: 0;
+  }
+  46% {
+    transform: translate(-130%, 130%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.hari-btn-label {
+  position: relative;
+}
+.hari-btn-label[data-sent-text] {
+  -webkit-text-fill-color: transparent;
+}
+.hari-btn-label[data-sent-text]::after {
+  content: attr(data-sent-text);
+  position: absolute;
+  inset: 0;
+  -webkit-text-fill-color: currentColor;
+}
+.hari-burst {
+  position: fixed;
+  z-index: 70;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.hari-burst > span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+}
+
+/* Feather cursor: trails the pointer, shown over the hero and buttons. */
+.hari-feather-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+  will-change: transform;
+}
+.hari-feather-cursor[data-on="1"] {
+  opacity: 1;
+}
+.hari-feather-cursor img {
+  display: block;
+  filter: drop-shadow(0 2px 3px rgb(13 15 18 / 0.25));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hari-peacock-tail,
+  .hari-peacock-body,
+  .hari-peacock-z,
+  .hari-btn[data-sent] .hari-btn-roll > span {
+    transition: none;
+    animation: none;
+  }
+}@media (prefers-reduced-motion: reduce) {
+  [data-hx-motion] [data-hx-in="peek"] {
+    display: none;
+  }
+}
+
+/* The dark stage behind the phone cards: a soft peacock glow from below. */
+/* Phone cards: the light well on the light page, the dark phone stage on the dark page. */
+.hari-ph-stage-auto {
+  background: var(--color-well);
+}
+[data-page="dark"] .hari-ph-stage-auto {
+  background:
+    radial-gradient(70% 60% at 50% 100%, rgb(47 127 214 / 0.22), transparent 70%),
+    radial-gradient(60% 50% at 15% 0%, rgb(59 179 172 / 0.12), transparent 70%),
+    var(--color-stage);
+}
+.hari-ph-stage {
+  background:
+    radial-gradient(70% 60% at 50% 100%, rgb(47 127 214 / 0.22), transparent 70%),
+    radial-gradient(60% 50% at 15% 0%, rgb(59 179 172 / 0.12), transparent 70%),
+    var(--color-stage);
+  color: var(--color-stage-ink);
+}
+
+/* ── Changelog ─────────────────────────────────────────────────────────── */
+
+/* Tick rail: thick ticks, faint until hovered or active. */
+.hari-tick-bar {
+  opacity: 0.42;
+  transition: opacity 200ms var(--ease-out), transform 320ms var(--ease-out);
+}
+.hari-tick:hover .hari-tick-bar,
+.hari-tick:focus-visible .hari-tick-bar {
+  opacity: 0.85;
+}
+.hari-tick[data-active] .hari-tick-bar {
+  opacity: 1;
+}
+.hari-tick {
+  outline: none;
+}
+.hari-tick:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-peacock-glow);
+  border-radius: var(--radius-key);
+}
+.hari-tick-card {
+  background: color-mix(in oklab, var(--color-paper) 88%, transparent);
+  box-shadow: 0 0 0 1px var(--color-hairline), var(--shadow-soft);
+  transition: transform 180ms var(--ease-out);
+}
+
+/* A changelog card: the bento surface with a faint glow of its area's colour at the top. */
+.hari-log-card {
+  --tint: var(--color-peacock);
+  border-radius: var(--radius-tile);
+  background:
+    radial-gradient(90% 70% at 0% 0%, color-mix(in oklab, var(--tint) 9%, transparent), transparent 70%),
+    var(--bento-card);
+  border: 1px solid var(--color-hairline);
+  box-shadow: var(--shadow-tile);
+}
+[data-page="dark"] .hari-log-card {
+  background:
+    radial-gradient(90% 70% at 0% 0%, color-mix(in oklab, var(--tint) 16%, transparent), transparent 70%),
+    var(--bento-card);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+/* The open sheet is solid so the page behind never shows through the text. */
+.hari-log-card.hari-log-open {
+  background:
+    radial-gradient(90% 60% at 0% 0%, color-mix(in oklab, var(--tint) 12%, transparent), transparent 70%),
+    var(--color-paper);
+}
+[data-page="dark"] .hari-log-card.hari-log-open {
+  background:
+    radial-gradient(90% 60% at 0% 0%, color-mix(in oklab, var(--tint) 16%, transparent), transparent 70%),
+    var(--bento-card),
+    var(--color-paper);
+}
+.hari-log-scrim {
+  background: rgb(13 15 18 / 0.42);
+}
+
+/* Changelog timeline: one hairline per day with a dot at the top, quiet rows that light up on hover. */
+.hari-log-line {
+  position: relative;
+  border-left: 1px solid var(--color-hairline);
+  padding-left: 0.75rem;
+}
+.hari-log-line::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 1.1rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--color-peacock);
+  box-shadow: 0 0 0 3px var(--color-pearl);
+}
+[data-page="dark"] .hari-log-line::before {
+  background: var(--color-peacock-glow);
+}
+.hari-log-row {
+  --tint: var(--color-peacock);
+  border-radius: var(--radius-inner);
+  transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.hari-log-row:hover,
+.hari-log-row:focus-visible {
+  background: color-mix(in oklab, var(--tint) 7%, transparent);
+}
+.hari-log-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--tint);
+}
+/* The side index: a hairline under the days, and a peacock mark that glides to the current one. */
+.hari-log-index-days {
+  border-left: 1px solid var(--color-hairline);
+}
+.hari-log-mark {
+  position: absolute;
+  left: -1px;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--color-peacock);
+}
+[data-page="dark"] .hari-log-mark {
+  background: var(--color-peacock-glow);
+}
+
+/* Reels: full-screen pages that snap. Lenis is off on /changelog so the browser snaps. */
+html:has(.hari-reels-y) {
+  scroll-snap-type: y mandatory;
+}
+.hari-reel {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  min-height: 100svh;
+}
+.hari-snap-end {
+  scroll-snap-align: end;
+}
+.hari-snap-start {
+  scroll-snap-align: start;
+}
+
+/* Film strip: sprocket holes along both edges, drawn from tokens. */
+.hari-film {
+  background: var(--color-stage);
+  color: var(--color-stage-ink);
+}
+.hari-sprockets {
+  height: 14px;
+  background-image: radial-gradient(circle at center, var(--color-pearl) 0 3px, transparent 3.5px);
+  background-size: 22px 14px;
+  background-repeat: repeat-x;
+  opacity: 0.16;
+}
+.hari-frame {
+  border-radius: var(--radius-inner);
+  background:
+    radial-gradient(90% 70% at 0% 0%, color-mix(in oklab, var(--tint, var(--color-peacock-glow)) 18%, transparent), transparent 70%),
+    var(--color-stage-2);
+  box-shadow: inset 0 0 0 1px var(--color-stage-line);
+}
+
+/* Stories: the segmented progress bar fills with transform only. */
+.hari-story-bar span span {
+  transform-origin: left;
+}
+.hari-story-fill {
+  animation: hari-story-fill linear forwards;
+}
+@keyframes hari-story-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* SearchField: the browser's own clear button is replaced by ours. */
+.hari-search-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+/* Readable visuals (temporary, 2026-12-08): the rebuilt Hari screens are drawn at about 66%,
+   so their text is small. Wider letters (vtrack) and more opaque glass behind text (vscrim).
+   The bigger crop (vzoom) lives in CropView's minScale. */
+[data-vtrack="on"] :is(.hari-hx, .hari-ph-body) {
+  letter-spacing: 0.012em;
+}
+[data-page="dark"][data-vtrack="on"] :is(.hari-hx, .hari-ph-body),
+[data-page="dark"] [data-vtrack="on"] :is(.hari-hx, .hari-ph-body) {
+  letter-spacing: 0.02em;
+}
+:root:not([data-page="dark"])[data-vscrim="on"] .hari-hx,
+:root:not([data-page="dark"]) [data-vscrim="on"] .hari-hx {
+  --color-hx-shell: rgb(246 246 247 / 0.62);
+  --color-hx-card: rgb(255 255 255 / 0.64);
+  --color-hx-raise: rgb(255 255 255 / 0.76);
+}
+:root[data-page="dark"][data-vscrim="on"] .hari-hx,
+:root[data-page="dark"] [data-vscrim="on"] .hari-hx {
+  --color-hx-shell: rgb(13 13 13 / 0.68);
+  --color-hx-card: rgb(6 6 6 / 0.5);
+  --color-hx-raise: rgb(255 255 255 / 0.1);
+}
+:root[data-page="dark"][data-vscrim="on"] .hari-ph-body,
+:root[data-page="dark"] [data-vscrim="on"] .hari-ph-body {
+  --color-ph-card: rgb(12 12 14 / 0.32);
+}
+/* Bigger crop: when the zoom cuts through the window (not at its own edge), that edge fades. */
+.hari-fade-zoom {
+  --cut-l: black;
+  --cut-t: black;
+  -webkit-mask-image: linear-gradient(to right, var(--cut-l), black 3%, black 86%, transparent 98%), linear-gradient(to bottom, var(--cut-t), black 4%, black 40%, transparent 72%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, var(--cut-l), black 3%, black 86%, transparent 98%), linear-gradient(to bottom, var(--cut-t), black 4%, black 40%, transparent 72%);
+  mask-composite: intersect;
+}
+.hari-fade-zoom[data-cut-x] {
+  --cut-l: transparent;
+}
+.hari-fade-zoom[data-cut-y] {
+  --cut-t: transparent;
+}
