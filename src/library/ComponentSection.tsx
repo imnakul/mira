@@ -5,7 +5,7 @@ import { highlight } from "sugar-high";
 import type { HariReleaseInfo } from "@/lib/releases";
 import type { GalleryEntry } from "@/sections/gallery/entries";
 import { DEFAULT_VARIANTS, VariantScope } from "@/sections/variants/useVariant";
-import { cn, GlidingTabs } from "@/ui";
+import { Check, cn, Copy, GlidingTabs } from "@/ui";
 import { FIRST_IMPORT, GKK, NAMES } from "./names";
 import { RESEARCH } from "./research";
 import { buildPrompt } from "./prompt";
@@ -31,12 +31,17 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }):
   return (
     <button
       type="button"
+      data-done={done || undefined}
       onClick={() => {
         void navigator.clipboard.writeText(text).then(() => setDone(true));
       }}
-      className="hari-press rounded-chip bg-ink px-3 py-1.5 text-small font-medium text-pearl transition-opacity duration-200 hover:opacity-90"
+      className="murli-copy hari-press inline-flex shrink-0 items-center gap-1.5 rounded-full bg-paper py-1.5 pl-2.5 pr-3 text-small font-medium text-ink-2 shadow-soft ring-1 ring-hairline transition-colors duration-200 hover:text-ink"
     >
-      {done ? "Copied" : label}
+      <span aria-hidden className="relative grid size-3.5 place-items-center">
+        <Copy className="murli-copy-icon size-3.5" strokeWidth={2} />
+        <Check className="murli-copy-icon murli-copy-done size-3.5 text-peacock" strokeWidth={2.4} />
+      </span>
+      <span aria-live="polite">{done ? "Copied" : label}</span>
     </button>
   );
 }
@@ -62,8 +67,8 @@ function CodeView({ id, sources }: { id: string; sources: Sources | null }): Rea
   const code = file === "usage" ? src.usage : (sources.files[file] ?? "");
   return (
     <div>
-      <div className="flex items-center gap-3 border-b border-hairline px-3 py-2">
-        <div data-lenis-prevent className="hari-no-scrollbar flex min-w-0 flex-1 gap-1 overflow-x-auto">
+      <div className="flex items-center gap-3 border-b border-hairline p-2">
+        <div data-lenis-prevent className="hari-no-scrollbar flex min-w-0 flex-1 gap-1 overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)]">
           {options.map((f) => (
             <button
               key={f}
@@ -71,7 +76,7 @@ function CodeView({ id, sources }: { id: string; sources: Sources | null }): Rea
               onClick={() => setFile(f)}
               title={f === "usage" ? "How it is used" : f}
               className={cn(
-                "whitespace-nowrap rounded-chip px-2.5 py-1 font-code text-micro transition-colors duration-200",
+                "whitespace-nowrap rounded-full px-3 py-1.5 font-code text-micro transition-colors duration-200",
                 f === file ? "bg-ink/6 text-ink" : "text-ink-3 hover:text-ink",
               )}
             >
@@ -93,7 +98,7 @@ function PromptView({ entry, group, sources }: { entry: GalleryEntry; group: str
   const text = buildPrompt({ entry, name: names.name, aka: names.aka, group, source: sources.entries[entry.id] });
   return (
     <div>
-      <div className="flex items-center justify-between gap-3 border-b border-hairline px-5 py-2.5">
+      <div className="flex items-center justify-between gap-3 border-b border-hairline py-2 pl-5 pr-2">
         <p className="text-small text-ink-2">Paste this into Claude Code, Codex or Cursor in the project that needs it.</p>
         <CopyButton text={text} label="Copy prompt" />
       </div>

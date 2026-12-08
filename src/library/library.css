@@ -23,3 +23,26 @@
 .murli-code .sh__line {
   display: block;
 }
+
+/* Copy button: the copy icon swaps for a peacock check (feedback, 200ms ease-out, blur bridges the crossfade). */
+.murli-copy-icon {
+  grid-area: 1 / 1;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    filter 200ms var(--ease-out);
+}
+.murli-copy-done,
+.murli-copy[data-done] .murli-copy-icon:not(.murli-copy-done) {
+  opacity: 0;
+  transform: scale(0.6);
+  filter: blur(2px);
+}
+.murli-copy[data-done] .murli-copy-done {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .murli-copy-icon { transition: opacity 150ms var(--ease-out); transform: none !important; filter: none !important; }
+}
