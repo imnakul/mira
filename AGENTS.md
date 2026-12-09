@@ -39,6 +39,8 @@ variant, a token or a demo. It lists where files go, the fields every component 
   Components never use these classes.
 - `src/library/sources.generated.json` and `catalog.generated.json` are written by `scripts/collect-sources.mjs` before
   `dev` and `build`. Never edit it by hand.
+- `NEXT_PUBLIC_MIRA_ONLY` (comma list of group ids, e.g. `premium`) shows only those groups everywhere: sidebar,
+  home, pages (others 404), sitemap and share images. Unset shows all. Filtered in `catalog.ts`; restart `next dev` after changing it.
 - Checks: `npm run check:names`, `npx tsc --noEmit`, `npm run lint`, `npm run build`.
 
 <!-- BEGIN:nextjs-agent-rules -->

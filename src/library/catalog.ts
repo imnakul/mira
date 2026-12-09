@@ -32,7 +32,21 @@ export const slugify = (s: string): string =>
 
 const GROUP_TITLE = new Map(catalog.groups.map((g) => [g.id, g.title]));
 
-export const GROUPS: { id: string; title: string }[] = catalog.groups;
+/**
+ * Show only some groups: NEXT_PUBLIC_MIRA_ONLY is a comma list of group ids, e.g. "premium" for the
+ * Premium reference set. Unset shows everything. Every page, the sidebar, search, the counts, the
+ * sitemap and the share images read from here, so hidden components are gone everywhere (their
+ * pages 404). Numbers keep their place in the full library. Restart `next dev` after changing it.
+ */
+const ONLY = new Set(
+  (process.env.NEXT_PUBLIC_MIRA_ONLY ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
+);
+const shown = (group: string): boolean => ONLY.size === 0 || ONLY.has(group);
+
+export const GROUPS: { id: string; title: string }[] = catalog.groups.filter((g) => shown(g.id));
 
 export const ITEMS: Item[] = catalog.entries.map((e, i) => {
   const n = NAMES[e.id];
@@ -53,7 +67,7 @@ export const ITEMS: Item[] = catalog.entries.map((e, i) => {
     off: e.off,
     researched: Boolean(RESEARCH[e.id]?.length),
   };
-});
+}).filter((x) => shown(x.group));
 
 export const BY_SLUG = new Map(ITEMS.map((x) => [x.slug, x]));
 export const BY_ID = new Map(ITEMS.map((x) => [x.id, x]));

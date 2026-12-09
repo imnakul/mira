@@ -41,7 +41,7 @@ export function Index(): ReactNode {
     <main id="top" className="mira mira-home p-3 sm:p-4">
       <section
         aria-labelledby="mira-title"
-        className="mira-stage relative isolate flex min-h-[calc(100dvh-5.5rem)] flex-col justify-end overflow-hidden rounded-tile ring-1 ring-hairline lg:min-h-[calc(100dvh-2rem)]"
+        className="mira-stage relative isolate flex min-h-[calc(100dvh-5.5rem)] flex-col justify-end overflow-hidden rounded-tile lg:min-h-[calc(100dvh-2rem)]"
       >
         <Grainient
           aria-hidden

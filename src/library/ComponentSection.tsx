@@ -17,7 +17,7 @@ export type View = "visual" | "code" | "prompt";
 const VIEWS: { id: View; label: string; icon: ReactNode }[] = [
   { id: "visual", label: "Visual", icon: <Eye aria-hidden className="size-3.5" /> },
   { id: "code", label: "Code", icon: <Code aria-hidden className="size-3.5" /> },
-  { id: "prompt", label: "Prompt", icon: <Sparkles aria-hidden className="size-3.5" /> },
+  { id: "prompt", label: "Prompt", icon: <Sparkles aria-hidden className="size-3.5 -translate-y-[0.75px]" /> },
 ];
 
 
