@@ -14,10 +14,10 @@ interface PromptInput {
 export function buildPrompt({ entry, name, aka, group, source }: PromptInput): string {
   const deps = [...new Set(["motion", "lucide-react", ...source.deps])];
   return [
-    `Add the "${name}" component from Murli UI to this project.`,
+    `Add the "${name}" component from Mira to this project.`,
     "",
     `What it is: ${aka}. ${entry.plain}`,
-    `Murli UI id: ${entry.id} (group: ${group}${entry.off ? "; marked retired, still usable" : ""})`,
+    `Mira id: ${entry.id} (group: ${group}${entry.off ? "; marked retired, still usable" : ""})`,
     `Repository: ${REPO_URL}`,
     "",
     "Copy these files from the repository, keeping their paths:",

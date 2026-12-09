@@ -1,9 +1,9 @@
-# Murli UI: design system
+# Mira: design system
 
 This file is the source of truth for how the components look and move. `src/ui/` is the
 kit that carries it out; every component in `src/sections` and `src/tiles` is built from it.
-The library site's own chrome (`src/library`) uses the same tokens with one font of its
-own, Instrument Sans (`--font-murli`). Adding a component: read `AddingComponents.md`.
+The library site's own chrome (`src/library`) uses the same tokens with its own font roles:
+Geist for text, Instrument Sans (`--font-mira`) for headings, Geist Mono capitals for group titles. Adding a component: read `AddingComponents.md`.
 
 The system started as the Hari landing page's, so some examples below name Hari's sections.
 

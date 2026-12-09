@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { BY_SLUG, ITEMS } from "@/library/catalog";
 import { OG_SIZE, OgCard } from "@/library/og";
 
-export const alt = "A Murli UI component";
+export const alt = "A Mira component";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
@@ -17,10 +17,10 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     (
       <OgCard
         kicker={x ? x.groupTitle : "Component"}
-        title={x?.name ?? "Murli UI"}
+        title={x?.name ?? "Mira"}
         line={x ? `“${x.aka}”` : ""}
         chips={x ? [...(x.researched ? ["Backed by research"] : []), ...x.tags] : []}
-        path={`murli-ui.nakulsrivastava.com/components/${slug}`}
+        path={`mira.nakulsrivastava.com/components/${slug}`}
       />
     ),
     { ...size },

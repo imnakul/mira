@@ -1,15 +1,16 @@
-/** Where Murli UI lives. Agents copy files from here. */
-export const REPO_URL = "https://github.com/imnakul/murli-ui";
-export const REPO_RAW = "https://raw.githubusercontent.com/imnakul/murli-ui/main";
+/** Where Mira lives. Agents copy files from here. */
+export const REPO_URL = "https://github.com/imnakul/mira";
+export const REPO_RAW = "https://raw.githubusercontent.com/imnakul/mira/main";
 /** The live site. Every page URL, the sitemap and the share images build on it. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://murli-ui.nakulsrivastava.com") as string;
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://mira.nakulsrivastava.com") as string;
 export const SITE = {
-  name: "Murli UI",
-  title: "Murli UI: premium UI components, live, with code and agent prompts",
+  name: "Mira",
+  title: "Mira: premium UI components, live, with code and agent prompts",
   description:
     "Free, open-source React and Tailwind components with a premium feel: glass trays, bento grids, hero sections, accordions, tabs, marquees and motion. Each one is live, with its code, the research behind it and a prompt for Claude Code, Codex or Cursor.",
   keywords: [
-    "Murli UI",
+    "Mira",
+    "Mira UI",
     "React components",
     "Tailwind CSS components",
     "premium UI components",

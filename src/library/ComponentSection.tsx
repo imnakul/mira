@@ -19,7 +19,7 @@ const VIEWS: { id: View; label: string }[] = [
   { id: "prompt", label: "Prompt for agents" },
 ];
 
-const VIEW_KEY = "murli-ui:view";
+const VIEW_KEY = "mira:view";
 
 function CopyButton({ text, label = "Copy" }: { text: string; label?: string }): ReactNode {
   const [done, setDone] = useState(false);
@@ -35,11 +35,11 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }):
       onClick={() => {
         void navigator.clipboard.writeText(text).then(() => setDone(true));
       }}
-      className="murli-copy hari-press inline-flex shrink-0 items-center gap-1.5 rounded-full bg-paper py-1.5 pl-2.5 pr-3 text-small font-medium text-ink-2 shadow-soft ring-1 ring-hairline transition-colors duration-200 hover:text-ink"
+      className="mira-copy hari-press inline-flex shrink-0 items-center gap-1.5 rounded-full bg-paper py-1.5 pl-2.5 pr-3 text-small font-medium text-ink-2 shadow-soft ring-1 ring-hairline transition-colors duration-200 hover:text-ink"
     >
       <span aria-hidden className="relative grid size-3.5 place-items-center">
-        <Copy className="murli-copy-icon size-3.5" strokeWidth={2} />
-        <Check className="murli-copy-icon murli-copy-done size-3.5 text-peacock" strokeWidth={2.4} />
+        <Copy className="mira-copy-icon size-3.5" strokeWidth={2} />
+        <Check className="mira-copy-icon mira-copy-done size-3.5 text-peacock" strokeWidth={2.4} />
       </span>
       <span aria-live="polite">{done ? "Copied" : label}</span>
     </button>
@@ -49,7 +49,7 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }):
 function CodeBlock({ code }: { code: string }): ReactNode {
   const html = useMemo(() => highlight(code), [code]);
   return (
-    <pre data-lenis-prevent className="murli-code max-h-[38rem] overflow-auto px-5 py-4 text-ink">
+    <pre data-lenis-prevent className="mira-code max-h-[38rem] overflow-auto px-5 py-4 text-ink">
       <code dangerouslySetInnerHTML={{ __html: html }} />
     </pre>
   );
@@ -148,8 +148,8 @@ function WhyItWorks({ id }: { id: string }): ReactNode {
   const found = RESEARCH[id];
   if (!found?.length) return null;
   return (
-    <section aria-label="Why it works" className="murli mt-4 rounded-tile bg-peacock/5 px-5 py-4 ring-1 ring-peacock/15">
-      <h3 className="text-small font-semibold text-ink">Why it works</h3>
+    <section aria-label="Why it works" className="mira mt-4 rounded-tile bg-peacock/5 px-5 py-4 ring-1 ring-peacock/15">
+      <h3 className="mira-head text-small font-semibold text-ink">Why it works</h3>
       <ul className="mt-2 space-y-3">
         {found.map((f) => (
           <li key={f.url} className="text-small text-ink-2">
@@ -186,7 +186,7 @@ export const ComponentSection = memo(function ComponentSection({
 
   return (
     <article aria-labelledby={`${entry.id}-name`}>
-      <header className="murli flex flex-wrap items-end justify-between gap-x-8 gap-y-4 px-1">
+      <header className="mira flex flex-wrap items-end justify-between gap-x-8 gap-y-4 px-1">
         <div className="min-w-0 max-w-[46rem]">
           <p className="flex items-center gap-2 text-micro text-ink-3">
             <span className="font-code tabular-nums">{String(index).padStart(3, "0")}</span>
@@ -216,10 +216,10 @@ export const ComponentSection = memo(function ComponentSection({
               {entry.off ? "Retired" : "In use"}
             </span>
           </p>
-          <h1 id={`${entry.id}-name`} className="mt-2 text-title font-semibold tracking-tight text-ink">
+          <h1 id={`${entry.id}-name`} className="mira-head mt-2 text-title font-semibold tracking-tight text-ink">
             {names.name}
           </h1>
-          <p className="mt-1 text-body text-ink-2">
+          <p className="mira-head mt-1 text-body text-ink-2">
             <span className="text-ink-3">Also called </span>“{names.aka}”
           </p>
           <p className="mt-2 text-small text-ink-3">{entry.plain}</p>
@@ -255,7 +255,7 @@ export const ComponentSection = memo(function ComponentSection({
         />
       </header>
       <div className="mt-5 overflow-hidden rounded-stage bg-paper/60 shadow-tile ring-1 ring-hairline">
-        {view === "visual" ? <Visual entry={entry} release={release} /> : <div className="murli"><SourcePanel view={view} entry={entry} group={group} /></div>}
+        {view === "visual" ? <Visual entry={entry} release={release} /> : <div className="mira"><SourcePanel view={view} entry={entry} group={group} /></div>}
       </div>
       <WhyItWorks id={entry.id} />
     </article>

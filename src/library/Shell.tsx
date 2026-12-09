@@ -1,5 +1,7 @@
 "use client";
 
+import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -17,6 +19,7 @@ import {
 import { DEFAULT_VARIANTS, VariantScope } from "@/sections/variants/useVariant";
 import { cn, GlidingTabs } from "@/ui";
 import { GROUPS, href, type Item, ITEMS } from "./catalog";
+import { TAGS } from "./names";
 import { RESEARCH } from "./research";
 import { REPO_URL } from "./site";
 
@@ -127,7 +130,45 @@ function SearchBox({ slash }: { slash?: boolean }): ReactNode {
   );
 }
 
+const RESEARCHED = ITEMS.filter((x) => x.researched).length;
+/** "research" first: it's the filter people most want. */
+const FILTERS = ["research", ...TAGS];
+
+/** The tag chips under the search: one picked at a time, picking it again clears it. One row, swiped sideways. */
+function TagRow(): ReactNode {
+  const { tag, setTag } = useSearch();
+  return (
+    <ul aria-label="Filter by tag" className="hari-no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 py-0.5">
+      {FILTERS.map((t) => {
+        const on = t === tag;
+        return (
+          <li key={t} className="shrink-0">
+            <button
+              type="button"
+              aria-pressed={on}
+              onClick={() => setTag(on ? null : t)}
+              className={cn(
+                "whitespace-nowrap rounded-chip px-2.5 py-1 text-micro transition-[transform,background-color,color] duration-150 active:scale-97",
+                on ? "bg-ink text-pearl" : t === "research" ? "bg-peacock/10 text-peacock hover:bg-peacock/15" : "bg-ink/4 text-ink-2 hover:text-ink",
+              )}
+            >
+              {t === "research" ? `Research · ${RESEARCHED}` : t}
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 const subscribeNothing = (): (() => void) => () => {};
+
+const ToneContext = createContext<Tone>("light");
+
+/** The colour the library is showing (light or the soft dark), for pieces that pick colours in JS. */
+export function usePageTone(): Tone {
+  return use(ToneContext);
+}
 
 function useTone(): [Tone, (t: Tone) => void] {
   // The layout's first-paint script already set dark from the system; start from that.
@@ -170,8 +211,54 @@ function useCurrentSlug(): string | null {
   return path?.startsWith("/components/") ? path.slice("/components/".length) : null;
 }
 
-function Sidebar({ tone, setTone }: { tone: Tone; setTone: (t: Tone) => void }): ReactNode {
+/** The Mira logo and name, linking home. */
+function Brand(): ReactNode {
+  return (
+    <Link href="/" className="mira-head inline-flex items-center gap-2 text-body font-semibold tracking-tight text-ink">
+      <Image src="/brand/mira-logo.png" width={26} height={26} quality={90} alt="" priority />
+      Mira
+    </Link>
+  );
+}
+
+/** Every component, grouped, filtered by the shared search and tag. Used by the sidebar and the phone drawer. */
+function ComponentList({ current, onPick }: { current: string | null; onPick?: () => void }): ReactNode {
   const { groups } = useSearch();
+  return (
+    <>
+      {groups.map((g) => (
+        <nav key={g.id} aria-label={g.title} className="pb-4">
+          <p className="mira-group px-2 pb-1 pt-2 text-micro font-medium text-ink-3">{g.title}</p>
+          {g.items.map((x) => {
+            const on = x.slug === current;
+            return (
+              <Link
+                key={x.id}
+                href={href(x)}
+                onClick={onPick}
+                data-row={x.slug}
+                title={x.aka}
+                aria-current={on ? "page" : undefined}
+                className={cn(
+                  "flex items-center gap-2 rounded-chip px-2 py-1.5 text-small transition-colors duration-200",
+                  on ? "bg-ink/6 text-ink" : "text-ink-2 hover:text-ink",
+                  x.off && !on && "text-ink-3",
+                )}
+              >
+                <span className="min-w-0 flex-1 truncate">{x.name}</span>
+                {x.researched ? <span aria-label="Backed by research" className="size-1.5 shrink-0 rounded-full bg-peacock/60" /> : null}
+                {x.off ? <span aria-label="Retired" className="size-1.5 shrink-0 rounded-full bg-ink/20" /> : null}
+              </Link>
+            );
+          })}
+        </nav>
+      ))}
+      {groups.length === 0 ? <p className="px-2 text-small text-ink-3">Nothing matches. Try a plain word, like “glass” or “tabs”.</p> : null}
+    </>
+  );
+}
+
+function Sidebar({ tone, setTone }: { tone: Tone; setTone: (t: Tone) => void }): ReactNode {
   const current = useCurrentSlug();
   const list = useRef<HTMLDivElement>(null);
 
@@ -185,50 +272,24 @@ function Sidebar({ tone, setTone }: { tone: Tone; setTone: (t: Tone) => void }):
   }, [current]);
 
   return (
-    <aside className="murli hari-glass-blur fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-hairline bg-pearl/70 lg:flex">
-      <div className="px-5 pb-4 pt-6">
-        <Link href="/" className="text-body font-semibold tracking-tight text-ink">
-          Murli UI
-        </Link>
-        <p className="mt-0.5 text-micro text-ink-3">
+    <aside className="mira hari-glass-blur fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r border-hairline bg-pearl/70 lg:flex">
+      <div className="px-5 pb-3 pt-6">
+        <Brand />
+        <p className="mt-1 text-micro text-ink-3">
           {ITEMS.length} components · {RETIRED} retired
         </p>
         <div className="mt-4">
           <SearchBox slash />
         </div>
+        <div className="mt-2.5">
+          <TagRow />
+        </div>
       </div>
       <div ref={list} data-lenis-prevent className="hari-no-scrollbar relative min-h-0 flex-1 overflow-y-auto px-3 pb-6">
-        {groups.map((g) => (
-          <nav key={g.id} aria-label={g.title} className="pb-4">
-            <Link href={`/#${g.id}`} className="block px-2 pb-1 pt-2 text-micro font-medium text-ink-3 hover:text-ink">
-              {g.title}
-            </Link>
-            {g.items.map((x) => {
-              const on = x.slug === current;
-              return (
-                <Link
-                  key={x.id}
-                  href={href(x)}
-                  data-row={x.slug}
-                  title={x.aka}
-                  aria-current={on ? "page" : undefined}
-                  className={cn(
-                    "flex items-center gap-2 rounded-chip px-2 py-1.5 text-small transition-colors duration-200",
-                    on ? "bg-ink/6 text-ink" : "text-ink-2 hover:text-ink",
-                    x.off && !on && "text-ink-3",
-                  )}
-                >
-                  <span className="min-w-0 flex-1 truncate">{x.name}</span>
-                  {x.off ? <span aria-label="Retired" className="size-1.5 shrink-0 rounded-full bg-ink/20" /> : null}
-                </Link>
-              );
-            })}
-          </nav>
-        ))}
-        {groups.length === 0 ? <p className="px-2 text-small text-ink-3">Nothing matches.</p> : null}
+        <ComponentList current={current} />
       </div>
       <div className="flex items-center justify-between gap-3 border-t border-hairline px-5 py-3">
-        <ToneSwitch tone={tone} setTone={setTone} id="murli-tone" />
+        <ToneSwitch tone={tone} setTone={setTone} id="mira-tone" />
         <a href={REPO_URL} className="text-small text-ink-2 hover:text-ink">
           GitHub
         </a>
@@ -237,26 +298,52 @@ function Sidebar({ tone, setTone }: { tone: Tone; setTone: (t: Tone) => void }):
   );
 }
 
-/** Phones and tablets: a sticky bar with search and the groups, swiped sideways. */
+/** Phones and tablets: a sticky bar with the logo, colour switch and a Components button that opens the list. */
 function TopBar({ tone, setTone }: { tone: Tone; setTone: (t: Tone) => void }): ReactNode {
+  const path = usePathname();
+  const current = useCurrentSlug();
+  // Open on one page only: following a link closes it without an effect.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn !== null && openOn === path;
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenOn(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <div className="murli hari-glass-blur sticky top-0 z-40 border-b border-hairline bg-pearl/80 lg:hidden">
-      <div className="flex items-center justify-between gap-3 px-4 pt-3">
-        <Link href="/" className="text-body font-semibold tracking-tight text-ink">
-          Murli UI
-        </Link>
-        <ToneSwitch tone={tone} setTone={setTone} id="murli-tone-top" />
+    <div className="mira hari-glass-blur sticky top-0 z-40 border-b border-hairline bg-pearl/80 lg:hidden">
+      <div className="flex items-center justify-between gap-3 px-4 py-3">
+        <Brand />
+        <div className="flex items-center gap-2">
+          <ToneSwitch tone={tone} setTone={setTone} id="mira-tone-top" />
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="mira-drawer"
+            onClick={() => setOpenOn(open ? null : path)}
+            className="hari-press inline-flex items-center gap-1.5 rounded-chip bg-ink/4 px-2.5 py-1.5 text-small text-ink-2 ring-1 ring-ink/6 hover:text-ink"
+          >
+            {open ? <X className="size-3.5" /> : <Menu className="size-3.5" />}
+            Components
+          </button>
+        </div>
       </div>
-      <div className="px-4 pt-3">
-        <SearchBox />
-      </div>
-      <nav aria-label="Groups" className="hari-no-scrollbar flex gap-4 overflow-x-auto px-4 py-2.5 text-small text-ink-2">
-        {GROUPS.map((g) => (
-          <Link key={g.id} href={`/#${g.id}`} className="whitespace-nowrap hover:text-ink">
-            {g.title}
-          </Link>
-        ))}
-      </nav>
+      {open ? (
+        <div id="mira-drawer" data-lenis-prevent className="hari-no-scrollbar max-h-[75dvh] overflow-y-auto border-t border-hairline px-4 pb-4 pt-3">
+          <SearchBox />
+          <div className="mt-2.5">
+            <TagRow />
+          </div>
+          <div className="-mx-2 mt-3">
+            <ComponentList current={current} onPick={() => setOpenOn(null)} />
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -277,11 +364,13 @@ export function Shell({ children }: { children: ReactNode }): ReactNode {
 
   return (
     <Search value={search}>
-      <VariantScope value={{ ...DEFAULT_VARIANTS, page: tone === "dark" ? "dark" : "current" }}>
-        <Sidebar tone={tone} setTone={setTone} />
-        <TopBar tone={tone} setTone={setTone} />
-        <div className="flex-1 lg:pl-72">{children}</div>
-      </VariantScope>
+      <ToneContext value={tone}>
+        <VariantScope value={{ ...DEFAULT_VARIANTS, page: tone === "dark" ? "dark" : "current" }}>
+          <Sidebar tone={tone} setTone={setTone} />
+          <TopBar tone={tone} setTone={setTone} />
+          <div className="flex-1 lg:pl-72">{children}</div>
+        </VariantScope>
+      </ToneContext>
     </Search>
   );
 }

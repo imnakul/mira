@@ -1,20 +1,22 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { ReactNode } from "react";
 
-// Satori can't read CSS variables, so the colours here mirror src/ui/tokens.css.
-const PEARL = "#F5F6F7";
-const INK = "#1A1C21";
-const INK_2 = "#666B74";
-const INK_3 = "#8A8F98";
-const HAIRLINE = "#E2E4E8";
-const PEACOCK = "#0E6E72";
+// Satori can't read CSS variables, so the colours here mirror the dark page in src/ui/tokens.css
+// and the logo (peach, cream, teal).
+const CANVAS = "#1d2024";
+const INK = "#eceef1";
+const INK_2 = "#a9afb8";
+const INK_3 = "#868c96";
+const HAIRLINE = "rgba(255, 255, 255, 0.08)";
+const TEAL = "#5fd0cc";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const MARK = `data:image/svg+xml;utf8,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1a1c21"/><path d="M18 44V22l14 14 14-14v22" fill="none" stroke="#f5f6f7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-)}`;
+/** The Mira logo, read once at build time (Satori needs it inline). */
+const MARK = `data:image/png;base64,${readFileSync(join(process.cwd(), "public/brand/mira-mark.png")).toString("base64")}`;
 
-/** The share card: Murli UI mark, an eyebrow line, a big title, one line under it, chips and the address. */
+/** The share card: Mira logo, an eyebrow line, a big title, one line under it, chips and the address. */
 export function OgCard({ kicker, title, line, chips, path }: { kicker: string; title: string; line: string; chips: string[]; path: string }): ReactNode {
   return (
     <div
@@ -25,15 +27,15 @@ export function OgCard({ kicker, title, line, chips, path }: { kicker: string; t
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "64px 72px",
-        background: `radial-gradient(circle at 88% 8%, rgba(59, 179, 172, 0.18), transparent 55%), ${PEARL}`,
+        background: `radial-gradient(circle at 92% 6%, rgba(246, 178, 107, 0.22), transparent 45%), radial-gradient(circle at 78% 92%, rgba(60, 198, 198, 0.2), transparent 50%), ${CANVAS}`,
         color: INK,
         fontFamily: "sans-serif",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={MARK} width={52} height={52} alt="" />
-        <span style={{ fontSize: 30, fontWeight: 600, letterSpacing: -0.6 }}>Murli UI</span>
+        <img src={MARK} width={64} height={64} alt="" />
+        <span style={{ fontSize: 34, fontWeight: 600, letterSpacing: -0.6 }}>Mira</span>
         <span style={{ fontSize: 24, color: INK_3, marginLeft: 8 }}>{kicker}</span>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -41,14 +43,14 @@ export function OgCard({ kicker, title, line, chips, path }: { kicker: string; t
         <div style={{ fontSize: 30, lineHeight: 1.35, color: INK_2, maxWidth: 980 }}>{line}</div>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           {chips.map((c) => (
-            <span key={c} style={{ fontSize: 20, padding: "6px 14px", borderRadius: 999, background: "rgba(26, 28, 33, 0.06)", color: INK_2 }}>
+            <span key={c} style={{ fontSize: 20, padding: "6px 14px", borderRadius: 999, background: "rgba(255, 255, 255, 0.07)", color: INK_2 }}>
               {c}
             </span>
           ))}
         </div>
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", borderTop: `1px solid ${HAIRLINE}`, paddingTop: 22, fontSize: 20, color: INK_2 }}>
-        <span style={{ color: PEACOCK }}>{path}</span>
+        <span style={{ color: TEAL }}>{path}</span>
         <span>Live · code · agent prompt · MIT</span>
       </div>
     </div>

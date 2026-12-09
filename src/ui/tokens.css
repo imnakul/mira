@@ -487,20 +487,24 @@
 
 /* Page-colour variant: data-page on <html> (set by the variant panel), or on any
    .hari-tone wrapper (the gallery shows light and dark side by side).
-   Dark: a blue-tinted near-black with a peacock glow from the top of each paper section,
-   and cards lit softly from above, so the page has depth instead of one flat black. */
+   Dark: a soft dark grey (never near-black) with a peacock glow from the top of each paper
+   section, and cards lit softly from above, so the page has depth instead of one flat colour. */
 [data-page="dark"] {
   color-scheme: dark;
   --scroll-thumb: rgb(233 235 238 / 0.22);
-  --color-pearl: #0b0d11;
-  --color-pearl-2: #13161c;
-  --color-pearl-3: #1b1f27;
-  --color-paper: #0f1217;
-  --color-lift: #20252e;
-  --color-ink: #eef0f3;
-  --color-ink-2: #a1a7b1;
-  --color-ink-3: #6f7682;
-  --color-hairline: rgb(255 255 255 / 0.07);
+  --color-pearl: #1d2024;
+  --color-pearl-2: #24282d;
+  --color-pearl-3: #2c3036;
+  --color-paper: #212429;
+  --color-lift: #31363d;
+  --color-ink: #eceef1;
+  --color-ink-2: #a9afb8;
+  --color-ink-3: #868c96;
+  --color-hairline: rgb(255 255 255 / 0.08);
+  /* Stages (the always-dark demos) ease to soft dark too, so they don't sit as black holes on the page. */
+  --color-stage: #181b1f;
+  --color-stage-2: #1f2328;
+  --color-stage-3: #282c32;
   --bento-pane: rgb(255 255 255 / 0.02);
   --bento-card: linear-gradient(to bottom, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.015));
   --color-hx-base: #0d0d0d;
@@ -515,7 +519,7 @@
   --color-hx-ink-3: rgb(235 235 235 / 0.42);
   --color-hx-accent: hsl(211 92% 64%);
   --color-hx-on-accent: #0d0d0d;
-  --color-well: #13161b;
+  --color-well: #272b31;
 }
 html[data-page="dark"] body,
 .hari-tone[data-page="dark"] {

@@ -8,8 +8,11 @@ export default function manifest(): MetadataRoute.Manifest {
     description: SITE.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#f5f6f7",
-    theme_color: "#f5f6f7",
-    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
+    background_color: "#1d2024",
+    theme_color: "#1d2024",
+    icons: [
+      { src: "/brand/mira-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/brand/mira-512.png", sizes: "512x512", type: "image/png" },
+    ],
   };
 }

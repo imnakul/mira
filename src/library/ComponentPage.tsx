@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useSyncExternalStore } from "react";
 import type { HariReleaseInfo } from "@/lib/releases";
 import { GALLERY } from "@/sections/gallery/entries";
+import { useOffscreenPause } from "@/ui/SmoothProviders";
 import { ComponentSection, readView, type View } from "./ComponentSection";
 import { BY_ID } from "./catalog";
 import { useSearch } from "./Shell";
@@ -14,6 +15,7 @@ const subscribeNothing = (): (() => void) => () => {};
 /** The live component for one page. A tag click goes back to the index, filtered by that tag. */
 export function ComponentPage({ id, release }: { id: string; release: HariReleaseInfo }): ReactNode {
   const router = useRouter();
+  useOffscreenPause(id);
   const { setTag, setQuery } = useSearch();
   const initialView = useSyncExternalStore<View>(subscribeNothing, readView, () => "visual");
   const onTag = useCallback(

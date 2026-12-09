@@ -1,11 +1,11 @@
-# Murli UI
+# Mira
 
 A library of premium interface components. Each one is shown live on the site with its
 names, its code and a prompt for coding agents.
 
 ## Before adding anything
 
-**Read `AddingComponents.md` before adding anything to Murli UI** — a component, a
+**Read `AddingComponents.md` before adding anything to Mira** — a component, a
 variant, a token or a demo. It lists where files go, the fields every component needs
 (`id`, `term`, `plain`, `name`, `aka`, `from`, `added`), the build rules and the checks.
 
@@ -23,14 +23,20 @@ variant, a token or a demo. It lists where files go, the fields every component 
 
 ## The library site
 
-- `src/library/` is the site itself: `Shell` (sidebar, top bar, shared search), `Index` (the
-  home page cards), `ComponentPage` + `ComponentSection` (one component per page, Visual | Code |
+- `src/library/` is the site itself: `Shell` (sidebar with search and tag
+  filters, phone top bar with a Components drawer), `Index` (the home page: a short note about Mira on the
+  logo-coloured Grainient background, `src/ui/backgrounds/Grainient.tsx`, used only there), `ComponentPage` + `ComponentSection` (one component per page, Visual | Code |
   Prompt tabs). Each component lives at `/components/<slug>`; the slug comes from its name in
   `names.ts`, so renaming a component changes its URL.
 - SEO: titles, descriptions, JSON-LD and share images (`opengraph-image.tsx`) are built from
   `src/library/catalog.ts`; the site address and keywords live in `src/library/site.ts`.
   Retired components are `noindex` and left out of the sitemap.
-  Its own font is Instrument Sans (`--font-murli`, class `murli`); components never use it.
+  Brand: the logo is `public/brand/mira-logo.png` (source `mira-logo-source.png`); favicon `src/app/icon.png`,
+  `apple-icon.png`, manifest icons `public/brand/mira-192.png` / `mira-512.png`. Dark mode is a soft dark
+  grey (`--color-pearl: #1d2024`), never near-black.
+  Its own fonts (class `mira`): Geist for text, labels and buttons; Instrument Sans (`--font-mira`, class
+  `mira-head`) for headings and their subheading line; Geist Mono in capitals for group titles (`mira-group`).
+  Components never use these classes.
 - `src/library/sources.generated.json` and `catalog.generated.json` are written by `scripts/collect-sources.mjs` before
   `dev` and `build`. Never edit it by hand.
 - Checks: `npm run check:names`, `npx tsc --noEmit`, `npm run lint`, `npm run build`.

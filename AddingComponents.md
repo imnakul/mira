@@ -1,7 +1,7 @@
-# Adding a component to Murli UI
+# Adding a component to Mira
 
 Read this whole file before adding anything. It applies to every component, from any
-project (Hari, the Hari landing page, or anything else). Murli UI does not sync with those
+project (Hari, the Hari landing page, or anything else). Mira does not sync with those
 projects: when you build a piece of UI worth keeping somewhere else, copy it in here, once,
 following these steps.
 
@@ -95,7 +95,7 @@ demo helper wraps the component, define the helper in `entries.tsx` so the Code 
   `ease-out`). No raw hex/rgb/hsl, `rounded-[…]`, `text-[…px]` or `duration-[…]` in
   `src/sections` or `src/tiles`. Missing a token? Add it to `tokens.css` and DESIGN.md first.
 - **Fonts:** components use the page font (`--font-page`) and `font-ui` / `font-code`
-  for app UI and code. Murli UI's own font (`--font-murli`) is only for the library's
+  for app UI and code. Mira's own font (`--font-mira`) is only for the library's
   chrome; never use it inside a component.
 - **Light and dark.** It must read well on both (`html[data-page="dark"]`). Check both.
 - **Motion:** animate `transform` and `opacity` only (never width, height, top, left).

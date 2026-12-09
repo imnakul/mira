@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 import { BY_SLUG, describe, href, ITEMS } from "@/library/catalog";
 import { ComponentPage } from "@/library/ComponentPage";
 import { JsonLd } from "@/library/JsonLd";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${x.name} (${x.aka})`,
     description,
-    keywords: [x.name, x.aka, x.groupTitle, ...x.tags, "React component", "Tailwind CSS", "Murli UI"],
+    keywords: [x.name, x.aka, x.groupTitle, ...x.tags, "React component", "Tailwind CSS", "Mira"],
     alternates: { canonical: href(x) },
     openGraph: { type: "article", url: href(x), title: `${x.name} | ${SITE.name}`, description, siteName: SITE.name },
     twitter: { card: "summary_large_image", title: `${x.name} | ${SITE.name}`, description },
@@ -32,7 +32,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function Page({ params }: Props): Promise<ReactNode> {
+/**
+ * The frame renders at once; the part that needs the slug (and the cached Hari release)
+ * streams in behind a Skeleton, so moving between pages never waits on data.
+ */
+export default function Page({ params }: Props): ReactNode {
+  return (
+    <main className="pb-40">
+      <Suspense fallback={<PageSkeleton />}>
+        <Body params={params} />
+      </Suspense>
+    </main>
+  );
+}
+
+function PageSkeleton(): ReactNode {
+  return (
+    <div aria-hidden className="mx-auto max-w-[88rem] motion-safe:animate-pulse px-4 pt-10 sm:px-8 sm:pt-14">
+      <div className="mb-6 h-4 w-40 rounded-chip bg-ink/6" />
+      <div className="h-8 w-72 rounded-chip bg-ink/6" />
+      <div className="mt-3 h-4 w-96 max-w-full rounded-chip bg-ink/5" />
+      <div className="mt-8 aspect-video w-full rounded-tile bg-ink/4" />
+    </div>
+  );
+}
+
+async function Body({ params }: Props): Promise<ReactNode> {
   const x = BY_SLUG.get((await params).slug);
   if (!x) notFound();
   // A few components show a live download button; they read the latest Hari release.
@@ -45,7 +70,7 @@ export default async function Page({ params }: Props): Promise<ReactNode> {
   const url = `${SITE_URL}${href(x)}`;
 
   return (
-    <main className="pb-40">
+    <>
       <JsonLd
         data={[
           {
@@ -70,24 +95,21 @@ export default async function Page({ params }: Props): Promise<ReactNode> {
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: SITE.name, item: SITE_URL },
-              { "@type": "ListItem", position: 2, name: x.groupTitle, item: `${SITE_URL}/#${x.group}` },
-              { "@type": "ListItem", position: 3, name: x.name, item: url },
+              { "@type": "ListItem", position: 2, name: x.name, item: url },
             ],
           },
         ]}
       />
       <div className="mx-auto max-w-[88rem] px-4 pt-10 sm:px-8 sm:pt-14">
-        <nav aria-label="Breadcrumb" className="murli mb-6 px-1 text-small text-ink-3">
+        <nav aria-label="Breadcrumb" className="mira mb-6 px-1 text-small text-ink-3">
           <Link href="/" className="hover:text-ink">
-            Murli UI
+            Mira
           </Link>
           <span aria-hidden> / </span>
-          <Link href={`/#${x.group}`} className="hover:text-ink">
-            {x.groupTitle}
-          </Link>
+          <span>{x.groupTitle}</span>
         </nav>
         <ComponentPage id={x.id} release={release} />
-        <nav aria-label="More components" className="murli mt-16 grid gap-3 px-1 sm:grid-cols-2">
+        <nav aria-label="More components" className="mira mt-16 grid gap-3 px-1 sm:grid-cols-2">
           {prev ? (
             <Link href={href(prev)} className="rounded-tile px-5 py-4 ring-1 ring-hairline transition-shadow duration-200 hover:ring-ink/15">
               <span className="block text-micro text-ink-3">Previous</span>
@@ -104,8 +126,8 @@ export default async function Page({ params }: Props): Promise<ReactNode> {
           ) : null}
         </nav>
         {siblings.length ? (
-          <section aria-labelledby="more-title" className="murli mt-12 px-1">
-            <h2 id="more-title" className="text-small font-medium text-ink-3">
+          <section aria-labelledby="more-title" className="mira mt-12 px-1">
+            <h2 id="more-title" className="mira-head text-small font-medium text-ink-3">
               More in {x.groupTitle}
             </h2>
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -120,6 +142,6 @@ export default async function Page({ params }: Props): Promise<ReactNode> {
           </section>
         ) : null}
       </div>
-    </main>
+    </>
   );
 }

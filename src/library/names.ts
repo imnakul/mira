@@ -10,7 +10,7 @@ export interface ComponentNames {
   aka: string;
   /** The project it was first built for. Left out: the first import from Hari's landing page. */
   from?: string;
-  /** The day it was added to Murli UI (YYYY-MM-DD). Left out: the first import. */
+  /** The day it was added to Mira (YYYY-MM-DD). Left out: the first import. */
   added?: string;
   /** 2 to 5 lowercase words people might search by. Reuse existing tags (see TAGS). */
   tags: string[];

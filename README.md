@@ -1,8 +1,8 @@
-# Murli UI
+# Mira
 
 Free, open-source React and Tailwind CSS components with a premium feel: glass trays, bento
 grids, hero sections, accordions, tabs, marquees and motion. Live at
-[murli-ui.nakulsrivastava.com](https://murli-ui.nakulsrivastava.com).
+[mira.nakulsrivastava.com](https://mira.nakulsrivastava.com).
 
 Every component has its own page (`/components/<name>`), with:
 

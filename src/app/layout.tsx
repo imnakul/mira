@@ -6,10 +6,10 @@ import { REPO_URL, SITE, SITE_URL } from "@/library/site";
 import { SmoothProviders } from "@/ui/SmoothProviders";
 import "./globals.css";
 
-// Murli UI's own face: every word of the library itself (sidebar, names, tabs). The components keep their fonts.
+// Mira's own face: every word of the library itself (sidebar, names, tabs). The components keep their fonts.
 const instrument = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-murli",
+  variable: "--font-mira",
   display: "swap",
 });
 
@@ -49,7 +49,11 @@ const shantellSans = Shantell_Sans({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f5f6f7",
+  // Mirrors the pearl canvas in tokens.css: light, and the soft dark (never near-black).
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f6f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d2024" },
+  ],
   colorScheme: "light",
 };
 
@@ -57,7 +61,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE.title,
-    template: "%s | Murli UI",
+    template: "%s | Mira",
   },
   description: SITE.description,
   applicationName: SITE.name,

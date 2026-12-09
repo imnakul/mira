@@ -1,10 +1,23 @@
-/* Murli UI's own chrome: the sidebar, names, tabs and code. The components keep their own fonts. */
-.murli {
-  font-family: var(--font-murli), system-ui, sans-serif;
+/* Mira's own chrome: the sidebar, names, tabs and code. The components keep their own fonts.
+   Text, labels and buttons: Geist. Headings and their subheading line: Instrument Sans (.mira-head).
+   Group titles: Geist Mono in capitals (.mira-group). Classes, not h1/h2 selectors, so demos inside
+   .mira never pick them up. */
+.mira {
+  font-family: var(--font-geist), system-ui, sans-serif;
+}
+
+.mira-head {
+  font-family: var(--font-mira), system-ui, sans-serif;
   font-feature-settings: "ss01", "cv11";
 }
 
-.murli-code {
+.mira-group {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mira-code {
   font-family: var(--font-code);
   font-size: 12.5px;
   line-height: 1.7;
@@ -20,29 +33,50 @@
   --sh-comment: var(--color-ink-3);
 }
 
-.murli-code .sh__line {
+.mira-code .sh__line {
   display: block;
 }
 
 /* Copy button: the copy icon swaps for a peacock check (feedback, 200ms ease-out, blur bridges the crossfade). */
-.murli-copy-icon {
+.mira-copy-icon {
   grid-area: 1 / 1;
   transition:
     opacity 200ms var(--ease-out),
     transform 200ms var(--ease-out),
     filter 200ms var(--ease-out);
 }
-.murli-copy-done,
-.murli-copy[data-done] .murli-copy-icon:not(.murli-copy-done) {
+.mira-copy-done,
+.mira-copy[data-done] .mira-copy-icon:not(.mira-copy-done) {
   opacity: 0;
   transform: scale(0.6);
   filter: blur(2px);
 }
-.murli-copy[data-done] .murli-copy-done {
+.mira-copy[data-done] .mira-copy-done {
   opacity: 1;
   transform: scale(1);
   filter: blur(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .murli-copy-icon { transition: opacity 150ms var(--ease-out); transform: none !important; filter: none !important; }
+  .mira-copy-icon { transition: opacity 150ms var(--ease-out); transform: none !important; filter: none !important; }
+}
+
+/* Home stage: the still version of the Grainient (shown until WebGL2 draws, or without it),
+   in the logo's colours, plus a pool of the page colour behind the text so it stays readable
+   however the gradient drifts. Colours mirror STAGE_COLORS in Index.tsx. */
+.mira-stage {
+  background: linear-gradient(40deg, #f5f6f7 0%, #e6f3f1 30%, #a9e0dc 55%, #5fc3bf 72%, #f6c08a 88%, #fbe4cd 100%);
+}
+[data-page="dark"] .mira-stage {
+  background: linear-gradient(40deg, #1d2024 0%, #18363c 30%, #1f6a70 55%, #3cb0ad 72%, #dc9d64 88%, #efdcc8 100%);
+}
+.mira-stage-scrim {
+  background:
+    radial-gradient(60rem 40rem at 0% 100%, color-mix(in oklab, var(--color-pearl) 82%, transparent), transparent 72%),
+    linear-gradient(to top, color-mix(in oklab, var(--color-pearl) 45%, transparent), transparent 55%);
+}
+/* Dark: the gradient's teal is mid-tone, so the pool reaches further and holds more page colour. */
+[data-page="dark"] .mira-stage-scrim {
+  background:
+    radial-gradient(70rem 50rem at 0% 100%, color-mix(in oklab, var(--color-pearl) 88%, transparent), transparent 75%),
+    linear-gradient(to right, color-mix(in oklab, var(--color-pearl) 55%, transparent), transparent 70%);
 }
