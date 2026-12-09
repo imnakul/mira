@@ -594,8 +594,12 @@ export const Grainient = ({
       draw();
       const busy =
         (!reduce && (s.speed > 0 || s.grainAnimated)) || introClock < 1 || trail.length > 0 || spins.length > 0;
+      // Clear raf when idle, or wake() thinks a frame is still queued and Play never resumes.
       if (busy) raf = requestAnimationFrame(frame);
-      else last = 0;
+      else {
+        raf = 0;
+        last = 0;
+      }
     };
 
     function wake() {

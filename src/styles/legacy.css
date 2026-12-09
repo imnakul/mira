@@ -93,23 +93,7 @@
     color: var(--color-content);
   }
 
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--color-content) 24%, transparent);
-    border-radius: 9999px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: color-mix(in srgb, var(--color-content) 38%, transparent);
-  }
+  /* Scrollbar styles live in src/ui/tokens.css. */
 }
 
 /* Below-hero crisp mineral pearl studio surface (clean neutral off-white, never yellow or black) */

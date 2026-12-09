@@ -48,7 +48,7 @@ export default function Page({ params }: Props): ReactNode {
 
 function PageSkeleton(): ReactNode {
   return (
-    <div aria-hidden className="mx-auto max-w-[88rem] motion-safe:animate-pulse px-4 pt-10 sm:px-8 sm:pt-14">
+    <div aria-hidden className="motion-safe:animate-pulse px-4 pt-10 sm:px-8 sm:pt-14">
       <div className="mb-6 h-4 w-40 rounded-chip bg-ink/6" />
       <div className="h-8 w-72 rounded-chip bg-ink/6" />
       <div className="mt-3 h-4 w-96 max-w-full rounded-chip bg-ink/5" />
@@ -100,31 +100,48 @@ async function Body({ params }: Props): Promise<ReactNode> {
           },
         ]}
       />
-      <div className="mx-auto max-w-[88rem] px-4 pt-10 sm:px-8 sm:pt-14">
-        <nav aria-label="Breadcrumb" className="mira mb-6 px-1 text-small text-ink-3">
-          <Link href="/" className="hover:text-ink">
-            Mira
-          </Link>
-          <span aria-hidden> / </span>
-          <span>{x.groupTitle}</span>
-        </nav>
+      <div className="px-4 pt-10 sm:px-8 sm:pt-14">
+        {/* One quiet line: number and path on the left, where it came from on the right. */}
+        <div className="mira mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-1 text-small text-ink-3">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-3">
+            <span className="font-code tabular-nums">{String(x.index).padStart(3, "0")}</span>
+            <span>
+              <Link href="/" className="hover:text-ink">
+                Mira
+              </Link>
+              <span aria-hidden> / </span>
+              <span>{x.groupTitle}</span>
+            </span>
+          </nav>
+          <p>
+            From {x.from}
+            <span aria-hidden> · </span>
+            Source{" "}
+            <a href={x.source.url} target="_blank" rel="noreferrer" className="text-ink-2 underline decoration-ink/20 underline-offset-2 hover:text-ink">
+              {x.source.name}
+            </a>
+          </p>
+        </div>
         <ComponentPage id={x.id} release={release} />
-        <nav aria-label="More components" className="mira mt-16 grid gap-3 px-1 sm:grid-cols-2">
-          {prev ? (
-            <Link href={href(prev)} className="rounded-tile px-5 py-4 ring-1 ring-hairline transition-shadow duration-200 hover:ring-ink/15">
-              <span className="block text-micro text-ink-3">Previous</span>
-              <span className="mt-1 block text-body font-medium text-ink">{prev.name}</span>
-            </Link>
-          ) : (
-            <span />
-          )}
-          {next ? (
-            <Link href={href(next)} className="rounded-tile px-5 py-4 text-right ring-1 ring-hairline transition-shadow duration-200 hover:ring-ink/15">
-              <span className="block text-micro text-ink-3">Next</span>
-              <span className="mt-1 block text-body font-medium text-ink">{next.name}</span>
-            </Link>
-          ) : null}
-        </nav>
+        {/* A section so the off-screen pause stops the Next card's light loop when scrolled away. */}
+        <section aria-label="More components" className="mira mt-16 px-1">
+          <nav className="flex items-start justify-between gap-3">
+            {prev ? (
+              <Link href={href(prev)} className="mira-pager">
+                <span className="block text-micro text-ink-3">Previous</span>
+                <span className="mt-0.5 block truncate text-small font-medium text-ink">{prev.name}</span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {next ? (
+              <Link href={href(next)} className="mira-pager mira-pager-next ml-auto text-right">
+                <span className="block text-micro text-ink-3">Next</span>
+                <span className="mt-0.5 block truncate text-small font-medium text-ink">{next.name}</span>
+              </Link>
+            ) : null}
+          </nav>
+        </section>
         {siblings.length ? (
           <section aria-labelledby="more-title" className="mira mt-12 px-1">
             <h2 id="more-title" className="mira-head text-small font-medium text-ink-3">
@@ -133,7 +150,7 @@ async function Body({ params }: Props): Promise<ReactNode> {
             <ul className="mt-3 flex flex-wrap gap-2">
               {siblings.map((s) => (
                 <li key={s.id}>
-                  <Link href={href(s)} className="inline-block rounded-chip bg-ink/4 px-3 py-1.5 text-small text-ink-2 hover:text-ink">
+                  <Link href={href(s)} className="mira-ctl bg-ink/4 text-ink-2 hover:text-ink">
                     {s.name}
                   </Link>
                 </li>

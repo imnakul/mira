@@ -29,5 +29,5 @@ export function ComponentPage({ id, release }: { id: string; release: HariReleas
   const entry = ENTRY.get(id);
   const item = BY_ID.get(id);
   if (!entry || !item) return null;
-  return <ComponentSection entry={entry} group={item.groupTitle} index={item.index} release={release} initialView={initialView} onTag={onTag} />;
+  return <ComponentSection entry={entry} group={item.groupTitle} release={release} initialView={initialView} onTag={onTag} />;
 }

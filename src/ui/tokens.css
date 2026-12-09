@@ -138,6 +138,10 @@
   --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.035em;
   /* A calmer h1 for laptops: about 63–66px at 1280–1366, 68px max. On trial in the panel (Hero size). */
+  /* Mira's home title: ~60px on a laptop, ~80px on a big monitor (Linear, Raycast and Vercel hold 64px). */
+  --text-hero: clamp(2.6rem, 1rem + 3.4vw, 5rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.035em;
   --text-display-sm: clamp(2.5rem, 1.4rem + 3.2vw, 4.25rem);
   --text-display-sm--line-height: 1.04;
   --text-display-sm--letter-spacing: -0.033em;
@@ -187,14 +191,58 @@
   --shadow-soft: 0 1px 2px rgb(13 15 18 / 0.08), 0 6px 16px -8px rgb(13 15 18 / 0.16);
 }
 
+/* Unlayered so it beats the older html rule in styles/legacy.css.
+   - background: the scrollbar lane is painted in the page colour, so dark mode gets a dark lane.
+   - overflow-y: scroll keeps the lane on every page, even one too short to scroll. Chromium ignores
+     scrollbar-gutter on the page itself, so this is what stops content shifting between pages.
+     With no track colour, a page that doesn't scroll just shows an empty 10px strip. */
+html {
+  background-color: var(--color-pearl);
+  overflow-y: scroll;
+}
+
 @layer base {
   html {
     background-color: var(--color-pearl);
     color: var(--color-ink);
     scroll-padding-top: 5.5rem;
-    /* Page scrollbar: normal width, tinted to the page (thumb, then track). */
-    --scroll-thumb: rgb(13 15 18 / 0.28);
-    scrollbar-color: var(--scroll-thumb) var(--color-pearl);
+    /* Thin scrollbar tinted to the page. The gutter is always reserved, so the layout doesn't
+       jump sideways when a page gets long enough to scroll. */
+    --scroll-thumb: rgb(13 15 18 / 0.22);
+    --scroll-thumb-hover: rgb(13 15 18 / 0.38);
+    scrollbar-gutter: stable;
+  }
+
+  /* Chromium and Safari: a 10px lane with a 4px rounded thumb floating in it (the transparent
+     border insets it), no arrows, no track. It thickens a little on hover. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--scroll-thumb);
+    background-clip: padding-box;
+    border: 3px solid transparent;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scroll-thumb-hover);
+    border-width: 2px;
+  }
+  /* Firefox has no ::-webkit-scrollbar: use its thin standard scrollbar. Only set there, because in
+     Chromium these standard properties would switch the custom styling above off. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) transparent;
+    }
   }
 
   body {
@@ -491,7 +539,8 @@
    section, and cards lit softly from above, so the page has depth instead of one flat colour. */
 [data-page="dark"] {
   color-scheme: dark;
-  --scroll-thumb: rgb(233 235 238 / 0.22);
+  --scroll-thumb: rgb(233 235 238 / 0.2);
+  --scroll-thumb-hover: rgb(233 235 238 / 0.36);
   --color-pearl: #1d2024;
   --color-pearl-2: #24282d;
   --color-pearl-3: #2c3036;
@@ -2026,4 +2075,11 @@ html:has(.hari-reels-y) {
 }
 .hari-fade-zoom[data-cut-y] {
   --cut-t: transparent;
+}
+
+/* The home page fits the window, so it never scrolls: drop the reserved scrollbar lane there, or
+   it shows as an extra strip on the right of the card. Other pages keep the lane so they don't shift. */
+html:has(main.mira-home) {
+  overflow-y: auto;
+  scrollbar-gutter: auto;
 }

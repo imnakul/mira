@@ -12,29 +12,47 @@
 }
 
 .mira-group {
+  /* Group titles wear the brand teal: deep teal on light, the brighter glow on dark grey. */
+  color: var(--color-peacock);
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
+/* Code view: Geist Mono, soft colours that are easy to read for a long time.
+   - Lines: sugar-high wraps each line in a span and puts a newline between them, so the spans stay
+     inline (as blocks, every newline drew an empty line between the code lines).
+   - Tailwind's base styles give <code> the system mono font, so it inherits Geist Mono here.
+   - Colours: muted, mixed toward the text colour, so nothing glares; light and dark each get a set. */
 .mira-code {
   font-family: var(--font-code);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.7;
   tab-size: 2;
-  --sh-class: var(--color-peacock-blue);
-  --sh-identifier: var(--color-ink);
+  font-variant-ligatures: none;
+  --sh-identifier: color-mix(in oklab, var(--color-ink) 86%, transparent);
   --sh-sign: var(--color-ink-3);
-  --sh-property: var(--color-peacock);
-  --sh-entity: var(--color-peacock-green);
-  --sh-jsxliterals: var(--color-ink-2);
-  --sh-string: var(--color-peacock-green);
-  --sh-keyword: var(--color-tint-rose);
   --sh-comment: var(--color-ink-3);
+  --sh-jsxliterals: var(--color-ink-2);
+  --sh-class: color-mix(in oklab, #3b74c4 85%, var(--color-ink));
+  --sh-entity: color-mix(in oklab, #2f8a7e 85%, var(--color-ink));
+  --sh-property: color-mix(in oklab, #2f8a7e 85%, var(--color-ink));
+  --sh-string: color-mix(in oklab, #3f8a55 85%, var(--color-ink));
+  --sh-keyword: color-mix(in oklab, #b0477e 85%, var(--color-ink));
 }
-
-.mira-code .sh__line {
-  display: block;
+.mira-code code {
+  font-family: inherit;
+}
+.mira-code .sh__token--comment {
+  font-style: italic;
+}
+[data-page="dark"] .mira-code {
+  --sh-identifier: rgb(226 230 236 / 0.86);
+  --sh-class: #8fb8ec;
+  --sh-entity: #7fcdc2;
+  --sh-property: #7fcdc2;
+  --sh-string: #a9d4a0;
+  --sh-keyword: #e9a2c6;
 }
 
 /* Copy button: the copy icon swaps for a peacock check (feedback, 200ms ease-out, blur bridges the crossfade). */
@@ -79,4 +97,511 @@
   background:
     radial-gradient(70rem 50rem at 0% 100%, color-mix(in oklab, var(--color-pearl) 88%, transparent), transparent 75%),
     linear-gradient(to right, color-mix(in oklab, var(--color-pearl) 55%, transparent), transparent 70%);
+}
+
+/* ---------- Mira glass buttons (home page) ----------
+   A clear lens over the moving background: frosted everywhere, and in Chromium the backdrop also
+   bends at the rim (an SVG displacement map in backdrop-filter, see GlassButton.tsx).
+   Lit top edge, soft inner rim, a specular highlight, and a sheen that fades in on hover.
+   Shape: the kit's composer corner (--radius-inner). Hover: a reflection sweeps left to right. */
+.mira-glass {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 2.75rem;
+  padding: 0 1.125rem;
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-ink);
+  overflow: hidden;
+  border-radius: var(--radius-inner);
+  -webkit-backdrop-filter: blur(10px) saturate(170%);
+  backdrop-filter: blur(10px) saturate(170%);
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+.mira-glass[data-lens] {
+  backdrop-filter: var(--mira-lens) blur(2px) saturate(175%) brightness(1.06);
+}
+.mira-glass:active {
+  transform: scale(0.97);
+}
+.mira-glass::before,
+.mira-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* Specular highlight: light caught on the upper curve of the glass. */
+.mira-glass::before {
+  background: radial-gradient(90% 120% at 25% -20%, rgb(255 255 255 / 0.45), transparent 60%);
+}
+/* Hover reflection: a band of light sweeps left to right the moment the pointer arrives
+   (1s ease-in-out; transform only).
+   It snaps back unseen when the pointer leaves, so it never sweeps backwards. */
+.mira-glass::after {
+  inset: -20% auto -20% 0;
+  width: 40%;
+  border-radius: 0;
+  background: linear-gradient(105deg, transparent 10%, rgb(255 255 255 / 0.35) 35%, rgb(255 255 255 / 0.95) 50%, rgb(255 255 255 / 0.35) 65%, transparent 90%);
+  transform: translateX(-100%) skewX(-18deg);
+}
+.mira-glass:hover::after {
+  transform: translateX(330%) skewX(-18deg);
+  /* Standard ease-in-out (gentler than the --ease-in-out token, whose slow start read as a delay). */
+  transition: transform 1000ms cubic-bezier(0.42, 0, 0.58, 1);
+}
+[data-page="dark"] .mira-glass::after {
+  background: linear-gradient(105deg, transparent 15%, rgb(255 255 255 / 0.28) 50%, transparent 85%);
+}
+
+/* Clear glass with a faint teal tint: the main action. */
+.mira-glass-clear {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.02)),
+    color-mix(in oklab, var(--color-peacock-glow) 20%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.75),
+    inset 0 -1px 0 rgb(255 255 255 / 0.18),
+    inset 0 0 0 1px rgb(255 255 255 / 0.28),
+    0 10px 28px -14px rgb(10 40 44 / 0.55);
+}
+/* Smoked glass: the quieter link. */
+.mira-glass-smoke {
+  background: linear-gradient(180deg, rgb(26 28 33 / 0.04), rgb(26 28 33 / 0.13));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 0 0 1px rgb(26 28 33 / 0.08),
+    0 10px 24px -14px rgb(10 30 34 / 0.4);
+}
+[data-page="dark"] .mira-glass-clear {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05)),
+    color-mix(in oklab, var(--color-peacock-glow) 18%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -1px 0 rgb(255 255 255 / 0.1),
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    0 12px 30px -14px rgb(0 0 0 / 0.7);
+}
+[data-page="dark"] .mira-glass-smoke {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(10 12 14 / 0.3));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 12px 28px -14px rgb(0 0 0 / 0.7);
+}
+[data-page="dark"] .mira-glass::before {
+  background: radial-gradient(90% 120% at 25% -20%, rgb(255 255 255 / 0.22), transparent 60%);
+}
+
+/* The icon sits bare on the glass, after the label. It stays still on hover. */
+.mira-glass-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mira-glass,
+  .mira-glass:hover::after {
+    transition: none;
+  }
+  .mira-glass::after {
+    display: none;
+  }
+}
+
+
+/* Sidebar hover lens: a small piece of glass that glides between rows (transform and opacity only). */
+.mira-row-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: var(--radius-chip);
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.5));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 0 0 1px rgb(26 28 33 / 0.06),
+    0 4px 12px -6px rgb(26 28 33 / 0.18);
+  transition:
+    transform 280ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+  will-change: transform;
+}
+.mira-row-lens[data-on] {
+  opacity: 1;
+}
+[data-page="dark"] .mira-row-lens {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 4px 12px -6px rgb(0 0 0 / 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mira-row-lens {
+    transition: opacity 120ms linear;
+  }
+}
+/* Mono capitals without the teal: the Visual / Code / Prompt labels. */
+.mira-mono,
+.mira-mono button {
+  /* Buttons reset text-transform, so the tabs inside need it set too. */
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+/* Capitals have no descenders, so mono caps sit ~1px above the line's centre and look high next to
+   the icon (measured: 1.25px). Nudge the label down to the tab's centre. */
+.mira-mono [role="tab"] > .whitespace-nowrap {
+  translate: 0 0.1em;
+}
+/* The view tabs don't shrink on press: the shrink read as the icon jumping. */
+.mira-mono [role="tab"]:active {
+  transform: none;
+}
+
+[data-page="dark"] .mira-group {
+  color: var(--color-peacock-glow);
+}
+
+/* The GitHub star: filled, in GitHub's star yellow. */
+.mira-star {
+  color: #e3b341;
+  fill: #e3b341;
+}
+
+/* Behind the sidebar: the logo's colours as soft, still pools of light (teal at the top, peach low down).
+   The sidebar's blur frosts them, which is what makes it read as glass on a plain page. */
+.mira-sidebar-backdrop {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 39;
+  width: 18rem;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 30% at 15% 6%, rgb(95 195 191 / 0.55), transparent 70%),
+    radial-gradient(55% 26% at 90% 38%, rgb(169 224 220 / 0.5), transparent 70%),
+    radial-gradient(65% 28% at 10% 72%, rgb(246 192 138 / 0.45), transparent 70%),
+    radial-gradient(60% 24% at 85% 98%, rgb(95 195 191 / 0.4), transparent 70%),
+    var(--color-pearl);
+}
+[data-page="dark"] .mira-sidebar-backdrop {
+  background:
+    radial-gradient(60% 30% at 15% 6%, rgb(31 106 112 / 0.55), transparent 70%),
+    radial-gradient(55% 26% at 90% 38%, rgb(24 54 60 / 0.7), transparent 70%),
+    radial-gradient(65% 28% at 10% 72%, rgb(220 157 100 / 0.16), transparent 70%),
+    radial-gradient(60% 24% at 85% 98%, rgb(31 106 112 / 0.45), transparent 70%),
+    var(--color-pearl);
+}
+
+/* ---------- Glass sidebar ----------
+   A frosted pane: translucent pearl over a blur, a faint brand-teal glow at the top, a lit inner edge
+   on the right and a soft shadow, so it reads as a sheet of glass lifted off the page. */
+.mira-sidebar {
+  background:
+    radial-gradient(120% 40% at 0% 0%, color-mix(in oklab, var(--color-peacock-glow) 10%, transparent), transparent 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.42));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset -1px 0 0 rgb(255 255 255 / 0.9),
+    1px 0 0 rgb(26 28 33 / 0.07),
+    12px 0 32px -24px rgb(26 28 33 / 0.25);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+[data-page="dark"] .mira-sidebar {
+  background:
+    radial-gradient(120% 40% at 0% 0%, color-mix(in oklab, var(--color-peacock-glow) 12%, transparent), transparent 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.025));
+  box-shadow:
+    inset -1px 0 0 rgb(255 255 255 / 0.07),
+    1px 0 0 rgb(0 0 0 / 0.35),
+    12px 0 32px -24px rgb(0 0 0 / 0.6);
+}
+
+/* ---------- Tag dropdown ----------
+   Glass panel under the search bar. Opens by growing from the top (scale and fade), closes faster.
+   Transform and opacity only. */
+.mira-menu {
+  border-radius: var(--radius-inner);
+  background: linear-gradient(180deg, rgb(255 255 255), rgb(248 249 250));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 0 0 1px rgb(26 28 33 / 0.06),
+    0 18px 40px -16px rgb(26 28 33 / 0.3);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  transform-origin: top center;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+  pointer-events: none;
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+.mira-menu[data-open] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+[data-page="dark"] .mira-menu {
+  background: linear-gradient(180deg, rgb(46 50 56), rgb(36 39 44));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 18px 40px -16px rgb(0 0 0 / 0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mira-menu,
+  .mira-menu[data-open] {
+    transform: none;
+    transition: opacity 120ms linear;
+  }
+}
+
+/* Brand-teal text that stays readable in both modes (deep teal on light, the glow on dark). */
+.mira-accent {
+  color: var(--color-peacock);
+}
+[data-page="dark"] .mira-accent {
+  color: var(--color-peacock-glow);
+}
+
+/* Compact glass button (sidebar footer). */
+.mira-glass[data-size="sm"] {
+  height: 2rem;
+  gap: 0.4rem;
+  padding: 0 0.75rem;
+  font-size: var(--text-micro);
+  border-radius: var(--radius-chip);
+}
+
+/* ---------- Previous / Next cards ----------
+   Quiet glass cards. Next carries the same band of light as the glass buttons, passing on its own
+   every 4s (1s sweep, 3s rest) so the way forward catches the eye. Under 5s, runs only on screen
+   (data-offscreen pauses it), off with reduced motion. */
+.mira-pager {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: block;
+  /* Sized to its text, not half the page: a small card at each end. */
+  max-width: 16rem;
+  min-width: 9rem;
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-inner);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.25));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 0 0 1px rgb(26 28 33 / 0.07),
+    0 10px 24px -18px rgb(26 28 33 / 0.3);
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+.mira-pager:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mira-pager:hover {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      inset 0 0 0 1px rgb(26 28 33 / 0.12),
+      0 14px 30px -18px rgb(26 28 33 / 0.38);
+  }
+}
+[data-page="dark"] .mira-pager {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    0 12px 28px -18px rgb(0 0 0 / 0.6);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-page="dark"] .mira-pager:hover {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      inset 0 0 0 1px rgb(255 255 255 / 0.12),
+      0 14px 30px -18px rgb(0 0 0 / 0.7);
+  }
+}
+.mira-pager-next::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  z-index: -1;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 10%, rgb(255 255 255 / 0.3) 35%, rgb(255 255 255 / 0.85) 50%, rgb(255 255 255 / 0.3) 65%, transparent 90%);
+  transform: translateX(-140%) skewX(-18deg);
+  animation: mira-pager-sweep 4s cubic-bezier(0.42, 0, 0.58, 1) 1.5s infinite;
+}
+[data-page="dark"] .mira-pager-next::after {
+  background: linear-gradient(105deg, transparent 10%, rgb(255 255 255 / 0.05) 35%, rgb(255 255 255 / 0.14) 50%, rgb(255 255 255 / 0.05) 65%, transparent 90%);
+}
+/* 0-25% of 4s = the 1s sweep; the rest is the pause before the next pass. */
+@keyframes mira-pager-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  25%,
+  100% {
+    transform: translateX(300%) skewX(-18deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mira-pager-next::after {
+    display: none;
+  }
+  .mira-pager {
+    transition: box-shadow 200ms var(--ease-out);
+  }
+}
+
+/* ---------- Glass card ----------
+   Code, Prompt and Why it works: the button's 12px corners, a see-through frosted fill (backdrop
+   blur over a soft gradient), a hairline ring and a soft drop shadow. No bright top rim. */
+.mira-card {
+  border-radius: var(--radius-inner);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.38));
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow:
+    0 0 0 1px rgb(26 28 33 / 0.07),
+    0 1px 2px rgb(26 28 33 / 0.04),
+    0 12px 32px -20px rgb(26 28 33 / 0.25);
+}
+[data-page="dark"] .mira-card {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.02));
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 14px 32px -20px rgb(0 0 0 / 0.65);
+}
+
+/* ---------- One small control ----------
+   Every small button and chip on a component page (tags, file chips, Copy, "More in" links) shares
+   this: 8px corners, 28px tall, 12px Geist medium. No pills. The view tabs use the mono capitals at
+   11px, which reads the same size as 12px Geist. */
+.mira-ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.75rem;
+  padding: 0 0.625rem;
+  border-radius: var(--radius-chip);
+  font-size: var(--text-micro);
+  line-height: 1;
+  font-weight: 500;
+  transition:
+    color 150ms var(--ease-out),
+    background-color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+.mira-ctl:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Scroll fades ----------
+   The sidebar list (and phone drawer) fade out at an edge only when there is more to scroll that
+   way. A mask, not a coloured overlay, so it works over the glass sidebar. The fade lengths are
+   registered properties so they can ease in and out. */
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.mira-fades {
+  --fade-top: 0px;
+  --fade-bottom: 0px;
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+  transition:
+    --fade-top 200ms var(--ease-out),
+    --fade-bottom 200ms var(--ease-out);
+}
+.mira-fades[data-fade-top] {
+  --fade-top: 2.5rem;
+}
+.mira-fades[data-fade-bottom] {
+  --fade-bottom: 3rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mira-fades {
+    transition: none;
+  }
+}
+
+/* ---------- Folding sidebar groups ----------
+   The group title is a button; its rows fold away. Height eases through a grid row (0fr to 1fr), the
+   one way to animate to "auto" height; the rows also fade and lift slightly. Ease-in-out: it starts
+   gently and settles gently, like a drawer sliding, instead of snapping open. */
+.mira-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms var(--ease-in-out);
+}
+.mira-fold[data-open] {
+  grid-template-rows: 1fr;
+}
+.mira-fold-inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 220ms var(--ease-in-out),
+    transform 300ms var(--ease-in-out);
+}
+.mira-fold[data-open] .mira-fold-inner {
+  opacity: 1;
+  transform: none;
+}
+.mira-fold-chevron {
+  opacity: 0.7;
+  transform: rotate(-90deg);
+  transition: transform 300ms var(--ease-in-out);
+}
+.mira-fold-head[aria-expanded="true"] .mira-fold-chevron {
+  transform: none;
+}
+.mira-fold-head:disabled {
+  cursor: default;
+}
+.mira-fold-head:disabled .mira-fold-chevron {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mira-fold-head:not(:disabled):hover .mira-fold-chevron {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mira-fold,
+  .mira-fold-inner,
+  .mira-fold-chevron {
+    transition: opacity 150ms linear;
+  }
+  .mira-fold-inner {
+    transform: none;
+  }
 }

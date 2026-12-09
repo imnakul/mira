@@ -1,23 +1,25 @@
 "use client";
 
+import { Code, Eye, Sparkles } from "lucide-react";
 import { memo, type ReactNode, useEffect, useMemo, useState } from "react";
 import { highlight } from "sugar-high";
 import type { HariReleaseInfo } from "@/lib/releases";
 import type { GalleryEntry } from "@/sections/gallery/entries";
 import { DEFAULT_VARIANTS, VariantScope } from "@/sections/variants/useVariant";
 import { Check, cn, Copy, GlidingTabs } from "@/ui";
-import { FIRST_IMPORT, GKK, NAMES } from "./names";
+import { NAMES } from "./names";
 import { RESEARCH } from "./research";
 import { buildPrompt } from "./prompt";
 import { type Sources, useSources } from "./sources";
 
 export type View = "visual" | "code" | "prompt";
 
-const VIEWS: { id: View; label: string }[] = [
-  { id: "visual", label: "Visual" },
-  { id: "code", label: "Code" },
-  { id: "prompt", label: "Prompt for agents" },
+const VIEWS: { id: View; label: string; icon: ReactNode }[] = [
+  { id: "visual", label: "Visual", icon: <Eye aria-hidden className="size-3.5" /> },
+  { id: "code", label: "Code", icon: <Code aria-hidden className="size-3.5" /> },
+  { id: "prompt", label: "Prompt", icon: <Sparkles aria-hidden className="size-3.5" /> },
 ];
+
 
 const VIEW_KEY = "mira:view";
 
@@ -35,7 +37,7 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }):
       onClick={() => {
         void navigator.clipboard.writeText(text).then(() => setDone(true));
       }}
-      className="mira-copy hari-press inline-flex shrink-0 items-center gap-1.5 rounded-full bg-paper py-1.5 pl-2.5 pr-3 text-small font-medium text-ink-2 shadow-soft ring-1 ring-hairline transition-colors duration-200 hover:text-ink"
+      className="mira-copy mira-ctl hari-press shrink-0 text-ink-2 hover:bg-ink/5 hover:text-ink"
     >
       <span aria-hidden className="relative grid size-3.5 place-items-center">
         <Copy className="mira-copy-icon size-3.5" strokeWidth={2} />
@@ -73,11 +75,15 @@ function CodeView({ id, sources }: { id: string; sources: Sources | null }): Rea
             <button
               key={f}
               type="button"
-              onClick={() => setFile(f)}
+              onClick={(e) => {
+                setFile(f);
+                // A mouse click shouldn't leave the keyboard focus ring behind.
+                if (e.detail > 0) e.currentTarget.blur();
+              }}
               title={f === "usage" ? "How it is used" : f}
               className={cn(
-                "whitespace-nowrap rounded-full px-3 py-1.5 font-code text-micro transition-colors duration-200",
-                f === file ? "bg-ink/6 text-ink" : "text-ink-3 hover:text-ink",
+                "mira-ctl whitespace-nowrap",
+                f === file ? "bg-ink/6 text-ink" : "text-ink-3 hover:bg-ink/4 hover:text-ink",
               )}
             >
               {f === "usage" ? "Usage" : f.split("/").pop()}
@@ -148,7 +154,7 @@ function WhyItWorks({ id }: { id: string }): ReactNode {
   const found = RESEARCH[id];
   if (!found?.length) return null;
   return (
-    <section aria-label="Why it works" className="mira mt-4 rounded-tile bg-peacock/5 px-5 py-4 ring-1 ring-peacock/15">
+    <section aria-label="Why it works" className="mira mira-card mt-4 px-5 py-4">
       <h3 className="mira-head text-small font-semibold text-ink">Why it works</h3>
       <ul className="mt-2 space-y-3">
         {found.map((f) => (
@@ -164,18 +170,16 @@ function WhyItWorks({ id }: { id: string }): ReactNode {
   );
 }
 
-/** One component on its own page: its names, tags, source, status, and the Visual | Code | Prompt switch. */
+/** One component on its own page: its names, tags and the Visual | Code | Prompt switch. */
 export const ComponentSection = memo(function ComponentSection({
   entry,
   group,
-  index,
   release,
   initialView,
   onTag,
 }: {
   entry: GalleryEntry;
   group: string;
-  index: number;
   release: HariReleaseInfo;
   initialView: View;
   onTag: (tag: string) => void;
@@ -186,77 +190,61 @@ export const ComponentSection = memo(function ComponentSection({
 
   return (
     <article aria-labelledby={`${entry.id}-name`}>
-      <header className="mira flex flex-wrap items-end justify-between gap-x-8 gap-y-4 px-1">
-        <div className="min-w-0 max-w-[46rem]">
-          <p className="flex items-center gap-2 text-micro text-ink-3">
-            <span className="font-code tabular-nums">{String(index).padStart(3, "0")}</span>
-            <span aria-hidden>·</span>
-            <span>{group}</span>
-            <span aria-hidden>·</span>
-            <span title={`Added ${names.added ?? FIRST_IMPORT.added}`}>From {names.from ?? FIRST_IMPORT.from}</span>
-            <span aria-hidden>·</span>
-            <span>
-              Source{" "}
-              <a
-                href={(names.source ?? GKK).url}
-                target="_blank"
-                rel="noreferrer"
-                title={names.source?.picked ? `Picked ${names.source.picked}` : undefined}
-                className="text-ink-2 underline decoration-ink/20 underline-offset-2 hover:text-ink"
-              >
-                {(names.source ?? GKK).name}
-              </a>
-            </span>
-            <span
-              className={cn(
-                "ml-1 rounded-chip px-2 py-0.5 text-micro",
-                entry.off ? "bg-ink/5 text-ink-3" : "bg-peacock/10 text-peacock",
-              )}
-            >
-              {entry.off ? "Retired" : "In use"}
-            </span>
-          </p>
-          <h1 id={`${entry.id}-name`} className="mira-head mt-2 text-title font-semibold tracking-tight text-ink">
-            {names.name}
-          </h1>
-          <p className="mira-head mt-1 text-body text-ink-2">
-            <span className="text-ink-3">Also called </span>“{names.aka}”
-          </p>
-          <p className="mt-2 text-small text-ink-3">{entry.plain}</p>
-          <ul aria-label="Tags" className="mt-3 flex flex-wrap gap-1.5">
+      {/* Reading order: what it is (name, other name, one plain line), then the quiet facts, then
+          tags and the view switch on one bar right above the demo. One idea per line, no dot-strings. */}
+      <header className="mira px-1">
+        <h1 id={`${entry.id}-name`} className="mira-head text-section font-semibold text-ink">
+          {names.name}
+        </h1>
+        <p className="mira-head mt-2 text-body text-ink-2">
+          <span className="text-ink-3">Also called </span>“{names.aka}”
+        </p>
+        <p className="mt-4 text-body leading-relaxed text-ink-2">{entry.plain}</p>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <GlidingTabs
+            options={VIEWS}
+            value={view}
+            onChange={(v) => {
+              setView(v);
+              try {
+                localStorage.setItem(VIEW_KEY, v);
+              } catch {}
+            }}
+            layoutId={`view-${entry.id}`}
+            ariaLabel={`${names.name}: view`}
+            size="sm"
+            className="mira-mono"
+          />
+          <ul aria-label="Tags" className="flex flex-wrap justify-end gap-1.5">
             {RESEARCH[entry.id] ? (
               <li>
-                <button type="button" onClick={() => onTag("research")} className="rounded-chip bg-peacock/10 px-2 py-0.5 text-micro text-peacock transition-transform duration-150 active:scale-97">
+                <button type="button" onClick={() => onTag("research")} className="mira-accent mira-ctl bg-peacock/10">
                   Backed by research
                 </button>
               </li>
             ) : null}
             {names.tags.map((t) => (
               <li key={t}>
-                <button type="button" onClick={() => onTag(t)} className="rounded-chip bg-ink/4 px-2 py-0.5 text-micro text-ink-2 transition-transform duration-150 hover:text-ink active:scale-97">
+                <button type="button" onClick={() => onTag(t)} className="mira-ctl bg-ink/4 text-ink-2 hover:text-ink">
                   {t}
                 </button>
               </li>
             ))}
           </ul>
         </div>
-        <GlidingTabs
-          options={VIEWS}
-          value={view}
-          onChange={(v) => {
-            setView(v);
-            try {
-              localStorage.setItem(VIEW_KEY, v);
-            } catch {}
-          }}
-          layoutId={`view-${entry.id}`}
-          ariaLabel={`${names.name}: view`}
-          size="sm"
-        />
       </header>
-      <div className="mt-5 overflow-hidden rounded-stage bg-paper/60 shadow-tile ring-1 ring-hairline">
-        {view === "visual" ? <Visual entry={entry} release={release} /> : <div className="mira"><SourcePanel view={view} entry={entry} group={group} /></div>}
-      </div>
+      {/* The demo sits raw on the page, no card around it; code and prompt keep a frame to hold the text. */}
+      {view === "visual" ? (
+        // Full bleed: cancels the page side padding so the demo runs from the sidebar to the scrollbar.
+        <div className="-mx-4 mt-4 sm:-mx-8">
+          <Visual entry={entry} release={release} />
+        </div>
+      ) : (
+        <div className="mira mira-card mt-4 overflow-hidden">
+          <SourcePanel view={view} entry={entry} group={group} />
+        </div>
+      )}
       <WhyItWorks id={entry.id} />
     </article>
   );
